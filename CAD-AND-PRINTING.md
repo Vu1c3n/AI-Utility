@@ -9,6 +9,6 @@ Tags: [AI] uses an AI agent or model · [Model] 3D objects
 |---|---|---|---|---|
 | [sculta](https://github.com/wrong-nebula/sculta) | [AI] [Model] | Short text files become checked 3D models, previews and CAD files | Fast props with automatic checks | MIT |
 | [agentcad](https://github.com/jdilla1277/agentcad) | [AI] [Model] | Agent writes build123d scripts, gets STEP and results | Accurate parts | Apache-2.0 |
-| [build123d-mcp](https://github.com/pzfreo/build123d-mcp) | [AI] [Model] | CAD toolbox that builds and measures step by step | Checking holes and sizes | Apache-2.0 |
+| [build123d-mcp](https://github.com/pzfreo/build123d-mcp) | [AI] [Model] | CAD tools that build and measure step by step | Checking holes and sizes | Apache-2.0 |
 | [openscad-mcp](https://github.com/RobertCoop/openscad-mcp) | [AI] [Model] | OpenSCAD designs with renders and measurements | 3D printed figures and parts | MIT |
 | [mcp-cadquery](https://github.com/bertvanbrakel/mcp-cadquery) | [AI] [Model] | CadQuery server with web preview | Parametric parts | No license file seen |

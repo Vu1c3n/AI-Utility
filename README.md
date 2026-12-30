@@ -1,4 +1,4 @@
-# AI Toolbox
+# AI Utility
 
 Saved GitHub repos, split by use. Each file tags what a repo holds, how it helps a game, and its license.
 
