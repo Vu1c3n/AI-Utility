@@ -12,3 +12,11 @@ Tags: [AI] uses an AI agent or model · [Model] 3D objects
 | [build123d-mcp](https://github.com/pzfreo/build123d-mcp) | [AI] [Model] | CAD tools that build and measure step by step | Checking holes and sizes | Apache-2.0 |
 | [openscad-mcp](https://github.com/RobertCoop/openscad-mcp) | [AI] [Model] | OpenSCAD designs with renders and measurements | 3D printed figures and parts | MIT |
 | [mcp-cadquery](https://github.com/bertvanbrakel/mcp-cadquery) | [AI] [Model] | CadQuery server with web preview | Parametric parts | No license file seen |
+
+## CAD engines underneath
+| Repo | Tags | What is inside | Game use | License |
+|---|---|---|---|---|
+| [openscad](https://github.com/openscad/openscad) | [Model] | Solid modeling from code | Printable figures and parts | GPL |
+| [cadquery](https://github.com/CadQuery/cadquery) | [Model] | Python CAD library | Parametric parts, STEP and STL | Apache-2.0 |
+| [build123d](https://github.com/build123d/build123d) | [Model] | Python CAD framework | Assemblies and printing | Apache-2.0 |
+| [manifold](https://github.com/elalish/manifold) | [Model] [Code] | Reliable mesh booleans, also for JavaScript | Cutting and joining meshes without holes | Apache-2.0 |

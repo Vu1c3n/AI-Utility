@@ -17,3 +17,11 @@ Tags: [AI] uses an AI agent or model · [World] levels and places · [Look] text
 |---|---|---|---|---|
 | [blosm](https://github.com/vvoovv/blosm) | [World] | Imports real cities and terrain into Blender | City maps | No license file seen |
 | [open-3d-skills](https://github.com/Moh4696/open-3d-skills) | [AI] [World] [Code] | Nine agent skills for 3D and animated websites | Three.js scenes and title screens | MIT |
+
+## Plants, noise and weather
+| Repo | Tags | What is inside | Game use | License |
+|---|---|---|---|---|
+| [leafdraw](https://github.com/kalairajah-personal/leafdraw) | [World] [Code] | Seeded procedural leaf drawings | Foliage art and textures | MIT |
+| [threejs-wind-tree](https://github.com/NSTCG/threejs-wind-tree) | [World] [Look] | One-file Three.js tree with wind and particles | Reference for swaying foliage | No license file seen |
+| [RainEffect](https://github.com/codrops/RainEffect) | [Look] [Code] | WebGL rain and water drops | Weather on screen | No license file; README says free for personal and commercial work |
+| [FastNoiseLite](https://github.com/Auburn/FastNoiseLite) | [World] [Code] | Noise library in many languages | Terrain, caves, clouds | MIT |

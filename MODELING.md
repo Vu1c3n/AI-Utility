@@ -31,3 +31,10 @@ Tags: [AI] uses an AI agent or model · [Model] 3D objects · [Anim] movement an
 | [blender-mcp (sandraschi)](https://github.com/sandraschi/blender-mcp) | [AI] [Model] | Controls Blender in plain language, can run without a screen | Batch exporting GLB and STL | MIT |
 | [blockbench](https://github.com/JannisX11/blockbench) | [Model] [Anim] | Low-poly editor with pixel textures | Blocky characters and props | GPL |
 | [meshy-mcp-server](https://github.com/meshy-dev/meshy-mcp-server) | [AI] [Model] [Anim] | Meshy text to 3D. This package stops working on March 15, 2027; use their hosted MCP | Quick models, uses credits | MIT |
+
+## Agent engines, hair and clothes
+| Repo | Tags | What is inside | Game use | License |
+|---|---|---|---|---|
+| [bob](https://github.com/Bndrwe/bob) | [AI] [Model] | Small engine an agent scripts to model, light and render. Exports GLB, STL, OBJ | Props and scenes without Blender | MIT |
+| [BlenderGBHTool](https://github.com/GixoXYZ/BlenderGBHTool) | [Model] | Procedural hair and hair cards in Blender | Character hair | No license file seen; updates funded by Gumroad sales |
+| [GarmentCode](https://github.com/maria-korosteleva/GarmentCode) | [Model] | Sewing patterns and garments written as code | Character clothing | MIT |

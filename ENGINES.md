@@ -41,3 +41,9 @@ Tags: [World] levels and places · [Look] textures, lighting, rendering · [Feel
 | [ink](https://github.com/inkle/ink) | [Code] [Design] | Scripting language for branching stories | Dialogue and quests | MIT |
 | [nakama](https://github.com/heroiclabs/nakama) | [Net] | Game server with accounts, storage and social features | Matchmaking and leaderboards | Apache-2.0 |
 | [colyseus](https://github.com/colyseus/colyseus) | [Net] | Multiplayer framework for Node.js | Server-checked live games | MIT |
+
+## Learning and simulation
+| Repo | Tags | What is inside | Game use | License |
+|---|---|---|---|---|
+| [tinyrenderer](https://github.com/ssloy/tinyrenderer) | [Code] | Course that builds a software renderer | Learning how shaders work | zlib |
+| [genesis-world](https://github.com/Genesis-Embodied-AI/genesis-world) | [Code] [AI] | Physics simulator with a renderer, made for robotics | Destruction and soft-body experiments | Apache-2.0 |

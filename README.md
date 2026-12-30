@@ -4,21 +4,23 @@ Saved GitHub repos, split by use. Each file tags what a repo holds, how it helps
 
 | File | What is in it |
 |---|---|
-| [MODELING.md](MODELING.md) | 3D Modeling and Blender (16) |
+| [MODELING.md](MODELING.md) | 3D Modeling and Blender (19) |
 | [MATERIALS.md](MATERIALS.md) | Materials, Lighting and Render Review (9) |
-| [PHOTO-TO-3D.md](PHOTO-TO-3D.md) | Photo and Image to 3D (8) |
-| [ANIMATION.md](ANIMATION.md) | Rigging and Animation (6) |
-| [WORLDS.md](WORLDS.md) | Worlds and Procedural Generation (6) |
-| [ENGINES.md](ENGINES.md) | Engines and Rendering (22) |
+| [PHOTO-TO-3D.md](PHOTO-TO-3D.md) | Photo and Image to 3D (15) |
+| [ANIMATION.md](ANIMATION.md) | Rigging and Animation (7) |
+| [WORLDS.md](WORLDS.md) | Worlds and Procedural Generation (10) |
+| [ENGINES.md](ENGINES.md) | Engines and Rendering (24) |
 | [WEB-GAMES.md](WEB-GAMES.md) | Web Game Building Blocks (12) |
-| [GAME-DEV-AI.md](GAME-DEV-AI.md) | AI Agents, Unity and Roblox (8) |
+| [GAME-DEV-AI.md](GAME-DEV-AI.md) | AI Agents, Unity and Roblox (12) |
 | [UI-MOTION.md](UI-MOTION.md) | UI and Motion (12) |
-| [2D-AND-LEVELS.md](2D-AND-LEVELS.md) | 2D Art and Level Editors (3) |
-| [CAD-AND-PRINTING.md](CAD-AND-PRINTING.md) | CAD and 3D Printing for Agents (5) |
+| [2D-AND-LEVELS.md](2D-AND-LEVELS.md) | 2D Art and Level Editors (4) |
+| [CAD-AND-PRINTING.md](CAD-AND-PRINTING.md) | CAD and 3D Printing for Agents (9) |
 | [VIDEO.md](VIDEO.md) | Video and Trailers (3) |
+| [LIGHTING.md](LIGHTING.md) | Lighting and Relighting (7) |
 | [SOUNDS.md](SOUNDS.md) | Sound effects, music and voice |
 | [NOTES.md](NOTES.md) | Tips from the posts |
 | [PROMPTS.md](PROMPTS.md) | 20 webpage style prompts |
+| [WEBSITES.md](WEBSITES.md) | Free websites for game making |
 
 ## Posts to reread (no repo links)
 - [20 game design tricks](https://x.com/gognaa/status/2137959034422776174): images

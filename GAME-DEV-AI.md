@@ -27,3 +27,11 @@ Tags: [AI] uses an AI agent or model · [Feel] effects and game juice · [Code] 
 | Repo | Tags | What is inside | Game use | License |
 |---|---|---|---|---|
 | [godot-mcp](https://github.com/Coding-Solo/godot-mcp) | [AI] [Code] [Test] | Lets an agent run Godot and read debug output | Building and fixing by asking | MIT |
+
+## Claude setup and memory
+| Repo | Tags | What is inside | Game use | License |
+|---|---|---|---|---|
+| [claude-code](https://github.com/anthropics/claude-code) | [AI] [Code] | Anthropic coding agent | Running the other tools here | Anthropic commercial terms, not open source |
+| [skills](https://github.com/anthropics/skills) | [AI] | Example skill folders for Claude | Templates for your own skills | Check each skill folder |
+| [servers](https://github.com/modelcontextprotocol/servers) | [AI] [Code] | Reference MCP servers | Connecting Claude to local tools | Apache-2.0 |
+| [brainmaxxing](https://github.com/poteto/brainmaxxing) | [AI] | Markdown memory vault and skill upkeep for Claude Code | Keeping project rules between sessions | MIT |

@@ -10,3 +10,8 @@ Tags: [Anim] movement and rigging · [World] levels and places · [Look] texture
 | [aseprite](https://github.com/aseprite/aseprite) | [Look] [Anim] | Animated sprite editor | Pixel characters and tiles | Own EULA, not open source. Read it |
 | [tiled](https://github.com/mapeditor/tiled) | [World] | Tile map editor | 2D maps for most engines | Mixed, see repo |
 | [ldtk](https://github.com/deepnight/ldtk) | [World] | Modern 2D level editor | Platformer and dungeon levels | MIT |
+
+## Drawing process
+| Repo | Tags | What is inside | Game use | License |
+|---|---|---|---|---|
+| [Paints-UNDO](https://github.com/lllyasviel/Paints-UNDO) | [AI] [Video] | Imagines the drawing steps behind a finished picture | Art timelapses | Apache-2.0 |

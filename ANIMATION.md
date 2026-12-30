@@ -21,3 +21,8 @@ Tags: [AI] uses an AI agent or model · [Anim] movement and rigging · [Feel] ef
 |---|---|---|---|---|
 | [robust-weight-transfer](https://github.com/sentfromspacevr/robust-weight-transfer) | [Anim] | One-click weight transfer in Blender | Making clothing follow the body | GPL |
 | [blender-jiggle-physics](https://github.com/naelstrof/blender-jiggle-physics) | [Anim] [Feel] | Jiggle add-on for Blender 4.2 and up | Capes, hair, ropes, tails | GPL |
+
+## Hand motions
+| Repo | Tags | What is inside | Game use | License |
+|---|---|---|---|---|
+| [handcraft](https://github.com/kevintngo/handcraft) | [Anim] | 64 hand motions at 60 fps for Blender, glTF and Unreal | First-person hands, gestures | MIT |

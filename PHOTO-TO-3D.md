@@ -23,3 +23,14 @@ Tags: [AI] uses an AI agent or model · [Model] 3D objects · [World] levels and
 |---|---|---|---|---|
 | [Hunyuan3D-2](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) | [AI] [Model] | Textured 3D models from images or text | Props and creatures | Tencent license. Not for the EU, UK or South Korea |
 | [hf-assets-mcp](https://github.com/IvanGlazyrin/hf-assets-mcp) | [AI] [Model] [Audio] | Makes images, meshes, sound and music through free Hugging Face Spaces | Assets without your own GPU | MIT code. Check each model used |
+
+## People, parts and splats
+| Repo | Tags | What is inside | Game use | License |
+|---|---|---|---|---|
+| [GaussianHaircut](https://github.com/eth-ait/GaussianHaircut) | [AI] [Model] | Rebuilds hair strands from a video of one person | Hair reference | CC BY-NC: **no commercial use** |
+| [hamer](https://github.com/geopavlakos/hamer) | [AI] [Model] [Anim] | 3D hands from images | Hand poses | MIT code; needs the MANO model, which has its own terms |
+| [sam-3d-objects](https://github.com/facebookresearch/sam-3d-objects) | [AI] [Model] | Objects in a photo turned into 3D meshes | Props from photos | SAM License (custom) |
+| [TripoSR](https://github.com/VAST-AI-Research/TripoSR) | [AI] [Model] | Fast mesh from a single image | Rough props | MIT |
+| [PartCrafter](https://github.com/wgsxm/PartCrafter) | [AI] [Model] | Generates a model as separate parts | Props with movable pieces | MIT |
+| [supersplat](https://github.com/playcanvas/supersplat) | [Model] | Browser editor for 3D Gaussian splats | Cleaning up scanned scenes | MIT |
+| [gsplat](https://github.com/nerfstudio-project/gsplat) | [AI] [World] | GPU library for training splats. Needs CUDA | Scanned backgrounds | Apache-2.0 |

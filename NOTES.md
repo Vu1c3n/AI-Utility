@@ -89,3 +89,9 @@ A reply on the design post warns that images can carry hidden instructions for A
 - Answer each change with a few lines of numbers and problems first. Use a picture only to judge looks.
 - Write the rules for "correct" next to the model so they are checked every time.
 - When the AI makes a mistake, fix the instructions or add a check.
+
+## Roblox map workflow (from a post)
+- Pick a style from games you want it to look like.
+- Let the game type set the map: PvP gets an arena, an RPG an open world, arcade a minigame space.
+- Have the AI make a mood board from similar games.
+- Make the assets one by one (the post uses bob), assemble, add shaders, then make many small fixes.
