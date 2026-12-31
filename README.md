@@ -33,6 +33,7 @@ repos/apps.md | desktop apps, key storage, many AI providers (9)
 tips/ai-problems.md | proof-it-works routine, AI failure fixes
 tips/design.md | read before any design work; varied, non-generic looks, look log
 tips/roblox.md | making Roblox games: Studio setup, rules, release
+tips/roblox-quality.md | read before building Roblox: test loop and quality bar
 tips/game-design.md | 20 mechanics that make games fun
 tips/combat-feel.md | hit feel, parry, boss fights
 tips/3d-visuals.md | Blender with AI, render checks
