@@ -41,5 +41,8 @@ tips/storytelling.md | game writing, video essays, trailers
 tips/websites.md | non-GitHub asset and learning sites
 prompts/index.md | 20 webpage style prompts
 
+## Paste into other chatbots
+"Before any design work, read tips/design.md in Vu1c3n/AI-Utility and follow it."
+
 ## When adding
 One line per repo in the matching file: `owner/repo | what; use | license`. Search first to avoid duplicates, then update the count here.
