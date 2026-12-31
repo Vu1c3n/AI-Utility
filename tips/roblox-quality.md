@@ -5,7 +5,7 @@
 1. Check for Roblox Studio MCP tools. If connected, build and test in Studio. If not, say once that the work cannot be playtested here, give the setup step (Studio: Assistant > ... > Manage MCP Servers > Enable Studio as MCP server, then quick connect Claude), and label everything untested.
 2. If the Vu1c3n/AI-Utility repo is reachable, read its README, then repos/roblox.md, tips/roblox.md and tips/design.md. Use existing libraries before writing your own.
 3. Write a one-page spec: core loop in one sentence, controls, this milestone's features, pass conditions for each, and what must not change.
-4. Write an art direction: a specific look from the game's world, palette, shapes, materials, lighting, UI style, sound, one signature element. Take references the user gives. No default Roblox gray parts or generic UI.
+4. Read tips/roblox-art-ui.md; it is required. Write the art direction in DESIGN.md: a specific look from the game's world, palette, shapes, materials, lighting, UI style, sound, one signature element. Take references the user gives. No default Roblox gray parts or generic UI.
 
 ## Build loop, one feature at a time
 1. Gray-box it and make it work.
@@ -19,6 +19,7 @@
 - Exploit pass: call each remote with bad, huge, NaN and repeated values.
 - Two players, a phone-sized screen with touch, and rejoin to confirm saving.
 - Screenshot the main screens: readable, nothing overlapping, one consistent style.
+- Run `python3 -I tools/roblox_look_check.py PROJECT_DIR`. NOT READY means not done; paste its last line in the report.
 - Check frame rate and memory in the busiest moment.
 - If a separate reviewer agent is available, have it check the code without your explanation.
 

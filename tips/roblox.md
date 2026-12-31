@@ -12,7 +12,7 @@ Libraries and tools: repos/roblox.md. Platform rules below were read from Roblox
 2. Gray-box test: movement, one action, one reward. No art yet.
 3. Foundation: Rojo project, save system, one remote module, debug tools.
 4. One system per milestone. Playtest, keep the old build, write what changed.
-5. Art, sound, menu and polish once the loop is fun.
+5. Once the loop is fun, art, UI and polish to the standard in tips/roblox-art-ui.md (required).
 
 ## Layout
 - ServerScriptService: rules, saving, rewards. ReplicatedStorage: shared types, content data, remotes. StarterPlayerScripts: input, camera, UI.
