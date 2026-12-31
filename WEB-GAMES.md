@@ -27,3 +27,11 @@ Tags: [AI] uses an AI agent or model · [Look] textures, lighting, rendering · 
 | [threejs-devtools-mcp](https://github.com/DmitriyGolub/threejs-devtools-mcp) | [AI] [Code] | 69 tools to inspect and change a live scene | Debugging and tuning | MIT |
 | [slop-bench](https://github.com/dailydotdev/slop-bench) | [AI] [Look] | Study of what stops generic AI web design | Menus and game websites | MIT |
 | [vite-plugin-singlefile](https://github.com/richardtallent/vite-plugin-singlefile) | [Code] | Puts all code into one HTML file | Sharing a game as one file | MIT |
+
+## Model checks, collisions and testing
+| Repo | Tags | What is inside | Game use | License |
+|---|---|---|---|---|
+| [glTF-Transform](https://github.com/donmccurdy/glTF-Transform) | [Code] | Reads, edits and shrinks glTF models | Smaller web assets | MIT |
+| [glTF-Validator](https://github.com/KhronosGroup/glTF-Validator) | [Code] | Validates glTF files and reports stats | Catching broken exports | Apache-2.0 |
+| [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) | [Code] | Fast raycasts against Three.js meshes | Shooting and collision checks | MIT |
+| [playwright](https://github.com/microsoft/playwright) | [Code] | Drives a browser from scripts | Automated playtests | Apache-2.0 |

@@ -106,3 +106,32 @@ A reply on the design post warns that images can carry hidden instructions for A
 - Pick one place, one time of day and five colors.
 - Five short sounds made in code with Web Audio are enough. Add a mute button.
 - Hand a friend your phone, say nothing, and note every pause.
+
+## Blender with Claude (from [Semichenko's guide](https://x.com/semichenkko/status/2125607927939551327))
+- Build measurable objects (props, buildings, vehicles) in code. Get characters and creatures from a generator, then clean and rig them.
+- Keep a rules file (units, triangle budget, max fix rounds) and add each correction to it.
+- Use flat orthographic reference views, and have the AI write a parts list with measurements before modeling.
+- One part per prompt. Judge with numbers, and use a fresh reviewer that did not build it.
+- The official Blender MCP runs AI-written code with no guards. Work on copies.
+- The official and community add-ons use the same port; run only one.
+- Scene prompts ([example](https://x.com/semichenkko/status/2138433729584640295)) name the materials, props, weather, camera motion, render settings and the faults to remove.
+
+## Measure renders with OpenCV (from [a post in Chinese](https://x.com/Linwzot/status/2138187082090844186))
+- Lock camera and light, then compare black silhouettes and a difference heatmap with the reference.
+- Check front, 45 degrees, side and back. Hold a few views back for the final check.
+- Show the AI one or two combined images per round and cap the rounds.
+
+## Ask before building (from [Rumored God's post](https://x.com/RumoredGod/status/2138401932943511872))
+- Give the goal and folder, then tell the AI to ask you questions before it starts.
+- For the next stage, ask how it plans to do it and where it will get references.
+
+## Small agent studio (from [Chase's guide](https://x.com/0xChaseTM/status/2136175958335881327))
+- One owner per task, separate git worktrees, and a task file with pass conditions.
+- Fixed physics step (120 Hz in the guide), separate from drawing.
+- Give QA exact things to test, with recordings as proof.
+
+## Motion pieces in stages (from [Blaber's post](https://x.com/4rblaber/status/2138001015706206558))
+Art direction, type, procedural shapes, camera, lighting, compositing, delivery. Agree on the look before expensive renders. The pages show an Anthropic logo, but nothing shows they are official.
+
+## Boss fights (from [Fanrex's post](https://x.com/Oxfanrex/status/2138058407961862398))
+- Get the dodge right first, tune timings while playing, and let someone else test.

@@ -34,3 +34,8 @@ Tags: [AI] uses an AI agent or model · [Model] 3D objects · [World] levels and
 | [PartCrafter](https://github.com/wgsxm/PartCrafter) | [AI] [Model] | Generates a model as separate parts | Props with movable pieces | MIT |
 | [supersplat](https://github.com/playcanvas/supersplat) | [Model] | Browser editor for 3D Gaussian splats | Cleaning up scanned scenes | MIT |
 | [gsplat](https://github.com/nerfstudio-project/gsplat) | [AI] [World] | GPU library for training splats. Needs CUDA | Scanned backgrounds | Apache-2.0 |
+
+## Hunyuan 2.1
+| Repo | Tags | What is inside | Game use | License |
+|---|---|---|---|---|
+| [Hunyuan3D-2.1](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1) | [AI] [Model] | Textured 3D asset from an image | Creatures and props | Tencent license. **Not for the EU, UK or South Korea** |

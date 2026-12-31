@@ -35,3 +35,10 @@ Tags: [AI] uses an AI agent or model · [Feel] effects and game juice · [Code] 
 | [skills](https://github.com/anthropics/skills) | [AI] | Example skill folders for Claude | Templates for your own skills | Check each skill folder |
 | [servers](https://github.com/modelcontextprotocol/servers) | [AI] [Code] | Reference MCP servers | Connecting Claude to local tools | Apache-2.0 |
 | [brainmaxxing](https://github.com/poteto/brainmaxxing) | [AI] | Markdown memory vault and skill upkeep for Claude Code | Keeping project rules between sessions | MIT |
+
+## Agent pipeline tools
+| Repo | Tags | What is inside | Game use | License |
+|---|---|---|---|---|
+| [anthropic-sdk-python](https://github.com/anthropics/anthropic-sdk-python) | [AI] [Code] | Python library for the Claude API (paid, needs a key) | Your own agent scripts | Apache-2.0 library |
+| [dvc](https://github.com/treeverse/dvc) | [Code] | Versions large files next to git | Models and textures | Apache-2.0 |
+| [opencv](https://github.com/opencv/opencv) | [Code] | Image analysis library | Comparing model renders with references | Apache-2.0 |

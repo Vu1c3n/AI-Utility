@@ -26,3 +26,8 @@ Tags: [AI] uses an AI agent or model · [Anim] movement and rigging · [Feel] ef
 | Repo | Tags | What is inside | Game use | License |
 |---|---|---|---|---|
 | [handcraft](https://github.com/kevintngo/handcraft) | [Anim] | 64 hand motions at 60 fps for Blender, glTF and Unreal | First-person hands, gestures | MIT |
+
+## Motion from text
+| Repo | Tags | What is inside | Game use | License |
+|---|---|---|---|---|
+| [motion-diffusion-model](https://github.com/GuyTevet/motion-diffusion-model) | [AI] [Anim] | Human motion from a written description | Attack and gesture drafts | MIT code; SMPL and datasets have their own terms |

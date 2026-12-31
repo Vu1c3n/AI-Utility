@@ -6,19 +6,21 @@ Saved GitHub repos, split by use. Each file tags what a repo holds, how it helps
 |---|---|
 | [MODELING.md](MODELING.md) | 3D Modeling and Blender (19) |
 | [MATERIALS.md](MATERIALS.md) | Materials, Lighting and Render Review (9) |
-| [PHOTO-TO-3D.md](PHOTO-TO-3D.md) | Photo and Image to 3D (15) |
-| [ANIMATION.md](ANIMATION.md) | Rigging and Animation (7) |
+| [PHOTO-TO-3D.md](PHOTO-TO-3D.md) | Photo and Image to 3D (16) |
+| [ANIMATION.md](ANIMATION.md) | Rigging and Animation (8) |
 | [WORLDS.md](WORLDS.md) | Worlds and Procedural Generation (10) |
-| [ENGINES.md](ENGINES.md) | Engines and Rendering (24) |
-| [WEB-GAMES.md](WEB-GAMES.md) | Web Game Building Blocks (12) |
-| [GAME-DEV-AI.md](GAME-DEV-AI.md) | AI Agents, Unity and Roblox (12) |
-| [UI-MOTION.md](UI-MOTION.md) | UI and Motion (12) |
+| [ENGINES.md](ENGINES.md) | Engines and Rendering (25) |
+| [WEB-GAMES.md](WEB-GAMES.md) | Web Game Building Blocks (16) |
+| [GAME-DEV-AI.md](GAME-DEV-AI.md) | AI Agents, Unity and Roblox (15) |
+| [UI-MOTION.md](UI-MOTION.md) | UI and Motion (21) |
 | [2D-AND-LEVELS.md](2D-AND-LEVELS.md) | 2D Art and Level Editors (4) |
 | [CAD-AND-PRINTING.md](CAD-AND-PRINTING.md) | CAD and 3D Printing for Agents (9) |
-| [VIDEO.md](VIDEO.md) | Video and Trailers (3) |
+| [VIDEO.md](VIDEO.md) | Video and Trailers (4) |
 | [LIGHTING.md](LIGHTING.md) | Lighting and Relighting (7) |
 | [SOUNDS.md](SOUNDS.md) | Sound effects, music and voice |
 | [NOTES.md](NOTES.md) | Tips from the posts |
+| [CHECKLIST.md](CHECKLIST.md) | Checks before publishing |
+| [STORY.md](STORY.md) | Storytelling techniques |
 | [PROMPTS.md](PROMPTS.md) | 20 webpage style prompts |
 | [WEBSITES.md](WEBSITES.md) | Free websites for game making |
 

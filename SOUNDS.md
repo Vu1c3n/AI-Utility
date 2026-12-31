@@ -52,3 +52,8 @@ Tags: [UI] menus and buttons · [Hits] impacts, crashes, combat · [Move] footst
 | [kokoro](https://github.com/hexgrad/kokoro) | [Creature] | Small text-to-speech model | Narrator and character lines | Apache-2.0 |
 | [HunyuanVideo-Foley](https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley) | [Hits] [Move] [World] | Makes sound effects to match a video | Trailers and cutscenes | Tencent license. Not for the EU, UK or South Korea |
 | [LMMS](https://github.com/LMMS/lmms) | [Music] | Desktop music studio with piano roll and beat editor | Composing soundtracks | GPL |
+
+## Character voices
+| Repo | Tags | What is inside | Game use | License |
+|---|---|---|---|---|
+| [F5-TTS](https://github.com/SWivid/F5-TTS) | [Creature] | Text to speech | Placeholder dialogue | MIT code; **models are CC BY-NC (no commercial use)** |

@@ -47,3 +47,8 @@ Tags: [World] levels and places · [Look] textures, lighting, rendering · [Feel
 |---|---|---|---|---|
 | [tinyrenderer](https://github.com/ssloy/tinyrenderer) | [Code] | Course that builds a software renderer | Learning how shaders work | zlib |
 | [genesis-world](https://github.com/Genesis-Embodied-AI/genesis-world) | [Code] [AI] | Physics simulator with a renderer, made for robotics | Destruction and soft-body experiments | Apache-2.0 |
+
+## Tuning tools
+| Repo | Tags | What is inside | Game use | License |
+|---|---|---|---|---|
+| [imgui](https://github.com/ocornut/imgui) | [Code] | Debug panels inside a C++ game | Changing timings and damage while playing | MIT |
