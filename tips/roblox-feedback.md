@@ -45,6 +45,7 @@ No player names or chat are stored. https://create.roblox.com/docs/cloud
 - Unit tests: jest-lua in Studio. Format and lint: StyLua, selene, luau-lsp (repos/roblox.md).
 
 ## Without Studio open
+Simulators that need no Studio or login: repos/roblox.md, "Test loop without Studio". Order: rbx-headless, then luau-playtest, then an Open Cloud run for real-engine checks.
 - Open Cloud Luau Execution runs a script on Roblox servers against an uploaded place and returns logs. Physics and the place's own scripts do not run there, so it is not a playtest.
 - Use a private test place and a key limited to it. Never put the key in the repo or chat.
 - https://create.roblox.com/docs/cloud/reference/features/luau-execution

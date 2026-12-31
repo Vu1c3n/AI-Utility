@@ -50,3 +50,14 @@ JohnnyMorganz/wally-package-types | Restores types for Wally packages; Type chec
 grilme99/roblox-project-template | Starter project with Rojo and Wally; New game setup | MIT
 Quenty/NevermoreEngine | Large module collection; Ready-made systems | MIT
 Roblox/creator-docs | Official documentation source; Looking up APIs offline | !MIT code; text is CC BY 4.0
+
+## Test loop without Studio
+Simulators approximate the engine. Several are new: review before running.
+Intelfy-Co/rbx-headless | Headless tests with simulated players, forced save failures, MCP server; Main agent loop | MIT
+nequs96/luau-playtest | Simulated player plays your real game rules many times; Balance, pacing, stuck points | MIT
+kohltastrophe/sert | Tests, simulation and fake Studio services; Logic and random-input bugs | MIT
+Virtualdesign0/rbxtest | Headless test runner with coverage and MCP server; Unit tests | MIT
+saedosae/rbxsim | Studio-free simulator with renderer for agents; Screens without Studio | none
+christopher-buss/jest-roblox-cli | Runs Jest tests in Open Cloud (or Studio); Real-engine tests | MIT
+m4bwav/roblox-agent | Agent skills for checks and Open Cloud; Teaching the agent the loop | MIT
+Roblox/place-ci-cd-demo | Official sample of Open Cloud testing, last updated 2024; Reference | MIT
