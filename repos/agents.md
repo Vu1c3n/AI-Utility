@@ -10,9 +10,6 @@ CoplayDev/unity-mcp | Connects AI assistants to the Unity editor; Building scene
 undreamai/LLMUnity | Language models inside Unity; Characters you can talk to | Apache
 MirrorNetworking/Mirror | Networking library for Unity; Online multiplayer | MIT
 
-## Roblox
-JohnnyMorganz/luau-lsp | Language server for Luau; Catching type errors in Roblox scripts | MIT
-
 ## Godot
 Coding-Solo/godot-mcp | Lets an agent run Godot and read debug output; Building and fixing by asking | MIT
 
