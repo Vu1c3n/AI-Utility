@@ -17,3 +17,15 @@ kevintngo/handcraft | 64 hand motions at 60 fps for Blender, glTF and Unreal; Fi
 
 ## Motion from text
 GuyTevet/motion-diffusion-model | Human motion from a written description; Attack and gesture drafts | !MIT code; SMPL and datasets have their own terms
+
+## Video to motion and cleanup
+zju3dv/GVHMR | Full-body 3D motion from one video; Attack and emote reference | !Custom: not for commercial games; needs SMPL
+cure-lab/SmoothNet | Smooths jittery pose sequences; Cleaning captured motion | !Apache file, but README says non-commercial research; uses SMPL data
+facebookresearch/momentum | Human kinematics and optimization library; Posing and constraints | MIT
+nkeeline/Keemap-Blender-Rig-ReTargeting-Addon | Moves animation between rigs in Blender; Reusing clips on your character | GPL
+fabiencollet/blender-tweenMachine | Makes in-between poses; Timing keyframes | MIT
+Hans-xwh/wiggle-bones | Springy bones in Blender; Hair, capes, tails | GPL
+eth-ait/aitviewer | Views and checks 3D motion sequences; Spotting bad frames | MIT
+
+## Check any animation
+Scrub frame by frame and play it: no sliding feet or hands, no joint snaps, varied speed, followers lag behind.

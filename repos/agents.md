@@ -23,3 +23,6 @@ poteto/brainmaxxing | Markdown memory vault and skill upkeep for Claude Code; Ke
 anthropics/anthropic-sdk-python | Python library for the Claude API (paid, needs a key); Your own agent scripts | Apache library
 treeverse/dvc | Versions large files next to git; Models and textures | Apache
 opencv/opencv | Image analysis library; Comparing model renders with references | Apache
+
+## Game skill packs
+gamedev-skills/awesome-gamedev-agent-skills | 82 game dev skills for 12 engines incl. Roblox, with a build-and-playtest loop; Better agent game work | Apache

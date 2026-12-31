@@ -14,3 +14,10 @@
 - [Motion design, 3D and game studio playbook](https://x.com/cryptowluha/status/2135348319060631932)
 - [Motion design studio guide](https://x.com/woodxbt/status/2135151437453631831)
 - aigame2027.xyz: an AI game building roadmap someone shared in a reply thread
+
+## Added 2026-12-31
+- [12 fixes for cheap-looking AI games](https://x.com/leolee_log/status/2138579163963633759): images
+- [10 AAA scene tricks](https://x.com/Kong_Hank/status/2138347402813923389): images with before/after
+- [Game dev skill pack](https://x.com/Linwzot/status/2138387154896335219)
+- [10 combat mechanics](https://x.com/Demetrius_Grego/status/2138394363722117586): images
+- [7 animation repos](https://x.com/mrzzaro/status/2138320837862166590)

@@ -33,3 +33,16 @@ The author says two very different results came from the same model, scene and c
 - Answer each change with a few lines of numbers and problems first. Use a picture only to judge looks.
 - Write the rules for "correct" next to the model so they are checked every time.
 - When the AI makes a mistake, fix the instructions or add a check.
+
+## 10 cues instead of "make it realistic" (from [KyLove's post](https://x.com/Kong_Hank/status/2138347402813923389))
+Change one cue at a time with the camera fixed, then compare before and after.
+- Wet ground: darken it, pool water in dips, sharp reflections in puddles only. Not uniform gloss.
+- Light shafts: sun through a window, thin dust volume, pillars breaking the beam. Not heavy fog.
+- Distance: separate ranges, less contrast and more sky color far away; keep foreground crisp.
+- Wear: paint chips on touched edges, grime in recesses; leave clean areas. Not even scratches.
+- Snow: press footprints heel then toe with a raised rim, alternating; no sliding.
+- Water: color by depth, foam at shallow rocks that breaks apart. Not a fixed white outline.
+- Night: one focal point, cool ambient, one warm light. Do not lift every shadow.
+- Story: an interrupted routine and one out-of-place clue; keep the space around it clear.
+- Armor: bevel thick edges, separate paint from bare metal, one broad light strip.
+- Wind: roots fixed, a gust moving across the field, heavier stems lagging.

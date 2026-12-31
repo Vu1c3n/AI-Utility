@@ -24,3 +24,16 @@ Source: [Jessica74087045](https://x.com/Jessica74087045/status/21380854098589941
 
 ## Boss fights (from [Fanrex's post](https://x.com/Oxfanrex/status/2138058407961862398))
 - Get the dodge right first, tune timings while playing, and let someone else test.
+
+## Starting numbers (from [Demetrius' post](https://x.com/Demetrius_Grego/status/2138394363722117586); tune by playing)
+Frames at 60 fps.
+- Attack phases: wind-up 6-8 frames light, 16-24 heavy; hitbox live only 2-4; long recovery on strong moves so a miss can be punished.
+- Hitstop: 2-3 light, 5-7 heavy, 10+ parry or KO. Freeze the two fighters only, not particles or camera; a 2-4 px jitter helps.
+- Input buffer 100-150 ms; newest input wins. 300 ms or more fires stale actions.
+- Cancels: only in tagged recovery windows, blending over 2-3 frames.
+- Telegraph: hold the wind-up, then snap; flash and sound 250-400 ms before impact.
+- Dodge i-frames: start on frame 1, last 200-300 ms, then leave a vulnerable recovery.
+- Parry: first 120-180 ms of a block; reward with a stagger.
+- Attack hitboxes 10-20% past the visual; player hurtbox slightly smaller.
+- Hit reaction follows the strike direction; light and heavy hits get different shake and sound.
+- Crowds: 1-2 attack tokens. Others circle or taunt. Avoid attacks from off screen.
