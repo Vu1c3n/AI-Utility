@@ -95,3 +95,14 @@ A reply on the design post warns that images can carry hidden instructions for A
 - Let the game type set the map: PvP gets an arena, an RPG an open world, arcade a minigame space.
 - Have the AI make a mood board from similar games.
 - Make the assets one by one (the post uses bob), assemble, add shaders, then make many small fixes.
+
+## First game with AI (from [Alex Prompter's post](https://x.com/alex_prompter/status/2138224887424802987))
+- Start with one verb and what gets in its way. One sentence: you do X, while Y, before Z.
+- Draw the loop first, then test it with plain gray boxes before any art.
+- First prompt has four parts: game, controls, rules, build. Ask for one HTML file with the tuning numbers listed at the top.
+- Change one thing per message.
+- Ask for effects by name: easing, input buffer, coyote time, screen shake, hit stop, particles, i-frames, hitbox size, telegraph.
+- Have the AI simulate hundreds of games as a perfect, a new and a careless player to check fairness.
+- Pick one place, one time of day and five colors.
+- Five short sounds made in code with Web Audio are enough. Add a mute button.
+- Hand a friend your phone, say nothing, and note every pause.

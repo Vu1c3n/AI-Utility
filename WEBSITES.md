@@ -16,6 +16,7 @@ Not GitHub repos. From a shared list, descriptions not checked site by site. Rea
 | [Shadertoy](https://shadertoy.com) | Shader examples; check each license |
 | [Red Blob Games](https://redblobgames.com) | Pathfinding and map tutorials |
 | [Easings](https://easings.net) | Animation curves |
+| [Gamedev cheatsheet](https://gamedev-cheatsheet.com) | Game feel terms with pictures |
 | [Game Developer](https://gamedeveloper.com) | Articles and postmortems |
 | [GDC Vault free](https://gdcvault.com/free) | Conference talks |
 | [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com) | Accessibility checklist |
