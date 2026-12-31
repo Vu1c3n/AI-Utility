@@ -1,7 +1,7 @@
 # AI Utility: resource directory
 
 ## For AI agents
-1. Pick one file below and open only that file. Do not read the whole repo.
+1. Pick one file below and open only that file. Do not read the whole repo. In skills/, read INDEX.md, then one skill.
 2. Unsure which? With a shell: `grep -ri "keyword" repos/`
 3. Repo URL = https://github.com/ + owner/repo
 4. License starting with `!` = restricted or unclear: read it before use. `none` = no license file, so do not copy the code.
@@ -30,6 +30,7 @@ repos/prompts-memory.md | prompt testing, token counts, story memory (5)
 repos/apps.md | desktop apps, key storage, many AI providers (9)
 
 ## Tips (only if the task needs them)
+skills/gamedev/INDEX.md | 82 full game dev skills (engines incl. Roblox, game loop, genres)
 tips/ai-problems.md | proof-it-works routine, AI failure fixes
 tips/design.md | read before any design work; varied, non-generic looks, look log
 tips/roblox.md | making Roblox games: Studio setup, rules, release
