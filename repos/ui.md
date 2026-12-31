@@ -1,0 +1,30 @@
+# ui: owner/repo | what; use | license
+
+## Animation libraries
+motiondivision/motion | Animation for JavaScript, React and Vue with springs and gestures; Menus and HUD movement | MIT
+CreateJS/TweenJS | Simple tweening; Sliding and fading things | MIT
+jeremyckahn/shifty | Small tweening engine; Your own animation system | MIT
+franciscop/ola | Smoothly changes numbers in real time; Health bars and score counters | MIT
+airbnb/lottie-web | Plays After Effects animations exported as JSON; Animated icons and rewards | MIT
+
+## Drawing and graphics
+jonobr1/two.js | 2D drawing in SVG, canvas or WebGL; Vector art games | MIT
+konvajs/konva | 2D canvas framework for interactive shapes; Inventory drag and drop, level editors | MIT
+lume/lume | 3D scenes written as HTML elements; 3D menus and pages | MIT
+
+## Video and GIF from code
+motion-canvas/motion-canvas | Code-made vector animations with a preview editor; Devlog explainers | MIT
+ManimCommunity/manim | Math explainer animations; Explaining game systems | MIT
+remotion-dev/remotion | Videos made with React; Trailers and clips | !Free for individuals and teams up to 3; companies may need a license
+mattdesl/gifenc | Small GIF encoder; Sharing gameplay GIFs | MIT
+
+## Design skills for AI
+pbakaus/impeccable | Skill that checks and fixes generic-looking design; Menus and game sites | Apache
+Leonxlnx/taste-skill | Design skill for layout and copy from a brief; Landing pages | MIT
+nextlevelbuilder/ui-ux-pro-max-skill | UI and UX guidance across frameworks; Menu and HUD design | MIT
+Nutlope/hallmark | Design skill aimed at avoiding the AI look, with themes; Game landing pages | MIT
+emilkowalski/skills | Interface polish and animation judgment; Button and menu feel | MIT
+VoltAgent/awesome-design-md | DESIGN.md write-ups of real company sites; Studying a style; do not copy a brand | MIT
+kaankiziltug/logo-design-skill | Logo design skill; Game and studio logos | MIT
+greensock/gsap-skills | Official skills for using GSAP animation; Title screens and transitions | MIT
+enesozturk/dimensional-drawing | Makes a measured spec drawing of a UI part; Documenting HUD spacing | MIT

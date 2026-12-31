@@ -1,0 +1,27 @@
+# photo-to-3d: owner/repo | what; use | license
+
+## Object from a picture
+microsoft/TRELLIS.2 | Image to 3D model; Props and collectibles from concept art | MIT
+VAST-AI-Research/TripoSG | High-detail image to 3D shape; Characters and objects from drawings | !MIT. The demo's preprocessing step is non-commercial
+img2threejs/img2threejs | One photo to an editable Three.js model made of code. Installer is Mac and Linux only; Web game props without model files | Apache
+
+## Scenes from photos
+Tencent-Hunyuan/HunyuanWorld-1.0 | Photo to explorable 3D world; Backdrops and level ideas | !Tencent license. not EU/UK/KR
+facebookresearch/vggt | Camera and 3D shape from photos; Capturing a real place | !Own license. Only the Commercial checkpoint allows commercial use
+ByteDance-Seed/Depth-Anything-3 | Depth and 3D from photos or video; Depth effects and scans | !Apache code. Large and giant models are mostly CC BY-NC
+
+## More generators
+Tencent-Hunyuan/Hunyuan3D-2 | Textured 3D models from images or text; Props and creatures | !Tencent license. not EU/UK/KR
+IvanGlazyrin/hf-assets-mcp | Makes images, meshes, sound and music through free Hugging Face Spaces; Assets without your own GPU | !MIT code. Check each model used
+
+## People, parts and splats
+eth-ait/GaussianHaircut | Rebuilds hair strands from a video of one person; Hair reference | !CC BY-NC: no commercial use
+geopavlakos/hamer | 3D hands from images; Hand poses | !MIT code; needs the MANO model, which has its own terms
+facebookresearch/sam-3d-objects | Objects in a photo turned into 3D meshes; Props from photos | !SAM License (custom)
+VAST-AI-Research/TripoSR | Fast mesh from a single image; Rough props | MIT
+wgsxm/PartCrafter | Generates a model as separate parts; Props with movable pieces | MIT
+playcanvas/supersplat | Browser editor for 3D Gaussian splats; Cleaning up scanned scenes | MIT
+nerfstudio-project/gsplat | GPU library for training splats. Needs CUDA; Scanned backgrounds | Apache
+
+## Hunyuan 2.1
+Tencent-Hunyuan/Hunyuan3D-2.1 | Textured 3D asset from an image; Creatures and props | !Tencent license. not EU/UK/KR

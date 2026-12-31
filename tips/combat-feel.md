@@ -1,0 +1,26 @@
+# Combat feel
+## Combat feel: 20 tricks
+Source: [Jessica74087045](https://x.com/Jessica74087045/status/2138085409858994182)
+1. Hitstop: Freeze attacker and target 2-5 frames on a real hit, longer for heavy. Avoid: Pauses that stall combos.
+2. Anticipation: Short wind-up pose, longer for charged attacks. Avoid: Making every attack slow.
+3. Follow-through: Weapon keeps moving, then a short recovery. Avoid: Snapping back to idle.
+4. Impact flash: Target flashes 1-3 frames. Avoid: Bright full-screen flashes; offer a reduced setting.
+5. Squash and stretch: Squash on the hit axis, spring back. Avoid: Deforming the collision box.
+6. Screen shake: Short, fading shake on big hits, adjustable in settings. Avoid: Shaking on every hit.
+7. Camera kick: Small nudge in the strike's direction. Avoid: Losing sight of the enemy.
+8. Hit sparks: Brief particles at the contact point. Avoid: Spawning them at the target's center.
+9. Knockback: Push along the attack, stop at walls. Avoid: Light hits pushing foes out of combo range.
+10. Hitstun and stagger: Short interrupt with a recoil pose. Avoid: Endless stun-locks.
+11. Attack trails: Fading arc that matches the real reach. Avoid: A huge arc on a tiny hitbox.
+12. Active frames: Damage only mid-swing (example: 7 wind-up, 4 active, 9 recovery). Avoid: Hitbox on through recovery.
+13. Input buffer: Remember an early press briefly, use it once. Avoid: A buffer so long old inputs fire.
+14. Forgiving hitboxes: A tiny margin so visible near-contact counts. Avoid: Invisible extra reach.
+15. Cancel windows: Some moves cancel into dodge, block or attack in set windows. Avoid: Canceling on any frame.
+16. Layered hit audio: Whoosh on swing, crisp contact and low thud on hit. Avoid: Impact sounds on misses.
+17. Combo escalation: Each hit in a chain gets more payoff; reset when the window ends. Avoid: Weak openers.
+18. Enemy telegraphs: Clear pose or sound, then a punish window. Avoid: Same cue for different timings.
+19. Perfect parry: Timed block gives flash, pause and a counter opening. Avoid: A window as wide as a normal block.
+20. Finisher slow motion: Brief slowdown on a decisive hit only. Avoid: Slow motion on every enemy.
+
+## Boss fights (from [Fanrex's post](https://x.com/Oxfanrex/status/2138058407961862398))
+- Get the dodge right first, tune timings while playing, and let someone else test.
