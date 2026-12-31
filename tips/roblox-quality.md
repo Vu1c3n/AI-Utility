@@ -24,3 +24,5 @@
 
 ## Report
 What works with evidence, what is untested, and the three weakest parts to improve next. Never invent asset IDs or claim a test that was not run.
+
+For ways to find errors, read tips/roblox-feedback.md.
