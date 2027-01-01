@@ -1,0 +1,31 @@
+<!-- Built by tools/build_library.py. Edit repos/, prompts/ or skills/, not this file. -->
+
+[Back to the start](../README.md)
+
+# Materials
+
+Textures and surfaces. 9 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+
+
+## Textures and materials
+
+- **[claude-procedural-texture-generation](https://github.com/cbevss/claude-procedural-texture-generation)** by cbevss<br>Skill that writes tileable PBR textures from code.<br>Good for: ground, walls, wood, metal.<br>**Open** (MIT)
+
+- **[claude-photorealistic-materials](https://github.com/cbevss/claude-photorealistic-materials)** by cbevss<br>Skill for believable materials that survive export.<br>Good for: matching Blender and Three.js looks.<br>**Open** (MIT)
+
+- **[DeepBump](https://github.com/HugoTini/DeepBump)** by HugoTini<br>Normal and height maps from one picture.<br>Good for: adding surface depth to flat textures.<br>**Share-alike** (GPL)
+
+- **[Materialize](https://github.com/BoundingBoxSoftware/Materialize)** by BoundingBoxSoftware<br>Turns a photo into material maps (Windows, from the source post).<br>Good for: custom textures from your own photos.<br>**Share-alike** (GPL)
+
+- **[ucupaint](https://github.com/ucupumar/ucupaint)** by ucupumar<br>Layered texture painting in Blender.<br>Good for: hand-painted characters and props.<br>**Share-alike** (GPL)
+
+- **[dream-textures](https://github.com/carson-katri/dream-textures)** by carson-katri<br>Text to texture inside Blender.<br>Good for: textures and concept art.<br>**Share-alike** (GPL)
+
+- **[polyhavenassets](https://github.com/Poly-Haven/polyhavenassets)** by Poly-Haven<br>Blender add-on for the Poly Haven library.<br>Good for: ready-made wood, stone, metal, models and skies.<br>**Share-alike** (GPL add-on)
+
+
+## Lighting and review
+
+- **[Gaffer](https://github.com/gregzaal/Gaffer)** by gregzaal<br>Light control panel for Blender.<br>Good for: lighting scenes and promo renders.<br>**Look only:** no license
+
+- **[realistic](https://github.com/Haoming9527/realistic)** by Haoming9527<br>Lighting, camera and blind visual review tools for an agent.<br>Good for: getting a second opinion on a render.<br>**Open** (MIT)

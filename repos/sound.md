@@ -25,10 +25,10 @@ code4fukui/sound-cc0 | 9 sounds: bells, party crackers, a switch, laughter; Cele
 facebookincubator/Meta-open-sound | Piano and guitar note samples, plus Oculus Audio Pack 1: 289 effects such as footsteps, doors, animals, ambience and music stings; Soundtracks, adventure and VR games | !Instruments CC0. Oculus pack is CC BY 4.0: you must give credit | UI Hits Move World Creature Music
 
 ## Make or play sounds
-chr15m/jsfxr | Design your own retro effects | Unlicense
-KilledByAPixel/ZzFX | Tiny effects written in code | MIT
-Tonejs/Tone.js | Music and synths in the browser | MIT
-goldfire/howler.js | Playing audio files in web games | MIT
+chr15m/jsfxr | Design your own retro effects; Coins, jumps and hits in arcade games | Unlicense
+KilledByAPixel/ZzFX | Tiny effects written in code; Small web games with no sound files | MIT
+Tonejs/Tone.js | Music and synths in the browser; Music toys and adaptive music | MIT
+goldfire/howler.js | Plays audio files in the browser; Web games with recorded sounds | MIT
 
 ## AI sound, voice and music
 ACE-Music/ACE-Step-1.5 | Turns a prompt and lyrics into a song on your computer; Soundtracks | MIT | Music
