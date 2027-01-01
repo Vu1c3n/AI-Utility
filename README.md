@@ -19,6 +19,12 @@ Task:
 
 To look something up yourself, find your goal below. **Guide** is what to know. **Tools** is what to use.
 
+## See it in use
+
+[**Tail Lamp**](examples/tail-lamp/README.md) is a five-minute browser game built from start to finish with this repo. The folder has the game, a trailer, and [notes on every step](examples/tail-lamp/PROCESS.md).
+
+[![Tail Lamp, a railway signal box at night](examples/tail-lamp/media/play.jpg)](examples/tail-lamp/README.md)
+
 ## Make a game
 
 | I want to | Guide | Tools |

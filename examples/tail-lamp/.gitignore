@@ -1,0 +1,8 @@
+node_modules/
+dist/
+shots/
+blender/out/
+blender/tex/*.png
+blender/tex/*.json
+.ruff_cache/
+__pycache__/

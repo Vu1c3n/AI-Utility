@@ -1,0 +1,347 @@
+@font-face {
+  font-family: Cabin;
+  src: url(./assets/cabin-medium.woff2);
+  font-weight: 500;
+}
+@font-face {
+  font-family: Cabin;
+  src: url(./assets/cabin-bold.woff2);
+  font-weight: 700;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #07090d;
+  color: #ece8d8;
+  font:
+    500 clamp(16px, 1.05rem + 0.25vw, 21px) / 1.4 Cabin,
+    "Gill Sans",
+    sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: 0;
+  cursor: default;
+}
+button {
+  font:
+    700 1em Cabin,
+    sans-serif;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 3px;
+  background: #b01c18;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #6d0f0c;
+}
+button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+button.quiet {
+  background: #1e4030;
+  box-shadow: 0 3px 0 #10261c;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #e2a816;
+  outline-offset: 3px;
+}
+#title {
+  position: fixed;
+  left: max(6vw, env(safe-area-inset-left));
+  bottom: max(7vh, 20px);
+  max-width: min(33em, 88vw);
+  transition: opacity 0.6s;
+}
+#title h1 {
+  font-size: clamp(3rem, 8.5vw, 6.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.16em;
+}
+#title p {
+  text-shadow:
+    0 1px 6px #000,
+    0 0 14px #000;
+  margin-bottom: 1em;
+}
+#title .small {
+  font-size: 0.86em;
+  margin: 1em 0 0;
+  color: #cfcab6;
+}
+#title div {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.off {
+  opacity: 0;
+  pointer-events: none;
+}
+#say {
+  position: fixed;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(46em, 94vw);
+  padding: 9px 18px 10px;
+  background: #0b1410eb;
+  border-radius: 3px;
+  text-align: center;
+  text-wrap: balance;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+#say.hide {
+  opacity: 0;
+}
+#who {
+  font-weight: 700;
+  color: #e9b93a;
+  font-size: 0.84em;
+}
+#who:empty {
+  display: none;
+}
+#phoneBtn {
+  position: fixed;
+  left: 50%;
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 4.6em);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+#phoneBtn[hidden] {
+  display: none;
+}
+#phoneBtn:active {
+  transform: translate(-50%, 3px);
+}
+#taps {
+  position: fixed;
+  transform: translate(-50%, 0);
+  display: flex;
+  gap: 7px;
+  pointer-events: none;
+}
+#taps i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffe2a0;
+  box-shadow: 0 0 0 2px #0009;
+}
+#taps i.p {
+  width: 12px;
+  background: none;
+  box-shadow: none;
+}
+#menuBtn {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  padding: 8px 16px;
+  min-height: 44px;
+  font-size: 0.86em;
+}
+#menuBtn[hidden] {
+  display: none;
+}
+dialog {
+  margin: auto;
+  border: 0;
+  border-radius: 4px;
+  background: #14271e;
+  color: inherit;
+  padding: 24px 28px;
+  max-width: min(36em, 94vw);
+  max-height: 92vh;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #000a;
+}
+dialog h2 {
+  margin-bottom: 0.4em;
+}
+dialog h3 {
+  margin: 0.9em 0 0.3em;
+}
+dialog label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+dialog input[type="range"] {
+  flex: 1;
+  accent-color: #e2a816;
+}
+dialog input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  accent-color: #b01c18;
+}
+dt {
+  font-weight: 700;
+}
+dd {
+  margin: 0 0 0.5em;
+  font-size: 0.93em;
+}
+dialog div {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+#book {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 14px;
+  background: #0006;
+}
+#book[hidden] {
+  display: none;
+}
+.page {
+  width: min(46em, 100%);
+  padding: 22px clamp(14px, 4vw, 40px) 26px;
+  color: #1b2140;
+  background: repeating-linear-gradient(#0000 0 35px, #8096a066 35px 36px), #ced4c8;
+  box-shadow:
+    0 18px 50px #000a,
+    inset 14px 0 18px -14px #0006;
+  border-radius: 2px;
+  line-height: 36px;
+}
+.page h2 {
+  font-size: 1.5em;
+  line-height: 36px;
+  color: #17191c;
+  margin-bottom: 0;
+}
+.page h2 span {
+  font-size: 0.62em;
+  font-weight: 500;
+  float: right;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th {
+  text-align: left;
+  color: #9a1f1b;
+  font-size: 0.84em;
+  line-height: 36px;
+  font-weight: 700;
+}
+td {
+  padding: 0 8px 0 0;
+  line-height: 36px;
+  border: 0;
+}
+th + th,
+td + td {
+  border-left: 1px solid #b05a50;
+  padding-left: 10px;
+}
+#verdict {
+  margin: 36px 0;
+  font-size: 1.02em;
+}
+#verdict b {
+  display: block;
+  font-size: 1.3em;
+  color: #17191c;
+}
+.page div:last-child {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+#stats {
+  position: fixed;
+  left: 8px;
+  top: 8px;
+  background: #000b;
+  padding: 4px 10px;
+  font-size: 14px;
+}
+@media (max-height: 480px) {
+  body {
+    font-size: 15px;
+  }
+  #title h1 {
+    font-size: 2.6rem;
+  }
+  #title p {
+    margin-bottom: 0.5em;
+  }
+  #title .small {
+    margin-top: 0.7em;
+  }
+  #say {
+    padding: 5px 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+#which {
+  position: fixed;
+  transform: translateX(-50%);
+  min-width: 48px;
+  padding: 2px 10px;
+  text-align: center;
+  font-size: 1.9em;
+  line-height: 1.2;
+  color: #17191c;
+  background: #ece8d8;
+  border-radius: 3px;
+  pointer-events: none;
+}
+#which[hidden] {
+  display: none;
+}
+/* a phone on its side: words go to the left of the levers, the telephone to the right, and the levers stay clear */
+@media (max-height: 480px) and (min-width: 700px) {
+  #say {
+    left: max(10px, env(safe-area-inset-left));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    transform: none;
+    max-width: 30vw;
+    text-align: left;
+  }
+  #phoneBtn {
+    left: auto;
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    transform: none;
+  }
+  #phoneBtn:active {
+    transform: translateY(3px);
+  }
+}

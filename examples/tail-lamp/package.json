@@ -1,0 +1,21 @@
+{
+  "name": "tail-lamp",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "test": "node test/rules.test.mjs && node test/players.mjs && node test/stuck.mjs && node test/advice.mjs && node test/messages.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@expo-google-fonts/cabin": "^0.4.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@gltf-transform/cli": "^4.5.1",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "playwright": "^1.66.1",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

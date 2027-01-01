@@ -7,6 +7,11 @@
 5. List what changed and why in plain words, and what is still untested.
 
 ## Problem -> fix
+- Own tests pass, game still broken: tests by the builder follow the builder's path. Give a fresh agent only the finished thing and ask it to play as a newcomer, then badly on purpose. Add one test per fault.
+- One lazy strategy wins: simulate "always do X" for every X the player can do.
+- A message is false in some state: list every state that can trigger it, including too early, too late and twice.
+- Auto-fix broke it: linters can remove imports or change code that only looks unused. Rerun everything after.
+- Silent failure, old files reused: check the end of the log and the file dates, not only that a file exists.
 - "Done" but broken: the routine above. Passing its own tests is not proof.
 - Almost right: one change at a time, read the diff.
 - Invented package: confirm it exists, who publishes it, and its history before installing.
