@@ -4,9 +4,9 @@
 
 # Worlds
 
-Terrain, plants, weather and generated places. 10 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Terrain, plants, weather and generated places. 14 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
-**Jump to:** [Generators](#generators), [Real places and 3D scenes](#real-places-and-3d-scenes), [Plants, noise and weather](#plants-noise-and-weather)
+**Jump to:** [Generators](#generators), [Real places and 3D scenes](#real-places-and-3d-scenes), [Plants, noise and weather](#plants-noise-and-weather), [Level building and ready models](#level-building-and-ready-models)
 
 
 ## Generators
@@ -36,3 +36,14 @@ Terrain, plants, weather and generated places. 10 tools. [What the license label
 - **[RainEffect](https://github.com/codrops/RainEffect)** by codrops<br>WebGL rain and water drops.<br>Good for: weather on screen.<br>**Check first:** No license file; README says free for personal and commercial work
 
 - **[FastNoiseLite](https://github.com/Auburn/FastNoiseLite)** by Auburn<br>Noise library in many languages.<br>Good for: terrain, caves, clouds.<br>**Open** (MIT)
+
+
+## Level building and ready models
+
+- **[TrenchBroom](https://github.com/TrenchBroom/TrenchBroom)** by TrenchBroom<br>Fast level editor in the style of Quake.<br>Good for: blocking out 3D levels.<br>**Share-alike** (GPL)
+
+- **[Starter-Kit-City-Builder](https://github.com/KenneyNL/Starter-Kit-City-Builder)** by KenneyNL<br>Small finished city builder for Godot.<br>Good for: learning building games.<br>**Open** (MIT)
+
+- **[Starter-Kit-3D-Platformer](https://github.com/KenneyNL/Starter-Kit-3D-Platformer)** by KenneyNL<br>Small finished 3D platformer for Godot.<br>Good for: learning movement and cameras.<br>**Open** (MIT)
+
+- **[open-source-3D-assets](https://github.com/ToxSam/open-source-3D-assets)** by ToxSam<br>Index of free 3D assets.<br>Good for: props and scenery.<br>**Check first:** CC0 index; check each asset

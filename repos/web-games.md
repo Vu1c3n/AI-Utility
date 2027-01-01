@@ -33,3 +33,13 @@ needle-tools/blood-3d-formats | Read, edit, check and compress glTF, KTX2, Draco
 dxu/wobble-fx | Interactive lessons on water, snow and fireworks shaders; Learning effects | !MIT code; some assets and formulas differ
 sloemo01/diorama | Guide and code kit for detailed three.js dioramas with a check step; Small scenes | MIT
 google/model-viewer | Shows a 3D model on a page, with AR; Model previews | Apache
+
+## More ways to build web games
+excaliburjs/Excalibur | Friendly 2D engine in TypeScript; First TypeScript game | BSD
+kaplayjs/kaplay | Simple 2D library with few lines per game; Game jams | MIT
+playcanvas/editor | Visual editor for PlayCanvas; 3D web scenes without much code | MIT
+pmndrs/react-three-fiber | three.js scenes as React parts; 3D inside a React site | MIT
+pmndrs/drei | Ready helpers for React Three Fiber; Cameras, controls, environment light | MIT
+pixiv/three-vrm | Shows VRM avatars in three.js; Anime-style characters | MIT
+brunosimon/folio-2025 | Finished drivable 3D portfolio with source; Learning polish and layout | !MIT code; check art and sound before reuse
+mrdoob/three-quake | Quake rebuilt for three.js; Studying a classic shooter's structure | GPL

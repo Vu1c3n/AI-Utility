@@ -4,7 +4,9 @@
 
 # Materials
 
-Textures and surfaces. 9 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Textures and surfaces. 10 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+
+**Jump to:** [Textures and materials](#textures-and-materials), [Lighting and review](#lighting-and-review), [Node-based textures](#node-based-textures)
 
 
 ## Textures and materials
@@ -29,3 +31,8 @@ Textures and surfaces. 9 tools. [What the license labels mean](../README.md#what
 - **[Gaffer](https://github.com/gregzaal/Gaffer)** by gregzaal<br>Light control panel for Blender.<br>Good for: lighting scenes and promo renders.<br>**Look only:** no license
 
 - **[realistic](https://github.com/Haoming9527/realistic)** by Haoming9527<br>Lighting, camera and blind visual review tools for an agent.<br>Good for: getting a second opinion on a render.<br>**Open** (MIT)
+
+
+## Node-based textures
+
+- **[material-maker](https://github.com/RodZill4/material-maker)** by RodZill4<br>Free node editor for game textures.<br>Good for: substance Designer alternative.<br>**Open** (MIT)

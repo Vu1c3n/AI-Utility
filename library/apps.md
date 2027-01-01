@@ -4,7 +4,9 @@
 
 # Apps
 
-Desktop apps, and apps that use several AI providers. 9 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Desktop apps, and apps that use several AI providers. 12 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+
+**Jump to:** [Desktop apps](#desktop-apps), [Many AI providers](#many-ai-providers), [Run AI on your own computer](#run-ai-on-your-own-computer)
 
 
 ## Desktop apps
@@ -29,3 +31,12 @@ Desktop apps, and apps that use several AI providers. 9 tools. [What the license
 - **[litellm](https://github.com/BerriAI/litellm)** by BerriAI<br>Python SDK and gateway for 100+ models.<br>Good for: one local endpoint.<br>**Check first:** MIT; enterprise parts licensed separately
 
 - **[ollama](https://github.com/ollama/ollama)** by ollama<br>Runs open models on your computer.<br>Good for: free offline option (models have own licenses).<br>**Open** (MIT)
+
+
+## Run AI on your own computer
+
+- **[llama.cpp](https://github.com/ggml-org/llama.cpp)** by ggml-org<br>Runs many open models on ordinary hardware.<br>Good for: free offline AI.<br>**Open** (MIT)
+
+- **[koboldcpp](https://github.com/LostRuins/koboldcpp)** by LostRuins<br>One-file program for story and role-play models.<br>Good for: offline chat RPG.<br>**Share-alike** (AGPL)
+
+- **[open-webui](https://github.com/open-webui/open-webui)** by open-webui<br>Chat page for local and online models.<br>Good for: one screen for many AIs.<br>**Check first:** Own license with branding rules

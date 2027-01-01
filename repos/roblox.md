@@ -61,3 +61,12 @@ saedosae/rbxsim | Studio-free simulator with renderer for agents; Screens withou
 christopher-buss/jest-roblox-cli | Runs Jest tests in Open Cloud (or Studio); Real-engine tests | MIT
 m4bwav/roblox-agent | Agent skills for checks and Open Cloud; Teaching the agent the loop | MIT
 Roblox/place-ci-cd-demo | Official sample of Open Cloud testing, last updated 2024; Reference | MIT
+
+## Agent skills and Studio control
+Roblox/roblox-studio-agent-plugin | Official plugin that connects Claude or Codex to Studio's built-in MCP server; Start here for Studio control | MIT
+EL4CTEO/roblox-skills | 23 skills with every example type-checked against the current API; Avoiding old or unsafe code | MIT
+TabooHarmony/roblox-brain | Skill library covering Studio, Open Cloud and publishing; Studio knowledge for agents | MIT
+RoDesignerAI/roblox-skills | Skills for UI, effects, combat and Blender export, from the makers of RoDesigner; Game UI and VFX | MIT
+EL4CTEO/rbx-studio-mcp | 35 Studio tools with screenshots and playtests; If the built-in server is not enough | MIT
+S4US/Roqer | Agent app for Studio that uses your Claude or ChatGPT plan; Building inside Studio | AGPL
+Roblox/cube | Roblox's own text to 3D research model; Studying how it works | !Research only, no games or products

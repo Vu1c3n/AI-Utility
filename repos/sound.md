@@ -41,3 +41,13 @@ SWivid/F5-TTS | Text to speech; Placeholder dialogue | !MIT code; models are CC 
 ## Voice studio and splitting songs
 debpalash/VoiceStudio | Local voice cloning, dubbing, narration; Your own or permitted voices only | !AGPL; default voice model is non-commercial
 adefossez/demucs | Splits a song into voice, drums, bass, other; Studying music | MIT
+
+## Speech and composing
+KittenML/KittenTTS | Very small voices that run on an ordinary processor; Quick character lines | Apache
+QwenLM/Qwen3-TTS | Describe a voice and have it speak; New character voices | Apache
+surge-synthesizer/surge | Free synthesizer plug-in; Instruments for your soundtrack | GPL
+spotify/basic-pitch | Turns a recording into notes (MIDI); Humming a tune into a song | Apache
+audacity/audacity | Sound editor; Trimming and cleaning effects | GPL
+tidalcycles/strudel | Music written as code in the browser. Work has moved to codeberg.org/uzu/strudel; Loops and live music | AGPL
+hkchengrex/MMAudio | Makes sound to match a video; Trying ideas | !MIT code; models are CC BY-NC
+multimodal-art-projection/YuE | Full songs, needs Linux and a 24 GB NVIDIA card; Song drafts | !Apache code; model is CC BY-NC with extra terms for creators

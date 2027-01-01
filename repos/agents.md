@@ -28,3 +28,18 @@ opencv/opencv | Image analysis library; Comparing model renders with references 
 gamedev-skills/awesome-gamedev-agent-skills | 82 game dev skills for 12 engines incl. Roblox, with a build-and-playtest loop; Better agent game work ; Full copy in skills/gamedev/ | Apache
 ## Working style
 cursor/plugins | Open folder pstack: Lauren Tan's skills for expert wording, design choices, attack-testing answers and proof; Better prompts and checks | MIT in pstack; check other folders
+
+## Build whole games by asking
+SummerEngine/summer | Game engine, command line and MCP tools for agents. Downloads a 660 MB app; Full games by asking | MIT
+genex-games/genex-desktop | Desktop app that builds in Unreal, Unity, Godot, Roblox or three.js. Windows version is an unsigned preview; One app for many engines | MIT
+IvanMurzak/Unity-MCP | Unity skills and tools with a build and test loop; Another Unity option | Apache
+IvanMurzak/Godot-MCP | Controls the Godot editor, written in C#; Another Godot option | Apache
+fennaraOfficial/fennara-godot-ai | Chat window and MCP inside Godot; Asking without leaving the editor | MIT
+a16z-infra/ai-town | Small town where AI characters live and talk; Studying AI characters | MIT
+
+## Better coding agents
+obra/superpowers | Skills that make an agent plan, test and review; Fewer half-finished builds | MIT
+oraios/serena | Lets an agent find and edit code by symbol; Large projects | !Mixed MIT and GPL parts
+ryoppippi/ccusage | Shows Claude Code token use by day and session; Saving tokens | MIT
+anomalyco/opencode | Open coding agent that works with many models; Alternative to Claude Code | MIT
+openai/codex | OpenAI's coding agent; Second opinion on code | Apache

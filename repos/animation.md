@@ -33,3 +33,7 @@ Scrub frame by frame and play it: no sliding feet or hands, no joint snaps, vari
 jaisurya-dev-art/rigby2d | 2D bone and mesh animation app, desktop or browser, for Godot, Unity, Defold, Cocos and Phaser; Spine alternative | MIT or Apache
 maxliebscher/animaJS | 329 animated animals for three.js with behavior; Wildlife in web games | MIT
 lovisdotio/motion2code | Skill that rebuilds a motion video as SVG and GSAP code and compares side by side; Copying timing, not art | MIT
+
+## Rigging and lip sync
+VAST-AI-Research/SkinTokens | Newer replacement for UniRig, skeleton and weights in one step; Rigging generated characters | MIT
+DanielSWolf/rhubarb-lip-sync | Turns speech into mouth shapes; Talking characters | MIT

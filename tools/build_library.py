@@ -22,13 +22,15 @@ TITLES = {  # file: (title, one plain sentence)
  'video': ('Video', 'Making, editing and shrinking video.'),
  'essays': ('Essays', 'Transcripts, editing, sources and thumbnails for video essays.'),
  'apps': ('Apps', 'Desktop apps, and apps that use several AI providers.'),
+ 'search': ('Search', 'Helping AI find, read and check things online.'),
+ 'study': ('Study', 'Learning to program, studying, papers and diagrams.'),
  'agents': ('Agents', 'Skills and connections that let an AI do more.'),
  'prompts-memory': ('Prompts and memory', 'Testing prompts and giving AI a memory.'),
  'code-safety': ('Code safety', 'Catching secrets, bad packages and mistakes in code.'),
 }
 NOTE = '<!-- Built by tools/build_library.py. Edit repos/, prompts/ or skills/, not this file. -->\n'
 OPEN = {'MIT', 'Apache', 'BSD', 'zlib', 'ISC', 'Unlicense', 'CC0', 'MIT or Apache', 'CC0 sounds, MIT code',
-        'CC0, public domain or Unlicense', 'MIT code, CC0 parts', 'Apache library', 'Apache code'}
+        'CC0, public domain or Unlicense', 'MIT code, CC0 parts', 'MIT or Unlicense', 'CC0 list, MIT code', 'Apache library', 'Apache code'}
 SHARE = re.compile(r'^(GPL|AGPL|LGPL|MPL)\b')
 LINE = re.compile(r'^([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+) \| (.+)$')
 problems = []

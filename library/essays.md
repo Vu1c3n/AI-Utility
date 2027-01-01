@@ -4,9 +4,9 @@
 
 # Essays
 
-Transcripts, editing, sources and thumbnails for video essays. 16 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Transcripts, editing, sources and thumbnails for video essays. 19 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
-**Jump to:** [Transcripts and captions](#transcripts-and-captions), [Edit and audio](#edit-and-audio), [Sources and writing](#sources-and-writing), [Thumbnails and layouts](#thumbnails-and-layouts), [More transcript tools](#more-transcript-tools)
+**Jump to:** [Transcripts and captions](#transcripts-and-captions), [Edit and audio](#edit-and-audio), [Sources and writing](#sources-and-writing), [Thumbnails and layouts](#thumbnails-and-layouts), [More transcript tools](#more-transcript-tools), [Writing with your own voice](#writing-with-your-own-voice)
 
 
 ## Transcripts and captions
@@ -54,3 +54,12 @@ Transcripts, editing, sources and thumbnails for video essays. 16 tools. [What t
 - **[whisper.cpp](https://github.com/ggml-org/whisper.cpp)** by ggml-org<br>Whisper on an ordinary computer, no Python.<br>Good for: offline transcripts.<br>**Open** (MIT)
 
 - **[yt-dlp](https://github.com/yt-dlp/yt-dlp)** by yt-dlp<br>Downloads videos and captions.<br>Good for: your own uploads or permitted clips, check the site's terms.<br>**Open** (Unlicense)
+
+
+## Writing with your own voice
+
+- **[humanizer](https://github.com/blader/humanizer)** by blader<br>Checks writing for 26 signs of AI style and can match your samples.<br>Good for: editing narration.<br>**Open** (MIT)
+
+- **[avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing)** by conorbronsdon<br>Finds and rewrites AI phrases.<br>Good for: second check on drafts.<br>**Open** (MIT)
+
+- **[story-skills](https://github.com/danjdewhurst/story-skills)** by danjdewhurst<br>Story bible, characters and scenes as files.<br>Good for: game stories and fiction.<br>**Open** (MIT)

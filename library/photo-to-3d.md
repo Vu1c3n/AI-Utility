@@ -4,9 +4,9 @@
 
 # Photo to 3D
 
-Turning pictures, scans and videos into 3D. 20 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Turning pictures, scans and videos into 3D. 24 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
-**Jump to:** [Object from a picture](#object-from-a-picture), [Scenes from photos](#scenes-from-photos), [More generators](#more-generators), [People, parts and splats](#people-parts-and-splats), [Hunyuan 2.1](#hunyuan-21), [Motion and more scanning tools](#motion-and-more-scanning-tools)
+**Jump to:** [Object from a picture](#object-from-a-picture), [Scenes from photos](#scenes-from-photos), [More generators](#more-generators), [People, parts and splats](#people-parts-and-splats), [Hunyuan 2.1](#hunyuan-21), [Motion and more scanning tools](#motion-and-more-scanning-tools), [Full pipelines and photogrammetry](#full-pipelines-and-photogrammetry)
 
 
 ## Object from a picture
@@ -65,3 +65,14 @@ Turning pictures, scans and videos into 3D. 20 tools. [What the license labels m
 - **[InstantMesh](https://github.com/TencentARC/InstantMesh)** by TencentARC<br>Image to mesh.<br>Good for: rough props. Last update January 2025.<br>**Open** (Apache)
 
 - **[nerfstudio](https://github.com/nerfstudio-project/nerfstudio)** by nerfstudio-project<br>Train and view scenes from photos.<br>Good for: scanned places.<br>**Open** (Apache)
+
+
+## Full pipelines and photogrammetry
+
+- **[image-to-3dlab](https://github.com/Bingeljell/image-to-3dlab)** by Bingeljell<br>AssetFurnace: picture or prompt to textured, rigged, moving character. Little tested on Windows, sends anonymous usage counts unless turned off.<br>Good for: game characters.<br>**Check first:** Apache app; each model it downloads has its own license
+
+- **[Meshroom](https://github.com/alicevision/Meshroom)** by alicevision<br>Builds a 3D model from many photos.<br>Good for: scanning real objects.<br>**Share-alike** (MPL)
+
+- **[colmap](https://github.com/colmap/colmap)** by colmap<br>Works out camera positions from photos.<br>Good for: first step for splats.<br>**Open** (BSD)
+
+- **[sam2](https://github.com/facebookresearch/sam2)** by facebookresearch<br>Cuts objects out of photos and video.<br>Good for: clean input for image to 3D.<br>**Open** (Apache)

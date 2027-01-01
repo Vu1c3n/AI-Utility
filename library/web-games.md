@@ -4,9 +4,9 @@
 
 # Web games
 
-Parts for games that run in a browser, plus finished ones to learn from. 23 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Parts for games that run in a browser, plus finished ones to learn from. 31 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
-**Jump to:** [Physics, controls, play](#physics-controls-play), [Juice and polish](#juice-and-polish), [Scene skills, tools and shipping](#scene-skills-tools-and-shipping), [Model checks, collisions and testing](#model-checks-collisions-and-testing), [Finished examples to learn from](#finished-examples-to-learn-from), [More scene and model tools](#more-scene-and-model-tools)
+**Jump to:** [Physics, controls, play](#physics-controls-play), [Juice and polish](#juice-and-polish), [Scene skills, tools and shipping](#scene-skills-tools-and-shipping), [Model checks, collisions and testing](#model-checks-collisions-and-testing), [Finished examples to learn from](#finished-examples-to-learn-from), [More scene and model tools](#more-scene-and-model-tools), [More ways to build web games](#more-ways-to-build-web-games)
 
 
 ## Physics, controls, play
@@ -71,3 +71,22 @@ Parts for games that run in a browser, plus finished ones to learn from. 23 tool
 - **[diorama](https://github.com/sloemo01/diorama)** by sloemo01<br>Guide and code kit for detailed three.js dioramas with a check step.<br>Good for: small scenes.<br>**Open** (MIT)
 
 - **[model-viewer](https://github.com/google/model-viewer)** by google<br>Shows a 3D model on a page, with AR.<br>Good for: model previews.<br>**Open** (Apache)
+
+
+## More ways to build web games
+
+- **[Excalibur](https://github.com/excaliburjs/Excalibur)** by excaliburjs<br>Friendly 2D engine in TypeScript.<br>Good for: first TypeScript game.<br>**Open** (BSD)
+
+- **[kaplay](https://github.com/kaplayjs/kaplay)** by kaplayjs<br>Simple 2D library with few lines per game.<br>Good for: game jams.<br>**Open** (MIT)
+
+- **[editor](https://github.com/playcanvas/editor)** by playcanvas<br>Visual editor for PlayCanvas.<br>Good for: 3D web scenes without much code.<br>**Open** (MIT)
+
+- **[react-three-fiber](https://github.com/pmndrs/react-three-fiber)** by pmndrs<br>three.js scenes as React parts.<br>Good for: 3D inside a React site.<br>**Open** (MIT)
+
+- **[drei](https://github.com/pmndrs/drei)** by pmndrs<br>Ready helpers for React Three Fiber.<br>Good for: cameras, controls, environment light.<br>**Open** (MIT)
+
+- **[three-vrm](https://github.com/pixiv/three-vrm)** by pixiv<br>Shows VRM avatars in three.js.<br>Good for: anime-style characters.<br>**Open** (MIT)
+
+- **[folio-2025](https://github.com/brunosimon/folio-2025)** by brunosimon<br>Finished drivable 3D portfolio with source.<br>Good for: learning polish and layout.<br>**Check first:** MIT code; check art and sound before reuse
+
+- **[three-quake](https://github.com/mrdoob/three-quake)** by mrdoob<br>Quake rebuilt for three.js.<br>Good for: studying a classic shooter's structure.<br>**Share-alike** (GPL)

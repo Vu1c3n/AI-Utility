@@ -4,9 +4,9 @@
 
 # Engines
 
-Programs and libraries that run a game: drawing, physics, movement and servers. 25 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Programs and libraries that run a game: drawing, physics, movement and servers. 41 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
-**Jump to:** [Game engines](#game-engines), [Rendering and effects](#rendering-and-effects), [More game engines](#more-game-engines), [Physics, AI movement, story and servers](#physics-ai-movement-story-and-servers), [Learning and simulation](#learning-and-simulation), [Tuning tools](#tuning-tools)
+**Jump to:** [Game engines](#game-engines), [Rendering and effects](#rendering-and-effects), [More game engines](#more-game-engines), [Physics, AI movement, story and servers](#physics-ai-movement-story-and-servers), [Learning and simulation](#learning-and-simulation), [Tuning tools](#tuning-tools), [Easier engines and Godot add-ons](#easier-engines-and-godot-add-ons), [Dialogue](#dialogue), [Find what is slow or broken, and release](#find-what-is-slow-or-broken-and-release)
 
 
 ## Game engines
@@ -75,3 +75,44 @@ Programs and libraries that run a game: drawing, physics, movement and servers. 
 ## Tuning tools
 
 - **[imgui](https://github.com/ocornut/imgui)** by ocornut<br>Debug panels inside a C++ game.<br>Good for: changing timings and damage while playing.<br>**Open** (MIT)
+
+
+## Easier engines and Godot add-ons
+
+- **[GDevelop](https://github.com/4ian/GDevelop)** by 4ian<br>No-code 2D and 3D engine that exports to web, phone and PC.<br>Good for: fast prototypes.<br>**Open** (MIT)
+
+- **[Terrain3D](https://github.com/TokisanGames/Terrain3D)** by TokisanGames<br>Large editable terrain for Godot 4.<br>Good for: open worlds.<br>**Open** (MIT)
+
+- **[godot_voxel](https://github.com/Zylann/godot_voxel)** by Zylann<br>Voxel terrain for Godot.<br>Good for: digging and building games.<br>**Open** (MIT)
+
+- **[phantom-camera](https://github.com/ramokz/phantom-camera)** by ramokz<br>Smooth follow and cutscene cameras for Godot.<br>Good for: camera work without code.<br>**Open** (MIT)
+
+- **[limboai](https://github.com/limbonaut/limboai)** by limbonaut<br>Behavior trees and state machines for Godot.<br>Good for: enemy AI.<br>**Open** (MIT)
+
+- **[Gut](https://github.com/bitwes/Gut)** by bitwes<br>Test framework for Godot.<br>Good for: checking game rules automatically.<br>**Open** (MIT)
+
+- **[ml-agents](https://github.com/Unity-Technologies/ml-agents)** by Unity-Technologies<br>Trains game characters by practice in Unity.<br>Good for: learning opponents, test bots.<br>**Open** (Apache)
+
+
+## Dialogue
+
+- **[YarnSpinner](https://github.com/YarnSpinnerTool/YarnSpinner)** by YarnSpinnerTool<br>Writes branching talk like a script, mostly for Unity.<br>Good for: story games.<br>**Open** (MIT)
+
+- **[dialogic](https://github.com/dialogic-godot/dialogic)** by dialogic-godot<br>Visual dialogue editor for Godot with portraits.<br>Good for: visual novels.<br>**Open** (MIT)
+
+- **[godot_dialogue_manager](https://github.com/nathanhoad/godot_dialogue_manager)** by nathanhoad<br>Script-style dialogue for Godot.<br>Good for: talk with conditions.<br>**Open** (MIT)
+
+
+## Find what is slow or broken, and release
+
+- **[renderdoc](https://github.com/baldurk/renderdoc)** by baldurk<br>Captures one frame and shows every draw.<br>Good for: graphics bugs.<br>**Open** (MIT)
+
+- **[tracy](https://github.com/wolfpld/tracy)** by wolfpld<br>Shows where each frame's time goes.<br>Good for: stutter.<br>**Open** (BSD)
+
+- **[UbiChroma](https://github.com/ubisoft/UbiChroma)** by ubisoft<br>Shows your game as color-blind players see it.<br>Good for: accessibility checks.<br>**Open** (Apache)
+
+- **[unity-builder](https://github.com/game-ci/unity-builder)** by game-ci<br>Builds Unity games on GitHub.<br>Good for: automatic builds.<br>**Open** (MIT)
+
+- **[butler](https://github.com/itchio/butler)** by itchio<br>Uploads builds to itch.io, sending only changes.<br>Good for: releasing updates.<br>**Open** (MIT)
+
+- **[Effekseer](https://github.com/effekseer/Effekseer)** by effekseer<br>Visual effects editor for many engines.<br>Good for: magic, hits, explosions.<br>**Open** (MIT)

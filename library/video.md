@@ -4,9 +4,9 @@
 
 # Video
 
-Making, editing and shrinking video. 12 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Making, editing and shrinking video. 16 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
-**Jump to:** [Making and editing](#making-and-editing), [Compressing recordings](#compressing-recordings), [Video from code and AI](#video-from-code-and-ai)
+**Jump to:** [Making and editing](#making-and-editing), [Compressing recordings](#compressing-recordings), [Video from code and AI](#video-from-code-and-ai), [Recording and motion](#recording-and-motion)
 
 
 ## Making and editing
@@ -40,3 +40,14 @@ Making, editing and shrinking video. 12 tools. [What the license labels mean](..
 - **[LivePortrait](https://github.com/KlingAIResearch/LivePortrait)** by KlingAIResearch<br>Animates a face picture from a video.<br>Good for: invented characters only.<br>**Check first:** MIT code; the face detection models it needs are non-commercial
 
 - **[OpenCut](https://github.com/OpenCut-app/OpenCut)** by OpenCut-app<br>Video editor in the browser, being rewritten.<br>Good for: simple edits.<br>**Open** (MIT)
+
+
+## Recording and motion
+
+- **[obs-studio](https://github.com/obsproject/obs-studio)** by obsproject<br>Records and streams your screen.<br>Good for: gameplay footage.<br>**Share-alike** (GPL)
+
+- **[motion-skills](https://github.com/iart-ai/motion-skills)** by iart-ai<br>About 50 motion graphics skills: moving type, charts, explainers.<br>Good for: video essay graphics.<br>**Open** (MIT)
+
+- **[manimgx](https://github.com/academa-labs/manimgx)** by academa-labs<br>Faster Manim-style animation with 3D.<br>Good for: explainers.<br>**Open** (MIT)
+
+- **[LTX-2](https://github.com/Lightricks/LTX-2)** by Lightricks<br>Video model that also makes sound.<br>Good for: cutscene drafts.<br>**Check first:** Own community license for the model

@@ -15,3 +15,9 @@ kalairajah-personal/leafdraw | Seeded procedural leaf drawings; Foliage art and 
 NSTCG/threejs-wind-tree | One-file Three.js tree with wind and particles; Reference for swaying foliage | !none
 codrops/RainEffect | WebGL rain and water drops; Weather on screen | No license file; README says free for personal and commercial work
 Auburn/FastNoiseLite | Noise library in many languages; Terrain, caves, clouds | MIT
+
+## Level building and ready models
+TrenchBroom/TrenchBroom | Fast level editor in the style of Quake; Blocking out 3D levels | GPL
+KenneyNL/Starter-Kit-City-Builder | Small finished city builder for Godot; Learning building games | MIT
+KenneyNL/Starter-Kit-3D-Platformer | Small finished 3D platformer for Godot; Learning movement and cameras | MIT
+ToxSam/open-source-3D-assets | Index of free 3D assets; Props and scenery | !CC0 index; check each asset

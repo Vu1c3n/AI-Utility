@@ -12,3 +12,6 @@ Poly-Haven/polyhavenassets | Blender add-on for the Poly Haven library; Ready-ma
 ## Lighting and review
 gregzaal/Gaffer | Light control panel for Blender; Lighting scenes and promo renders | !none
 Haoming9527/realistic | Lighting, camera and blind visual review tools for an agent; Getting a second opinion on a render | MIT
+
+## Node-based textures
+RodZill4/material-maker | Free node editor for game textures; Substance Designer alternative | MIT

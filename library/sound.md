@@ -4,9 +4,9 @@
 
 # Sound
 
-Sound effects, music and voices. 24 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Sound effects, music and voices. 32 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
-**Jump to:** [Start here](#start-here), [Interface and menus](#interface-and-menus), [Retro and style packs](#retro-and-style-packs), [Voices and extras](#voices-and-extras), [Music and a second effects pack](#music-and-a-second-effects-pack), [Make or play sounds](#make-or-play-sounds), [AI sound, voice and music](#ai-sound-voice-and-music), [Character voices](#character-voices), [Voice studio and splitting songs](#voice-studio-and-splitting-songs)
+**Jump to:** [Start here](#start-here), [Interface and menus](#interface-and-menus), [Retro and style packs](#retro-and-style-packs), [Voices and extras](#voices-and-extras), [Music and a second effects pack](#music-and-a-second-effects-pack), [Make or play sounds](#make-or-play-sounds), [AI sound, voice and music](#ai-sound-voice-and-music), [Character voices](#character-voices), [Voice studio and splitting songs](#voice-studio-and-splitting-songs), [Speech and composing](#speech-and-composing)
 
 
 ## Start here
@@ -82,3 +82,22 @@ Sound effects, music and voices. 24 tools. [What the license labels mean](../REA
 - **[VoiceStudio](https://github.com/debpalash/VoiceStudio)** by debpalash<br>Local voice cloning, dubbing, narration.<br>Good for: your own or permitted voices only.<br>**Check first:** AGPL; default voice model is non-commercial
 
 - **[demucs](https://github.com/adefossez/demucs)** by adefossez<br>Splits a song into voice, drums, bass, other.<br>Good for: studying music.<br>**Open** (MIT)
+
+
+## Speech and composing
+
+- **[KittenTTS](https://github.com/KittenML/KittenTTS)** by KittenML<br>Very small voices that run on an ordinary processor.<br>Good for: quick character lines.<br>**Open** (Apache)
+
+- **[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)** by QwenLM<br>Describe a voice and have it speak.<br>Good for: new character voices.<br>**Open** (Apache)
+
+- **[surge](https://github.com/surge-synthesizer/surge)** by surge-synthesizer<br>Free synthesizer plug-in.<br>Good for: instruments for your soundtrack.<br>**Share-alike** (GPL)
+
+- **[basic-pitch](https://github.com/spotify/basic-pitch)** by spotify<br>Turns a recording into notes (MIDI).<br>Good for: humming a tune into a song.<br>**Open** (Apache)
+
+- **[audacity](https://github.com/audacity/audacity)** by audacity<br>Sound editor.<br>Good for: trimming and cleaning effects.<br>**Share-alike** (GPL)
+
+- **[strudel](https://github.com/tidalcycles/strudel)** by tidalcycles<br>Music written as code in the browser. Work has moved to codeberg.org/uzu/strudel.<br>Good for: loops and live music.<br>**Share-alike** (AGPL)
+
+- **[MMAudio](https://github.com/hkchengrex/MMAudio)** by hkchengrex<br>Makes sound to match a video.<br>Good for: trying ideas.<br>**Check first:** MIT code; models are CC BY-NC
+
+- **[YuE](https://github.com/multimodal-art-projection/YuE)** by multimodal-art-projection<br>Full songs, needs Linux and a 24 GB NVIDIA card.<br>Good for: song drafts.<br>**Check first:** Apache code; model is CC BY-NC with extra terms for creators

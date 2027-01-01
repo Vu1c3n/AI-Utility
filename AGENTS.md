@@ -61,6 +61,8 @@ Story or game script | tips/storytelling.md | -
 Prompts, AI memory, chat RPG | - | repos/prompts-memory.md
 Code safety, secrets, packages | tips/ai-problems.md | repos/code-safety.md
 Agent skills, several agents | tips/agent-teams.md | repos/agents.md
+Searching online, finding tools, sources or assets | tips/searching.md | repos/search.md
+School, learning to program, papers, diagrams | - | repos/study.md
 Free asset and learning sites | tips/websites.md | -
 
 ## Reading a tool line

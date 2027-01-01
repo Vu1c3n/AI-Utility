@@ -4,9 +4,9 @@
 
 # Roblox
 
-Building, testing and running Roblox games. 45 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Building, testing and running Roblox games. 52 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
-**Jump to:** [Build and tools](#build-and-tools), [Check and test](#check-and-test), [Data and AI control](#data-and-ai-control), [UI](#ui), [Game systems](#game-systems), [State and networking](#state-and-networking), [Assets, templates, reference](#assets-templates-reference), [Test loop without Studio](#test-loop-without-studio)
+**Jump to:** [Build and tools](#build-and-tools), [Check and test](#check-and-test), [Data and AI control](#data-and-ai-control), [UI](#ui), [Game systems](#game-systems), [State and networking](#state-and-networking), [Assets, templates, reference](#assets-templates-reference), [Test loop without Studio](#test-loop-without-studio), [Agent skills and Studio control](#agent-skills-and-studio-control)
 
 
 ## Build and tools
@@ -123,3 +123,20 @@ Simulators approximate the engine. Several are new: review before running.
 - **[roblox-agent](https://github.com/m4bwav/roblox-agent)** by m4bwav<br>Agent skills for checks and Open Cloud.<br>Good for: teaching the agent the loop.<br>**Open** (MIT)
 
 - **[place-ci-cd-demo](https://github.com/Roblox/place-ci-cd-demo)** by Roblox<br>Official sample of Open Cloud testing, last updated 2024.<br>Good for: reference.<br>**Open** (MIT)
+
+
+## Agent skills and Studio control
+
+- **[roblox-studio-agent-plugin](https://github.com/Roblox/roblox-studio-agent-plugin)** by Roblox<br>Official plugin that connects Claude or Codex to Studio's built-in MCP server.<br>Good for: start here for Studio control.<br>**Open** (MIT)
+
+- **[roblox-skills](https://github.com/EL4CTEO/roblox-skills)** by EL4CTEO<br>23 skills with every example type-checked against the current API.<br>Good for: avoiding old or unsafe code.<br>**Open** (MIT)
+
+- **[roblox-brain](https://github.com/TabooHarmony/roblox-brain)** by TabooHarmony<br>Skill library covering Studio, Open Cloud and publishing.<br>Good for: studio knowledge for agents.<br>**Open** (MIT)
+
+- **[roblox-skills](https://github.com/RoDesignerAI/roblox-skills)** by RoDesignerAI<br>Skills for UI, effects, combat and Blender export, from the makers of RoDesigner.<br>Good for: game UI and VFX.<br>**Open** (MIT)
+
+- **[rbx-studio-mcp](https://github.com/EL4CTEO/rbx-studio-mcp)** by EL4CTEO<br>35 Studio tools with screenshots and playtests.<br>Good for: if the built-in server is not enough.<br>**Open** (MIT)
+
+- **[Roqer](https://github.com/S4US/Roqer)** by S4US<br>Agent app for Studio that uses your Claude or ChatGPT plan.<br>Good for: building inside Studio.<br>**Share-alike** (AGPL)
+
+- **[cube](https://github.com/Roblox/cube)** by Roblox<br>Roblox's own text to 3D research model.<br>Good for: studying how it works.<br>**Check first:** Research only, no games or products

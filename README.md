@@ -3,7 +3,7 @@
 
 **AI agents: open [AGENTS.md](AGENTS.md), not this page.**
 
-My collection of **<!--total-->323<!--/total--> tools** and short guides for making games, art, sound, video and websites with AI. Nothing here needs installing. You point an AI at it, or look something up yourself.
+My collection of **<!--total-->461<!--/total--> tools** and short guides for making games, art, sound, video and websites with AI. Nothing here needs installing. You point an AI at it, or look something up yourself.
 
 ## Start here
 
@@ -58,6 +58,7 @@ To look something up yourself, find your goal below. **Guide** is what to know. 
 | Write or edit a video essay | [Storytelling](tips/storytelling.md) | [Essays](library/essays.md) |
 | Make a website that isn't generic | [Design rules](tips/design.md), [20 style prompts](library/webpage-prompts.md) | [UI](library/ui.md) |
 | Make a desktop app | | [Apps](library/apps.md) |
+| Study, code or write a paper | | [Study](library/study.md) |
 | Find free assets and lessons | [Useful websites](tips/websites.md) | |
 
 ## Get better results from AI
@@ -65,6 +66,7 @@ To look something up yourself, find your goal below. **Guide** is what to know. 
 | I want to | Guide | Tools |
 |---|---|---|
 | Stop AI saying "done" when it isn't | [AI problems and fixes](tips/ai-problems.md) | [Code safety](library/code-safety.md) |
+| Help AI search the web better | [Searching](tips/searching.md) | [Search](library/search.md) |
 | Run several agents, or ask better | [Agent teams](tips/agent-teams.md) | [Agents](library/agents.md) |
 | Test prompts or give AI a memory | | [Prompts and memory](library/prompts-memory.md) |
 

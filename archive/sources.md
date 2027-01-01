@@ -77,3 +77,7 @@ x.com/thecreativesys/status/2136970312977698911 | repos/video.md
 x.com/thecreativesys/status/2138412314663817423 | repos/video.md
 x.com/4rblaber/status/2138422465248337926 | tips/3d-visuals.md
 x.com/boilerplatedev/status/2138417351036985623 | tips/combat-feel.md
+
+## Search for gaps, 2027-01-01
+Found through SubmitGame/awesome-ai-game-dev-tools, awesome-claude-code, awesome-agent-skills, awesome-cc0, awesome-godot, magictools and web searches. Each repo was downloaded far enough to read its license and last commit date.
+Left out: reverse-engineering and game-ripping tools, scrapers sold on getting past site blocks, archived or old models, microsoft/VibeVoice (its makers switched the main voice model off after misuse).

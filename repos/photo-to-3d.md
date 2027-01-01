@@ -30,3 +30,9 @@ facebookresearch/ActionMeshV2 | Turns a video into an animated 3D mesh, or moves
 microsoft/TRELLIS | First version of TRELLIS.2, image or text to 3D; Fallback | !MIT; one optional part is non-commercial
 TencentARC/InstantMesh | Image to mesh; Rough props. Last update January 2025 | Apache
 nerfstudio-project/nerfstudio | Train and view scenes from photos; Scanned places | Apache
+
+## Full pipelines and photogrammetry
+Bingeljell/image-to-3dlab | AssetFurnace: picture or prompt to textured, rigged, moving character. Little tested on Windows, sends anonymous usage counts unless turned off; Game characters | !Apache app; each model it downloads has its own license
+alicevision/Meshroom | Builds a 3D model from many photos; Scanning real objects | MPL
+colmap/colmap | Works out camera positions from photos; First step for splats | BSD
+facebookresearch/sam2 | Cuts objects out of photos and video; Clean input for image to 3D | Apache

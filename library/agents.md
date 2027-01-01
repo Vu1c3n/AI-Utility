@@ -4,9 +4,9 @@
 
 # Agents
 
-Skills and connections that let an AI do more. 16 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Skills and connections that let an AI do more. 27 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
-**Jump to:** [Design and testing](#design-and-testing), [Unity](#unity), [Godot](#godot), [Claude setup and memory](#claude-setup-and-memory), [Agent pipeline tools](#agent-pipeline-tools), [Game skill packs](#game-skill-packs), [Working style](#working-style)
+**Jump to:** [Design and testing](#design-and-testing), [Unity](#unity), [Godot](#godot), [Claude setup and memory](#claude-setup-and-memory), [Agent pipeline tools](#agent-pipeline-tools), [Game skill packs](#game-skill-packs), [Working style](#working-style), [Build whole games by asking](#build-whole-games-by-asking), [Better coding agents](#better-coding-agents)
 
 
 ## Design and testing
@@ -60,3 +60,31 @@ Skills and connections that let an AI do more. 16 tools. [What the license label
 ## Working style
 
 - **[plugins](https://github.com/cursor/plugins)** by cursor<br>Open folder pstack: Lauren Tan's skills for expert wording, design choices, attack-testing answers and proof.<br>Good for: better prompts and checks.<br>**Check first:** MIT in pstack; check other folders
+
+
+## Build whole games by asking
+
+- **[summer](https://github.com/SummerEngine/summer)** by SummerEngine<br>Game engine, command line and MCP tools for agents. Downloads a 660 MB app.<br>Good for: full games by asking.<br>**Open** (MIT)
+
+- **[genex-desktop](https://github.com/genex-games/genex-desktop)** by genex-games<br>Desktop app that builds in Unreal, Unity, Godot, Roblox or three.js. Windows version is an unsigned preview.<br>Good for: one app for many engines.<br>**Open** (MIT)
+
+- **[Unity-MCP](https://github.com/IvanMurzak/Unity-MCP)** by IvanMurzak<br>Unity skills and tools with a build and test loop.<br>Good for: another Unity option.<br>**Open** (Apache)
+
+- **[Godot-MCP](https://github.com/IvanMurzak/Godot-MCP)** by IvanMurzak<br>Controls the Godot editor, written in C#.<br>Good for: another Godot option.<br>**Open** (Apache)
+
+- **[fennara-godot-ai](https://github.com/fennaraOfficial/fennara-godot-ai)** by fennaraOfficial<br>Chat window and MCP inside Godot.<br>Good for: asking without leaving the editor.<br>**Open** (MIT)
+
+- **[ai-town](https://github.com/a16z-infra/ai-town)** by a16z-infra<br>Small town where AI characters live and talk.<br>Good for: studying AI characters.<br>**Open** (MIT)
+
+
+## Better coding agents
+
+- **[superpowers](https://github.com/obra/superpowers)** by obra<br>Skills that make an agent plan, test and review.<br>Good for: fewer half-finished builds.<br>**Open** (MIT)
+
+- **[serena](https://github.com/oraios/serena)** by oraios<br>Lets an agent find and edit code by symbol.<br>Good for: large projects.<br>**Check first:** Mixed MIT and GPL parts
+
+- **[ccusage](https://github.com/ryoppippi/ccusage)** by ryoppippi<br>Shows Claude Code token use by day and session.<br>Good for: saving tokens.<br>**Open** (MIT)
+
+- **[opencode](https://github.com/anomalyco/opencode)** by anomalyco<br>Open coding agent that works with many models.<br>Good for: alternative to Claude Code.<br>**Open** (MIT)
+
+- **[codex](https://github.com/openai/codex)** by openai<br>OpenAI's coding agent.<br>Good for: second opinion on code.<br>**Open** (Apache)

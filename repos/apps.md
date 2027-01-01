@@ -12,3 +12,8 @@ tauri-apps/tauri | Smaller desktop apps than Electron, uses Rust; New tools | MI
 vercel/ai | One TypeScript interface to many AI providers; Multi-AI app | Apache
 BerriAI/litellm | Python SDK and gateway for 100+ models; One local endpoint | !MIT; enterprise parts licensed separately
 ollama/ollama | Runs open models on your computer; Free offline option (models have own licenses) | MIT
+
+## Run AI on your own computer
+ggml-org/llama.cpp | Runs many open models on ordinary hardware; Free offline AI | MIT
+LostRuins/koboldcpp | One-file program for story and role-play models; Offline chat RPG | AGPL
+open-webui/open-webui | Chat page for local and online models; One screen for many AIs | !Own license with branding rules

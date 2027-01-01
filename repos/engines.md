@@ -36,3 +36,25 @@ Genesis-Embodied-AI/genesis-world | Physics simulator with a renderer, made for 
 
 ## Tuning tools
 ocornut/imgui | Debug panels inside a C++ game; Changing timings and damage while playing | MIT
+
+## Easier engines and Godot add-ons
+4ian/GDevelop | No-code 2D and 3D engine that exports to web, phone and PC; Fast prototypes | MIT
+TokisanGames/Terrain3D | Large editable terrain for Godot 4; Open worlds | MIT
+Zylann/godot_voxel | Voxel terrain for Godot; Digging and building games | MIT
+ramokz/phantom-camera | Smooth follow and cutscene cameras for Godot; Camera work without code | MIT
+limbonaut/limboai | Behavior trees and state machines for Godot; Enemy AI | MIT
+bitwes/Gut | Test framework for Godot; Checking game rules automatically | MIT
+Unity-Technologies/ml-agents | Trains game characters by practice in Unity; Learning opponents, test bots | Apache
+
+## Dialogue
+YarnSpinnerTool/YarnSpinner | Writes branching talk like a script, mostly for Unity; Story games | MIT
+dialogic-godot/dialogic | Visual dialogue editor for Godot with portraits; Visual novels | MIT
+nathanhoad/godot_dialogue_manager | Script-style dialogue for Godot; Talk with conditions | MIT
+
+## Find what is slow or broken, and release
+baldurk/renderdoc | Captures one frame and shows every draw; Graphics bugs | MIT
+wolfpld/tracy | Shows where each frame's time goes; Stutter | BSD
+ubisoft/UbiChroma | Shows your game as color-blind players see it; Accessibility checks | Apache
+game-ci/unity-builder | Builds Unity games on GitHub; Automatic builds | MIT
+itchio/butler | Uploads builds to itch.io, sending only changes; Releasing updates | MIT
+effekseer/Effekseer | Visual effects editor for many engines; Magic, hits, explosions | MIT

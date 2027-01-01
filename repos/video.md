@@ -16,3 +16,9 @@ sirioberati/ai-filmmaking-camera-control-seedance-2-5 | 137 gray camera-move cli
 Wan-Video/Wan2.2 | Open AI video model, strong GPU needed; Cutscene drafts | Apache
 KlingAIResearch/LivePortrait | Animates a face picture from a video; Invented characters only | !MIT code; the face detection models it needs are non-commercial
 OpenCut-app/OpenCut | Video editor in the browser, being rewritten; Simple edits | MIT
+
+## Recording and motion
+obsproject/obs-studio | Records and streams your screen; Gameplay footage | GPL
+iart-ai/motion-skills | About 50 motion graphics skills: moving type, charts, explainers; Video essay graphics | MIT
+academa-labs/manimgx | Faster Manim-style animation with 3D; Explainers | MIT
+Lightricks/LTX-2 | Video model that also makes sound; Cutscene drafts | !Own community license for the model

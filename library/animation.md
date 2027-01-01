@@ -4,9 +4,9 @@
 
 # Animation
 
-Skeletons, movement, cloth and motion taken from video. 18 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Skeletons, movement, cloth and motion taken from video. 20 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
-**Jump to:** [Add a skeleton](#add-a-skeleton), [Make it move](#make-it-move), [Clothes and wobble](#clothes-and-wobble), [Hand motions](#hand-motions), [Motion from text](#motion-from-text), [Video to motion and cleanup](#video-to-motion-and-cleanup), [Check any animation](#check-any-animation), [2D characters, animals and reference](#2d-characters-animals-and-reference)
+**Jump to:** [Add a skeleton](#add-a-skeleton), [Make it move](#make-it-move), [Clothes and wobble](#clothes-and-wobble), [Hand motions](#hand-motions), [Motion from text](#motion-from-text), [Video to motion and cleanup](#video-to-motion-and-cleanup), [Check any animation](#check-any-animation), [2D characters, animals and reference](#2d-characters-animals-and-reference), [Rigging and lip sync](#rigging-and-lip-sync)
 
 
 ## Add a skeleton
@@ -69,3 +69,10 @@ Scrub frame by frame and play it: no sliding feet or hands, no joint snaps, vari
 - **[animaJS](https://github.com/maxliebscher/animaJS)** by maxliebscher<br>329 animated animals for three.js with behavior.<br>Good for: wildlife in web games.<br>**Open** (MIT)
 
 - **[motion2code](https://github.com/lovisdotio/motion2code)** by lovisdotio<br>Skill that rebuilds a motion video as SVG and GSAP code and compares side by side.<br>Good for: copying timing, not art.<br>**Open** (MIT)
+
+
+## Rigging and lip sync
+
+- **[SkinTokens](https://github.com/VAST-AI-Research/SkinTokens)** by VAST-AI-Research<br>Newer replacement for UniRig, skeleton and weights in one step.<br>Good for: rigging generated characters.<br>**Open** (MIT)
+
+- **[rhubarb-lip-sync](https://github.com/DanielSWolf/rhubarb-lip-sync)** by DanielSWolf<br>Turns speech into mouth shapes.<br>Good for: talking characters.<br>**Open** (MIT)

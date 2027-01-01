@@ -24,3 +24,8 @@ penpot/penpot | Design tool in the browser; Thumbnail and UI layouts | MPL
 ## More transcript tools
 ggml-org/whisper.cpp | Whisper on an ordinary computer, no Python; Offline transcripts | MIT
 yt-dlp/yt-dlp | Downloads videos and captions; Your own uploads or permitted clips, check the site's terms | Unlicense
+
+## Writing with your own voice
+blader/humanizer | Checks writing for 26 signs of AI style and can match your samples; Editing narration | MIT
+conorbronsdon/avoid-ai-writing | Finds and rewrites AI phrases; Second check on drafts | MIT
+danjdewhurst/story-skills | Story bible, characters and scenes as files; Game stories and fiction | MIT
