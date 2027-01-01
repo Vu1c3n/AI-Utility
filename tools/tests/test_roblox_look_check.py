@@ -1,4 +1,4 @@
-import importlib.util, json, os, pathlib, struct, tempfile, unittest, zlib
+import importlib.util, json, os, pathlib, struct, subprocess, sys, tempfile, unittest, zlib
 here = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('look', os.path.join(here, '..', 'roblox_look_check.py'))
 look = importlib.util.module_from_spec(spec); spec.loader.exec_module(look)
@@ -30,7 +30,7 @@ def png(w, h):
     return b'\x89PNG\r\n\x1a\n' + ch(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 0, 0, 0, 0)) + ch(b'IDAT', zlib.compress(b'\0' * ((w + 1) * h))) + ch(b'IEND', b'')
 
 class T(unittest.TestCase):
-    def project(self, code=GOOD, place=(512, 18, 120, .9, .9, .9), waive='', shots=look.SHOTS, where='Roblox Studio', assets=True, score=4):
+    def project(self, code=GOOD, place=(512, 18, 120, .9, .9, .9), waive='', shots=look.SHOTS, where='Roblox Studio', assets=True, score=4, owner={'approved': True, 'date': '2026-12-31', 'words': 'Looks great'}):
         d = tempfile.mkdtemp(); w = lambda p, s: pathlib.Path(d, p).write_bytes(s if isinstance(s, bytes) else s.encode())
         for x in ('src', 'evidence'): os.mkdir(os.path.join(d, x))
         text = DESIGN
@@ -38,7 +38,7 @@ class T(unittest.TestCase):
         w('DESIGN.md', text + waive); w('src/Ui.client.luau', code); w('Game.rbxlx', PLACE % place)
         if assets: w('ASSETS.md', '| 123456789 | house mesh | made in Blender | own work |\n')
         for s in shots: w(f'evidence/{s}.png', png(800, 450))
-        w('evidence/review.json', json.dumps({'captured_in': where, 'scores': {s: score for s in look.SCORES}, 'weakest': ['a', 'b', 'c']}))
+        w('evidence/review.json', json.dumps({'captured_in': where, 'scores': {s: score for s in look.SCORES}, 'weakest': ['a', 'b', 'c'], 'owner': owner}))
         return d
     def fails(self, **k): return {r for r, l, m in look.check(self.project(**k)) if l == 'FAIL'}
     def test_good_passes(self): self.assertEqual(self.fails(), set())
@@ -52,7 +52,14 @@ class T(unittest.TestCase):
     def test_unlisted_asset(self): self.assertEqual(self.fails(assets=False), {'E2'})
     def test_missing_shot(self): self.assertEqual(self.fails(shots=look.SHOTS[1:]), {'E3'})
     def test_simulator_rejected(self): self.assertEqual(self.fails(where='rbx-headless'), {'E4'})
-    def test_low_score(self): self.assertEqual(self.fails(score=3), {'E4'})
+    def test_low_self_score_only_warns(self): self.assertEqual(self.fails(score=3), set())
+    def test_ai_score_is_not_approval(self): self.assertEqual(self.fails(score=5, owner=None), {'E5'})
+    def test_approval_needs_words_and_date(self):
+        for o in ({'approved': True}, {'approved': 'yes', 'date': '2026-12-31', 'words': 'ok good'}, {'approved': False, 'date': '2026-12-31', 'words': 'not yet'}): self.assertEqual(self.fails(owner=o), {'E5'})
+    def test_approval_not_waivable(self): self.assertEqual(self.fails(owner=None, waive='\nWaive: E5 owner is away this week\n'), {'E5'})
+    def test_states(self):
+        for k, code, word in (({}, 0, 'READY:'), ({'owner': None}, 2, 'READY TO SHOW:'), ({'shots': []}, 1, 'NOT READY:')):
+            r = subprocess.run([sys.executable, '-I', look.__file__, self.project(**k)], capture_output=True, text=True); self.assertEqual(r.returncode, code); self.assertTrue(r.stdout.splitlines()[-1].startswith(word))
     def test_waiver(self): self.assertEqual(self.fails(place=(256, 18, 120, .9, .9, .9), waive='\nWaive: A2 toy-brick style is the point\n'), set())
     def test_evidence_not_waivable(self): self.assertEqual(self.fails(shots=[], waive='\nWaive: E3 no Studio available here\n'), {'E3'})
     def test_primitive_world(self):

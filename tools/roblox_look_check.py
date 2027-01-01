@@ -4,7 +4,7 @@
 Usage: python3 -I roblox_look_check.py PROJECT_DIR
 Reads .luau/.lua, .rbxlx/.rbxmx, .model.json, DESIGN.md, ASSETS.md and evidence/.
 Binary .rbxl cannot be read: also save or build the place as .rbxlx.
-Exit 0 = READY, 1 = NOT READY. It proves the basics and the evidence, not taste.
+Exit 0 = READY (owner approved), 2 = READY TO SHOW (only his approval is missing), 1 = NOT READY.
 Waive a rule (never E rules) in DESIGN.md:  Waive: A1 because the reason
 """
 import json, os, re, sys
@@ -173,8 +173,11 @@ def check(base):
         if str(rev.get('captured_in', '')).lower() != 'roblox studio': add('E4', 'FAIL', 'screenshots must be captured in Roblox Studio, not a simulator or mockup')
         sc = rev.get('scores') if isinstance(rev.get('scores'), dict) else {}
         low = [s for s in SCORES if not isinstance(sc.get(s), (int, float)) or sc[s] < 4]
-        if low: add('E4', 'FAIL', 'review scores below 4 of 5 or missing: ' + ', '.join(low))
+        if low: add('E4', 'WARN', 'self-review below 4 of 5 or missing: ' + ', '.join(low))
         if len(rev.get('weakest') or []) < 3: add('E4', 'FAIL', 'review.json must name the 3 weakest things seen')
+    own = rev.get('owner') if isinstance(rev, dict) and isinstance(rev.get('owner'), dict) else {}
+    if own.get('approved') is not True or len(str(own.get('words') or '').strip()) < 2 or not re.fullmatch(r'\d{4}-\d\d-\d\d', str(own.get('date', ''))):
+        add('E5', 'FAIL', 'owner has not approved the look: show him the screenshots, then record owner {approved, date, words} in review.json')
 
     # World art
     prims, meshes = [n for n in nodes if n.cls in PRIM], [n for n in nodes if n.cls in MESH]
@@ -244,8 +247,10 @@ def main():
     for (r, l), n in seen.items():
         if n > 5: print(f'{l:6} {r:3} ...and {n - 5} more')
     c = {k: sum(1 for x in res if x[1] == k) for k in order}
-    print(f"{'NOT READY' if c['FAIL'] else 'READY'}: {c['FAIL']} fail, {c['WAIVED']} waived, {c['WARN']} warn")
-    sys.exit(1 if c['FAIL'] else 0)
+    fails = {r for r, l, m in res if l == 'FAIL'}
+    state = 'READY' if not fails else 'READY TO SHOW' if fails == {'E5'} else 'NOT READY'
+    print(f"{state}: {c['FAIL']} fail, {c['WAIVED']} waived, {c['WARN']} warn")
+    sys.exit({'READY': 0, 'READY TO SHOW': 2, 'NOT READY': 1}[state])
 
 
 if __name__ == '__main__': main()

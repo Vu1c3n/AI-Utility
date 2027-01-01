@@ -1,5 +1,5 @@
 # Design: make each output its own
-Use for anything seen or heard: UI, webpages, games, animation, 3D, images, video, slides, documents, sound. A brief's own direction wins. Roblox games also need tips/roblox-art-ui.md.
+Use for anything seen or heard: UI, webpages, games, animation, 3D, images, video, slides, documents, sound. A brief's own direction wins. Games and interactive scenes also need tips/professional-look.md; Roblox games also tips/roblox-art-ui.md.
 
 1. Read it: subject, who uses it, main job, limits.
 2. Pick the look from the subject's real materials and crafts. Name three, choose one. Reject a look that would suit another project just as well.
@@ -19,3 +19,4 @@ Cream + serif + terracotta; near-black + neon accent; purple gradients; rows of 
 - For range, see prompts/index.md, but do not copy one of those looks onto a new subject.
 
 ## Look log (date | project | look | layout | technique)
+2026-12-31 | Nusfjord cod demo | Norwegian fishing harbor, painted wood, enamel, chalk | view from a rowing boat, shop of drawers | Blender scene with a canvas rod, signs cut as real objects

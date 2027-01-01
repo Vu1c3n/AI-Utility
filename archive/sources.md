@@ -21,3 +21,28 @@
 - [Game dev skill pack](https://x.com/Linwzot/status/2138387154896335219)
 - [10 combat mechanics](https://x.com/Demetrius_Grego/status/2138394363722117586): images
 - [7 animation repos](https://x.com/mrzzaro/status/2138320837862166590)
+
+## Professional look
+For tips/professional-look.md.
+### Reading
+- Composition, values, lighting: exp-points.com/environment-artist-fundamentals
+- Surface gradients and materials: 80.lv, "Working on Stylized Interior"
+- HUD mistakes: thewingless.com, "Seven Obvious Beginner Mistakes in your Video Game HUD"
+- Game usability: nngroup.com, "10 Usability Heuristics Applied to Video Games"
+- What makes fishing feel good: itsmephiyen.substack.com, "What Makes a Fishing Mechanic Feel Good?"
+- Limits of diegetic interfaces: indieklem.substack.com
+- AI versus human design critique: arXiv 2407.08850 and 2606.05697
+- Roblox art, UI and accessibility guides: github.com/Roblox/creator-docs
+- The 14 px floor, the three-outlines rule and the six screen sizes are working rules, not research findings.
+- The table and the action method come from the owner's notes on a demo, 2026-12-31.
+
+### Photo references (Wikimedia Commons; studied by eye, none copied here)
+- Cabin: "Rorbu Reine 2009", Petr Smerkl, CC BY-SA 3.0
+- Store drawers and scale: "Nusfjord lofoten tunliweb 05", Svein-Magne Tunli, CC BY-SA 4.0
+- Warehouse doors, sign and roof: "Nusfjord-24-Landhandel-2019-gje", Gerd Eichmann, CC BY-SA 4.0
+- Rowing boat: "Nordlandsbåtar", Knut, public domain, and "Snedbetning, færing", Andreas Vartdal, CC BY-SA 2.5
+- Rod and reel: "Bamboo fly rod (51481672)", aliferste, CC BY 2.0
+- Fish drying rack: "Codfish Drying Flake, Å i Lofoten 20150608 1", DXR, CC BY-SA 4.0, and "Drying Stockfish Lofoten 2009 1", Petr Šmerkl, CC BY-SA 3.0
+- Lantern: "Tranby house 49", Gnangarra, CC BY 2.5 AU
+- Glass float: "Large Glass Fishing Float with Net 1", Jon Zander, CC BY-SA 3.0
+- Cod: Gervais and Boulart plate, public domain

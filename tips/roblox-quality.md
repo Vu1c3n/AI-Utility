@@ -19,11 +19,11 @@
 - Exploit pass: call each remote with bad, huge, NaN and repeated values.
 - Two players, a phone-sized screen with touch, and rejoin to confirm saving.
 - Screenshot the main screens: readable, nothing overlapping, one consistent style.
-- Run `python3 -I tools/roblox_look_check.py PROJECT_DIR`. NOT READY means not done; paste its last line in the report.
+- Run `python3 -I tools/roblox_look_check.py PROJECT_DIR`. NOT READY means not done; READY TO SHOW means ask the owner to judge the look; only READY is finished. Paste its last line in the report.
 - Check frame rate and memory in the busiest moment.
 - If a separate reviewer agent is available, have it check the code without your explanation.
 
 ## Report
 What works with evidence, what is untested, and the three weakest parts to improve next. Never invent asset IDs or claim a test that was not run.
 
-For ways to find errors, read tips/roblox-feedback.md and run its hands-off loop without asking the owner for feedback.
+For ways to find errors, read tips/roblox-feedback.md and run its hands-off loop without asking the owner for feedback. That covers errors only: the look needs his approval (tips/professional-look.md).

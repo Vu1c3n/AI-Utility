@@ -1,5 +1,5 @@
 # Roblox art, UI and UX: required standard
-Applies to every Roblox game made with this repo. Do not call the look finished until `python3 -I tools/roblox_look_check.py PROJECT_DIR` prints READY. The usual failure is a world of code-made blocks with stock-font panels: working game, amateur look.
+Applies to every Roblox game made with this repo. Do not call the look finished until `python3 -I tools/roblox_look_check.py PROJECT_DIR` prints READY, which needs the owner's approval. Read tips/professional-look.md first: it holds the principles; this file adds the Roblox specifics. The usual failure is a world of code-made blocks with stock-font panels: working game, amateur look.
 
 ## 0. Studio decides what is possible
 - Studio MCP connected: use `search_asset`, `insert_asset`, `generate_mesh`, `generate_material`, `upload_image`, and judge with `screen_capture`.
@@ -10,7 +10,7 @@ Fill these headings before any art: References (3+ real games or photos, and wha
 
 ## 2. World art, in this order
 1. Gray-box at character scale. Check the route, landmarks and camera view.
-2. Beauty corner: finish one small area to final quality. Screenshot it beside the references. Do not build the rest until it holds up.
+2. Beauty corner: finish one small area to final quality. Screenshot it beside the references. Run the question table on it, then get the owner's approval before building the rest.
 3. Kit: walls, roofs, floors, trims, nature and props as meshes that share one shape language. Primitive parts are for blockout, collision and hidden structure.
 4. Sources, best fit first: the game's own Blender models, then CC0 packs (Kenney, Quaternius, Poly Haven, ambientCG), then Creator Store items, then generated meshes. Mixed sources need the same palette, material and detail level, or they look pasted together.
 5. Remove every script from inserted assets. Check the license. Log each one in ASSETS.md: `| id | what | source | license |`. Never invent an ID.
@@ -45,9 +45,15 @@ Capture in Studio play mode into `evidence/`: world-wide, world-player, world-de
  "scores": {"silhouette": 0, "materials": 0, "lighting": 0, "cohesion": 0, "ui-hierarchy": 0, "ui-craft": 0, "readability": 0, "feedback": 0},
  "weakest": ["", "", ""]}
 ```
-Scores: 1 default Roblox, 2 hobby project, 3 decent but generic, 4 could sit beside the references, 5 better than them. Judge what is visible, not effort. No reviewer agent: score it yourself and say so. Fix the 3 weakest things, recapture, rescore. Repeat until all are 4+. After 5 rounds without that, stop and report the real scores.
+Scores: 1 default Roblox, 2 hobby project, 3 decent but generic, 4 could sit beside the references, 5 better than them. Judge what is visible, not effort. No reviewer agent: score it yourself and say so. These scores only help you find problems; AI judges looks worse than human designers do. Fix the 3 weakest things, recapture, rescore, up to 5 rounds.
+
+Then the checker should say READY TO SHOW. Show the owner the screenshots and ask for art, UI and UX scores with notes. Fix the causes, show it again, and add this to review.json only after he approves, quoting him exactly:
+```json
+"owner": {"approved": true, "date": "YYYY-MM-DD", "words": "his exact words"}
+```
+Never write it for him, and remove it if the look changes afterwards.
 
 A deliberate style choice may waive an A or U rule with a line in DESIGN.md: `Waive: A1 toy-brick world is the point`. Report every waiver. Evidence rules cannot be waived.
 
 ## Report to the owner
-Paste the checker's last line, attach the screenshots, and list waivers and scores. READY means the basics and evidence are there; the owner still judges taste.
+Paste the checker's last line, attach the screenshots, and list waivers and scores. NOT READY: fix it. READY TO SHOW: basics and evidence are there, awaiting the owner. READY: he approved.
