@@ -24,7 +24,7 @@ const step = (s) => p.evaluate((n) => TL.step(1 / 60, n, false), Math.round(s * 
 const line = () =>
   p.evaluate(() => `${document.getElementById('who').textContent}|${document.getElementById('line').textContent}`);
 const state = async () => (await p.waitForTimeout(300), p.evaluate(() => CTX.state));
-await p.click('#start');
+await p.click('#startAlone');
 await p.waitForFunction('window.TL.A.ready');
 await step(1);
 await p.click('#menuBtn');
@@ -38,13 +38,13 @@ console.log('ok sound after pause, resume and restart');
 await p.evaluate(() => TL.skip((g) => (g.callQueue.push({ at: g.t, id: 'hello' }), (g.offerAt = g.t + 1))));
 await step(0.2);
 await p.evaluate(() => TL.skip((g) => g.answer()));
-for (let t = 0; t < 11; t++) {
+for (let t = 0; t < 10; t++) {
   assert.match(await line(), /^Edith/, `cut off after ${t} s: ${await line()}`);
   await step(1);
 }
 console.log('ok Edith finishes her sentence');
 for (const [n, want] of [
-  [4, /Keep hold/],
+  [4, /halfway/],
   [1, /locked/],
 ]) {
   const a = await p.evaluate((n) => TL.handleAt(n, 0), n);

@@ -1,5 +1,5 @@
 # Professional art, UI and UX
-Required for games and interactive scenes, any engine. The owner judged three rounds of a demo; these are the principles behind his notes, and the harbor cases are only examples. For Roblox, also follow tips/roblox-art-ui.md.
+Required for games and interactive scenes, any engine. Every game also needs tips/game-must-haves.md. The owner judged several rounds of two demos; these are the principles behind his notes, and the harbor cases are only examples. For Roblox, also follow tips/roblox-art-ui.md.
 
 **The idea: everything on screen must be believable as a place someone uses, and every action must look and feel like the action.**
 
@@ -15,6 +15,9 @@ Required for games and interactive scenes, any engine. The owner judged three ro
 | Ask the world to show it before adding an interface | Is there an object here that already shows this? | floating goal bar |
 | Show the tool and the link from player to result | Can I see what I hold, what it touches and how they connect? | fishing line with no rod |
 | The input copies the shape of the real action | Muted and without words, is it clear what activity this is? | fishing by pressing a button |
+| Pressable things look pressable, labels look fixed | Cover the words: which of these would a stranger press? | bell buttons that looked like signs, number labels that looked like buttons |
+| Detail comes from real surfaces | Is there a scan or photo behind this surface, or only code? | 1.4 KB "gloss paint" |
+| Sound has a body | What object makes this sound, how heavy is it, where is it recorded? | beeps for bells |
 | One camera for everything | Twice as far away, is it half as big? Do lines thin and arcs follow too? | float that never shrank |
 | One light for everything | When light changes or a lamp passes, what stays the same color? Fix it, including what the player holds | rod that ignored sunset |
 | Things in the world are made of the world | Would it make sense if the game had no interface? Give it support, shadow and a job. Show it can be used by movement, light and placement, not a frame and key icon | store sign that looked like a button |

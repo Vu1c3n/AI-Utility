@@ -7,7 +7,8 @@ DESIGN = '# Game\n' + ''.join(f'## {s}\n{{{s}}}\n' for s in look.SECTIONS)
 FILL = {s: 'A specific sentence about this part of the look.' for s in look.SECTIONS}
 FILL['References'] = '- Game one: chunky roofs\n- Game two: warm fog\n- Photo: harbor paint'
 FILL['Palette'] = '#1F3A44 #E8D9B5 #C4502E #6E8F72 with rust for actions'
-GOOD = '''local GuiService = game:GetService("GuiService")
+GOOD = '''ReplicatedFirst:RemoveDefaultLoadingScreen()
+local GuiService = game:GetService("GuiService")
 if not GuiService.ReducedMotionEnabled then game:GetService("TweenService") end
 GuiService.SelectedObject = b
 b.Activated:Connect(f) -- MouseButton1Click in a comment is fine
@@ -49,6 +50,7 @@ class T(unittest.TestCase):
     def test_tap_area(self): self.assertEqual(self.fails(place=(512, 18, 30, .9, .9, .9)), {'U7'})
     def test_plastic(self): self.assertEqual(self.fails(place=(256, 18, 120, .9, .9, .9)), {'A2'})
     def test_click(self): self.assertEqual(self.fails(code=GOOD + '\nb.MouseButton1Click:Connect(f)'), {'U3'})
+    def test_no_loading_screen(self): self.assertEqual(self.fails(code=GOOD.replace('ReplicatedFirst:RemoveDefaultLoadingScreen()', '')), {'U13'})
     def test_unlisted_asset(self): self.assertEqual(self.fails(assets=False), {'E2'})
     def test_missing_shot(self): self.assertEqual(self.fails(shots=look.SHOTS[1:]), {'E3'})
     def test_simulator_rejected(self): self.assertEqual(self.fails(where='rbx-headless'), {'E4'})

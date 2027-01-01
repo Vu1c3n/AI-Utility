@@ -1,6 +1,6 @@
 # Models the signal box, the line and the trains from measured parts, bakes the light, exports for the web.
 # Run: <blender python> blender/build.py [preview|bake|export]   Units: metres. +x = direction of trains, +y = towards the track, z up, z=0 = operating floor.
-import bpy, math, sys, json, os, random  # noqa: E401,F401  light.py runs inside this file and needs all of them
+import bpy, bmesh, math, sys, json, os, random  # noqa: E401,F401  light.py runs inside this file and needs all of them
 from mathutils import Matrix, Vector  # noqa: F401
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,7 +22,7 @@ def img(n, nc=False):
     return i
 
 
-def mat(n, col, rough=0.5, metal=0, tex=None, nrm=None, emit=None, coat=0):
+def mat(n, col, rough=0.5, metal=0, tex=None, nrm=None, emit=None, rgh=None, uv=1.0):
     if n in MATS:
         return MATS[n]
     m = bpy.data.materials.new(n)
@@ -36,9 +36,9 @@ def mat(n, col, rough=0.5, metal=0, tex=None, nrm=None, emit=None, coat=0):
     if tex:
         t = nt.nodes.new("ShaderNodeTexImage")
         t.image = img(tex)
-        uv = nt.nodes.new("ShaderNodeUVMap")
-        uv.uv_map = "UVMap"
-        nt.links.new(uv.outputs[0], t.inputs[0])
+        un = nt.nodes.new("ShaderNodeUVMap")
+        un.uv_map = "UVMap"
+        nt.links.new(un.outputs[0], t.inputs[0])
         mx = nt.nodes.new("ShaderNodeMix")
         mx.data_type = "RGBA"
         mx.blend_type = "MULTIPLY"
@@ -51,6 +51,8 @@ def mat(n, col, rough=0.5, metal=0, tex=None, nrm=None, emit=None, coat=0):
         b.inputs["Emission Strength"].default_value = emit
     m["tex"] = tex or ""
     m["nrm"] = nrm or ""
+    m["rgh"] = rgh or ""
+    m["uv"] = uv
     m["lin"] = list(c[:3])
     m["rough"] = rough
     m["metal"] = metal
@@ -61,44 +63,48 @@ def mat(n, col, rough=0.5, metal=0, tex=None, nrm=None, emit=None, coat=0):
 
 W = (255, 255, 255)
 M = lambda n: MATS[n]
-mat("cream", (226, 208, 164), 0.42, 0, "paint", "paint_n")
-mat("green", (36, 72, 52), 0.34, 0, "paint", "paint_n")
-mat("shelf", (30, 64, 46), 0.28, 0, "paint", "paint_n")
-mat("white", (232, 226, 208), 0.4, 0, "paint", "paint_n")
-mat("red", (178, 28, 24), 0.28, 0, "paint", "paint_n")
-mat("yellow", (226, 168, 22), 0.3, 0, "paint", "paint_n")
-mat("blue", (26, 70, 150), 0.28, 0, "paint", "paint_n")
-mat("black", (24, 24, 26), 0.3, 0, "paint", "paint_n")
-mat("iron", (44, 44, 46), 0.5, 0.5, "paint", "paint_n")
-mat("wood", W, 0.45, 0, "wood", "wood_n")
-mat("mahog", (214, 120, 90), 0.25, 0, "wood", "wood_n")
-mat("lino", W, 0.38, 0, "lino")
-mat("steel", (216, 214, 208), 0.36, 0.85, "steel")
-mat("brass", (214, 168, 82), 0.22, 1, "steel")
-mat("label", W, 0.3, 0, "labels")
-mat("label_em", W, 0.5, 0, "labels")
-mat("cloth", (196, 188, 172), 0.9, 0, "paint")
+P3 = dict(tex="paint", nrm="paint_n", rgh="paint_r")
+mat("cream", (228, 210, 166), 1, 0, **P3)
+mat("green", (38, 76, 55), 1, 0, **P3)
+mat("shelf", (32, 68, 49), 0.85, 0, **P3)
+mat("white", (236, 230, 212), 1, 0, **P3)
+for n in ("red", "yellow", "blue", "black"):
+    mat(n, W, 1, 0, "lev_" + n, "lev_n", rgh="lev_r", uv=2.3)
+mat("levwhite", W, 1, 0, "lev_white", "lev_n", rgh="lev_r", uv=2.3)
+mat("letter", (236, 226, 196), 0.45, rgh="smudge_r", uv=3)
+mat("letterblk", (24, 22, 20), 0.5, rgh="smudge_r", uv=3)
+mat("iron", (118, 114, 110), 1, 0.45, "iron", "iron_n", rgh="iron_r", uv=2)
+mat("wood", W, 1, 0, "wood", "wood_n", rgh="wood_r", uv=1.2)
+mat("mahog", W, 1, 0, "mahog", rgh="mahog_r", uv=1.6)
+mat("floor", W, 1, 0, "floor", "floor_n", rgh="floor_r", uv=0.8)
+mat("steel", (206, 203, 196), 1, 0.9, "steel", rgh="steel_r", uv=2.5)
+mat("brass", (222, 172, 84), 1, 1, "brass", "brass_n", rgh="brass_r", uv=3.5)
+mat("label", W, 0.6, 0, "labels")
+mat("cloth", W, 0.95, 0, "cloth", "cloth_n")
 mat("cloth_red", (160, 40, 40), 0.9)
 mat("bulb", (255, 214, 150), 0.5, 0, emit=30)
 mat("fire", (255, 110, 30), 0.5, 0, emit=8)
-mat("coal", (16, 15, 16), 0.7)
-mat("enamel", (238, 236, 226), 0.2)
-mat("bake", (30, 28, 30), 0.25)
-mat("ketl", (28, 70, 98), 0.18)
-mat("ballast", W, 1, 0, "ballast")
-mat("grass", W, 1, 0, "grass")
-mat("sleeper", (58, 46, 38), 0.95, 0, "wood")
-mat("rail", (150, 146, 142), 0.25, 1, "steel")
-mat("rust", (74, 48, 36), 0.9)
-mat("concrete", (126, 122, 114), 0.9, 0, "paint")
-mat("locogreen", (34, 54, 40), 0.32, 0, "paint")
-mat("locoblack", (20, 20, 22), 0.4, 0.2, "paint")
-mat("coach", (112, 36, 34), 0.3, 0, "paint")
-mat("coachcream", (206, 188, 142), 0.3, 0, "paint")
-mat("roof", (66, 66, 68), 0.8, 0, "paint")
-mat("grey", (104, 104, 104), 0.8, 0, "paint")
-mat("bauxite", (106, 54, 36), 0.8, 0, "paint")
+mat("coal", W, 0.7, 0, "coal", "coal_n", uv=3)
+mat("enamel", (238, 236, 226), 0.9, rgh="smudge_r", uv=2)
+mat("bake", (30, 28, 30), 1, rgh="smudge_r", uv=2)
+mat("ketl", (28, 70, 98), 0.9, rgh="smudge_r", uv=2)
+mat("ballast", W, 1, 0, "ballast", "ballast_n")
+mat("grass", W, 1, 0, "grass", "grass_n")
+mat("sleeper", W, 1, 0, "sleeper", "sleeper_n")
+mat("rail", (190, 186, 180), 0.5, 1, "steel")
+mat("rust", (118, 74, 52), 0.95, 0, "iron")
+mat("concrete", (126, 122, 114), 0.9, 0, "stock")
+mat("locogreen", (48, 74, 56), 0.5, 0, "stock", uv=0.5)
+mat("locoblack", (32, 32, 34), 0.5, 0.2, "stock", uv=0.5)
+mat("coach", (140, 44, 40), 0.42, 0, "stock", uv=0.4)
+mat("coachcream", (214, 196, 150), 0.4, 0, "stock")
+mat("roof", (84, 84, 86), 0.85, 0, "stock", uv=0.5)
+mat("grey", (128, 127, 124), 0.85, 0, "stock", uv=0.6)
+mat("bauxite", (134, 70, 48), 0.85, 0, "stock", uv=0.6)
 mat("litglass", (255, 206, 130), 0.5, 0, emit=2.2)
+SCANS = dict(lantern=("Lantern_01", 0.85), stool=("wooden_stool_01", 0), clock=("mantel_clock_01", 0), bucket=("wooden_bucket_01", 0), broom=("wooden_broom", 0))
+for n, (_, me) in SCANS.items():
+    mat("sc_" + n, W, 1, me, "sc_" + n, "sc_" + n + "_n", rgh="sc_" + n + "_r")
 mat("lens_r", (255, 26, 14), 0.3, 0, emit=1)
 mat("lens_g", (40, 255, 150), 0.3, 0, emit=1)
 mat("lens_w", (255, 232, 190), 0.3, 0, emit=6)
@@ -131,6 +137,7 @@ def finish(me, m, loc=(0, 0, 0), rot=(0, 0, 0), bev=0, seg=2, grp=None, uvs=1.0,
     uv.name = "UVMap"
     if label is None:
         ox, oy = random.random(), random.random()
+        k = M(m)["uv"]
         ext = [max(v.co[i] for v in me.vertices) - min(v.co[i] for v in me.vertices) for i in range(3)]
         L = ext.index(max(ext)) if along is None else along
         for p in me.polygons:
@@ -140,7 +147,7 @@ def finish(me, m, loc=(0, 0, 0), rot=(0, 0, 0), bev=0, seg=2, grp=None, uvs=1.0,
             u, v = ax if ax[0] == L else ax[::-1]
             for li in p.loop_indices:
                 c = me.vertices[me.loops[li].vertex_index].co
-                uv.data[li].uv = (c[u] * uvs + ox, c[v] * uvs + oy)
+                uv.data[li].uv = (c[u] * uvs * k + ox, c[v] * uvs * k + oy)
     if smooth:
         me.shade_smooth()
         me.set_sharp_from_angle(angle=math.radians(42)) if hasattr(me, "set_sharp_from_angle") else None
@@ -149,9 +156,20 @@ def finish(me, m, loc=(0, 0, 0), rot=(0, 0, 0), bev=0, seg=2, grp=None, uvs=1.0,
     return o
 
 
+FLIPPED = []
+
+
 def mesh(v, f):
     me = bpy.data.meshes.new("m")
     me.from_pydata(v, [], f)
+    # a closed shape built inside out shows its far walls and bakes pure black: measure its volume and turn it round
+    b = bmesh.new()
+    b.from_mesh(me)
+    if b.edges and all(e.is_manifold for e in b.edges) and b.calc_volume(signed=True) < 0:
+        bmesh.ops.reverse_faces(b, faces=b.faces)
+        b.to_mesh(me)
+        FLIPPED.append(sys._getframe(2).f_lineno)
+    b.free()
     me.update()
     return me
 
@@ -234,19 +252,64 @@ def disc_sign(cell, rad, loc, grp, n=40):
     return finish(me, "label", loc, (0, 0, 0), 0, grp=grp, label=cell, smooth=False)
 
 
+FONT = bpy.data.fonts.load(TEX + "cabin-bold.ttf")
+
+
+def text(t, h, loc, grp, m="letter", deep=0.0012, maxw=None, rot=(0, 0, 0)):
+    """raised letters facing -y, capital height h"""
+    c = bpy.data.curves.new("t", "FONT")
+    c.body = t
+    c.font = FONT
+    c.size = h / 0.70
+    c.align_x = "CENTER"
+    c.align_y = "CENTER"
+    c.extrude = deep / 2
+    c.resolution_u = 3
+    o = bpy.data.objects.new("t", c)
+    S.collection.objects.link(o)
+    bpy.context.view_layer.update()
+    if maxw and o.dimensions.x > maxw:
+        c.size *= maxw / o.dimensions.x
+        bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(o)
+    me.transform(Matrix.Rotation(math.pi / 2, 4, "X"))
+    while me.uv_layers:
+        me.uv_layers.remove(me.uv_layers[0])
+    return finish(me, m, loc, rot, 0, grp=grp, smooth=False)
+
+
+def stadium(w, h, n=14):
+    """outline of a plate with round ends, in x,z"""
+    k = w / 2
+    c = h / 2 - k
+    return [(k * math.cos(a), c + k * math.sin(a)) for a in (i * math.pi / n for i in range(n + 1))] + [
+        (k * math.cos(a), -c + k * math.sin(a)) for a in (math.pi + i * math.pi / n for i in range(n + 1))
+    ]
+
+
+def cast(m, w, h, loc, grp, deep=0.006, rim=0.0045, **k):
+    """cast iron plate: flat field, raised rim with soft edges, as on real lever badges"""
+    a, b, c = stadium(w, h), stadium(w - 2 * rim, h - 2 * rim), stadium(w - 3 * rim, h - 3 * rim)
+    rings = [(a, 0), (a, -deep * 0.7), (stadium(w - rim * 0.6, h - rim * 0.6), -deep), (b, -deep), (c, -deep * 0.55)]
+    n = len(a)
+    v = [(x, y, z) for ring, y in rings for x, z in ring]
+    f = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(len(rings) - 1) for i in range(n)]
+    f.append(tuple((len(rings) - 1) * n + i for i in range(n)))
+    o = finish(mesh(v, f), m, loc, grp=grp, **k)
+    return o
+
+
+def screw(loc, grp, r=0.0035, m="brass"):
+    lathe(m, [(r, 0), (r * 0.9, 0.0008), (r * 0.5, 0.0014), (0, 0.0016)], loc, grp, rot=(math.pi / 2, 0, 0), n=12, cap=False)
+    box("letterblk", (r * 1.6, 0.0006, r * 0.28), (loc[0], loc[1] - 0.0016, loc[2]), grp, rot=(0, random.random() * 3, 0), bev=0)
+
+
 # ================= ROOM (static, baked). near = what the player stares at, far = the rest
 N, F = "near", "far"
 XW, YF, YB, ZC = 2.75, 1.05, -2.3, 2.95
 SILL, HEAD = 0.62, 2.3
-for i in range(14):
-    box(
-        "lino",
-        (5.5 / 2, 3.35 / 7, 0.03),
-        (-XW / 2 + (i % 2) * XW, YB + 0.24 + (i // 2) * 3.35 / 7, -0.015),
-        F,
-        bev=0.001,
-        smooth=False,
-    )
+box("floor", (5.5, 3.35, 0.03), (0, (YF + YB) / 2, -0.015), F, bev=0, smooth=False)
 
 
 def boards(x0, x1, z0, z1, m, wall, grp, w=0.115):
@@ -372,7 +435,9 @@ for s in (-1, 1):
     )
     disc_sign("dial0" if s < 0 else "dial1", 0.0885, (s * DX, SY - 0.0862, SZ + 0.148), N)
     case(s * BX, 0.25, 0.135, 0.19, top=0.0)
-    sign("name0" if s < 0 else "name1", 0.17, 0.0425, (s * BX, SY - 0.0965, SZ + 0.112), N)
+    for a in (-0.1, 0.1):
+        for b in (0.04, 0.115):
+            screw((s * BX + a, SY - 0.0955, SZ + b), N)
     rod("brass", (s * BX, SY + 0.02, SZ + 0.15), (s * BX, SY + 0.02, SZ + 0.2), 0.006, N)
 # track diagram between the instruments, in a real frame
 box("mahog", (0.53, 0.03, 0.222), (0, SY + 0.05, SZ + 0.172), N, bev=0.006, rot=(-0.12, 0, 0))
@@ -388,9 +453,23 @@ lathe(
     cap=False,
 )
 disc_sign("rep", 0.0455, (-0.93, SY - 0.2285, SZ - 0.05), N)
+# white enamel ovals, screwed to the shelf over each lever: labels, and they look like labels
 for i, x in enumerate(LX):
-    lathe("brass", [(0.04, 0), (0.041, 0.004), (0.039, 0.006)], (x * 0.89, SY - 0.195, SZ - 0.058), N, rot=(math.pi / 2, 0, 0), n=32, cap=False)
-    disc_sign(f"disc{i + 1}", 0.039, (x * 0.89, SY - 0.2005, SZ - 0.058), N)
+    x *= 0.89
+    o = lathe("enamel", [(0.036, 0), (0.0362, 0.0012), (0.033, 0.0026), (0, 0.0032)], (x, SY - 0.195, SZ - 0.062), N, rot=(math.pi / 2, 0, 0), n=36, cap=False)
+    o.scale = (1.0, 0.72, 1.0)
+    text(str(i + 1), 0.030, (x, SY - 0.1986, SZ - 0.062), N, "letterblk", 0.0006)
+    for q in (-0.028, 0.028):
+        screw((x + q, SY - 0.1962, SZ - 0.062), N, 0.0026)
+# bell tappers: brass case on the shelf front, white face with the next box's name, one big brass knob to press
+TX, TZ = 0.74, SZ - 0.06
+for s in (-1, 1):
+    lathe("brass", [(0.064, 0), (0.066, 0.004), (0.064, 0.022), (0.060, 0.027), (0.0555, 0.027), (0.054, 0.0215)], (s * TX, SY - 0.195, TZ), N, rot=(math.pi / 2, 0, 0), n=44, cap=False)
+    disc_sign("tap0" if s < 0 else "tap1", 0.0545, (s * TX, SY - 0.2166, TZ), N)
+    lathe("brass", [(0.024, 0), (0.024, 0.003), (0.0175, 0.006), (0.0165, 0.013), (0.013, 0.014)], (s * TX, SY - 0.2166, TZ), N, rot=(math.pi / 2, 0, 0), n=32, cap=False)
+    for q in (-1, 1):
+        box("brass", (0.02, 0.004, 0.016), (s * TX + q * 0.07, SY - 0.197, TZ), N, bev=0.002)
+        screw((s * TX + q * 0.073, SY - 0.199, TZ), N, 0.003, "steel")
 box("mahog", (0.235, 0.014, 0.29), (1.03, SY - 0.05, SZ + 0.172), N, bev=0.004, rot=(-0.1, 0, 0))
 sign("card", 0.214, 0.2675, (1.03, SY - 0.058, SZ + 0.172), N, rot=(-0.1, 0, 0))
 box("bake", (0.17, 0.15, 0.07), (-1.03, SY - 0.02, SZ + 0.05), N, bev=0.02, seg=4)
@@ -417,16 +496,6 @@ lathe(
     F,
     cap=False,
 )
-lathe("wood", [(0.17, 0), (0.175, 0.02), (0.165, 0.035), (0, 0.04)], (1.75, -0.25, 0.60), F, cap=False)
-for a in range(4):
-    q = a * math.pi / 2 + 0.6
-    rod(
-        "wood",
-        (1.75 + 0.11 * math.cos(q), -0.25 + 0.11 * math.sin(q), 0.6),
-        (1.75 + 0.19 * math.cos(q), -0.25 + 0.19 * math.sin(q), 0),
-        0.015,
-        F,
-    )
 # stove, kettle, scuttle on the left: the warm end of the room
 box("iron", (0.62, 0.62, 0.03), (-2.3, -0.1, 0.015), F)
 lathe(
@@ -514,7 +583,9 @@ def group(n, loc):
     return n
 
 
-COL = {1: "yellow", 2: "red", 3: "black", 4: "blue", 5: "red", 6: "red", 7: "white"}
+COL = {1: "yellow", 2: "red", 3: "black", 4: "blue", 5: "red", 6: "red", 7: "levwhite"}
+WORDS = {1: ("DISTANT",), 2: ("HOME",), 3: ("LOOP", "POINTS"), 4: ("POINT", "LOCK"), 5: ("LOOP", "EXIT"), 6: ("STARTER",), 7: ("SPARE",)}
+FIRST = {1: "2   6", 2: "4"}
 for k in range(1, 8):
     g = group(f"lever{k}", (LX[k - 1], 0, PIV))
     o = lambda x, y, z: (x, y, z)
@@ -536,15 +607,28 @@ for k in range(1, 8):
         n=20,
         cap=False,
     )
-    sign(f"plate{k}", 0.084, 0.224, (0, -0.0385, 1.215), g)
-    box("iron", (0.088, 0.004, 0.232), (0, -0.0355, 1.215), g, bev=0.0015)
+    # cast badge in the lever's own paint: raised rim, raised letters picked out in cream, two bolts
+    py, pz = -0.028, 1.205
+    dark = k in (1, 7)
+    lm = "letterblk" if dark else "letter"
+    cast(COL[k], 0.098, 0.262, (0, py, pz), g)
+    yy = py - 0.0042
+    text(str(k), 0.062, (0, yy, pz + 0.052), g, lm)
+    w = WORDS[k]
+    for j, t in enumerate(w):
+        text(t, 0.0175, (0, yy, pz - 0.010 - j * 0.0245 - (0 if len(w) > 1 else 0.006)), g, lm, maxw=0.078)
+    if k in FIRST:
+        box(lm, (0.05, 0.0014, 0.0016), (0, yy, pz - 0.050), g, bev=0)
+        text(FIRST[k], 0.0225, (0, yy, pz - 0.073), g, lm)
+    for q in (0.112, -0.112):
+        screw((0, py - 0.0034, pz + q), g, 0.0052, "iron")
     c = group(f"catch{k}", (0, -0.04, 1.37))
     rod("steel", (0, -0.012, 0.02), (0, -0.045, 0.24), 0.0068, c, n=10)
     lathe(
         "steel", [(0, 0), (0.0085, 0.004), (0.0085, 0.014), (0, 0.018)], (0, -0.0445, 0.232), c, rot=(0.15, 0, 0), n=10, cap=False
     )
     box(COL[k], (0.02, 0.03, 0.05), (0, 0, 0), c, bev=0.005)
-    rod("steel", (0, 0.01, -0.02), (0, 0.006, -0.95), 0.004, c, n=6)
+    rod("steel", (0, 0.072, -0.02), (0, 0.072, -0.95), 0.004, c, n=6)  # behind the blade, clear of the badge
 for s, nm in ((-1, "L"), (1, "R")):
     g = group("dome" + nm, (s * BX, SY + 0.02, SZ + 0.2))
     if s < 0:
@@ -566,15 +650,14 @@ for s, nm in ((-1, "L"), (1, "R")):
             cap=False,
         )
     lathe("brass", [(0.01, 0.066), (0.012, 0.074), (0.006, 0.084), (0, 0.086)], (0, 0, 0), g, n=14, cap=False)
-    g = group("tap" + nm, (s * BX, SY - 0.095, SZ + 0.052))
-    box("brass", (0.05, 0.03, 0.012), (0, -0.008, 0), g, bev=0.004)
+    g = group("tap" + nm, (s * TX, SY - 0.2166, TZ))
     lathe(
         "brass",
-        [(0.008, 0), (0.008, 0.02), (0.019, 0.026), (0.021, 0.034), (0.014, 0.042), (0, 0.044)],
-        (0, -0.02, 0),
+        [(0.0095, 0), (0.0095, 0.026), (0.014, 0.0285), (0.0225, 0.030), (0.0245, 0.0335), (0.0235, 0.038), (0.018, 0.0415), (0.009, 0.0432), (0, 0.0436)],
+        (0, 0, 0),
         g,
         rot=(math.pi / 2, 0, 0),
-        n=22,
+        n=36,
         cap=False,
     )
     g = group("hammer" + nm, (s * BX + 0.1, SY + 0.02, SZ + 0.15))
@@ -602,6 +685,37 @@ for s in (-1, 1):
 for i in range(8):
     f = lambda t: (-0.075 + 0.15 * t, 0, 0.012 + 0.02 * math.sin(math.pi * t))
     rod("bake", f(i / 8), f((i + 1) / 8), 0.0125, g, n=12)
+# photo-scanned props from Poly Haven, thinned for the web
+def scanned(n, loc, rz=0, keep=1.0, scale=1.0, tilt=(0, 0)):
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=f"{HERE}/scans/models/{SCANS[n][0]}/{SCANS[n][0]}_1k.gltf")
+    new = [o for o in bpy.data.objects if o not in before]
+    g = group(n, loc)
+    for o in new:
+        if o.type != "MESH" or "glass" in o.name:
+            bpy.data.objects.remove(o)
+            continue
+        mw = o.matrix_world.copy()
+        o.parent = None
+        o.matrix_world = Matrix.Rotation(rz, 4, "Z") @ Matrix.Rotation(tilt[0], 4, "X") @ Matrix.Rotation(tilt[1], 4, "Y") @ Matrix.Scale(scale, 4) @ mw
+        if keep < 1:
+            d = o.modifiers.new("d", "DECIMATE")
+            d.ratio = keep
+            bpy.context.view_layer.objects.active = o
+            bpy.ops.object.modifier_apply(modifier="d")
+        for c in list(o.data.color_attributes):
+            o.data.color_attributes.remove(c)
+        o.data.uv_layers[0].name = "UVMap"
+        o.data.materials.clear()
+        o.data.materials.append(M("sc_" + n))
+        GROUPS[n].append(o)
+
+
+scanned("lantern", (2.3, 0.64, 0.875), 0.6, 0.22)
+scanned("clock", (2.44, -0.05, 0.868), -math.pi / 2 - 0.45, 0.22)
+scanned("stool", (1.72, -0.28, 0), 0.5, 0.5, 1.35)
+scanned("bucket", (-1.72, 0.5, 0), 0.4, 0.8, 0.95)
+scanned("broom", (-2.45, 0.62, 0.02), 0.3, 0.3, 1.0, (0.0, 0.0))
 # the duster, hung over the spare lever
 g = group("duster", (LX[6], 0, PIV))
 nx, ny = 40, 22
@@ -623,7 +737,16 @@ for j in range(ny):
         f.append((j * nx + i, (j + 1) * nx + i, (j + 1) * nx + (i + 1) % nx, j * nx + (i + 1) % nx))
 f += [(i, (i + 1) % nx, len(v) - 1) for i in range(nx)]
 vb = [(x * 1.02, y * 1.02, z) for t in (ny - 3, ny - 2) for x, y, z in v[t * nx : (t + 1) * nx]]
-finish(mesh(v, f), "cloth", grp=g)
+me = mesh(v, f)
+me.uv_layers.new(name="UVMap")
+for p in me.polygons:
+    ii = [me.loops[li].vertex_index for li in p.loop_indices]
+    for li, vi in zip(p.loop_indices, ii):
+        i, j = (vi % nx, vi // nx) if vi < len(v) - 1 else (ii[0] % nx, 0)
+        if i == 0 and any(q % nx == nx - 1 for q in ii if q < len(v) - 1):
+            i = nx
+        me.uv_layers[0].data[li].uv = (i / nx * 1.6, j / ny * 1.5 + 0.1 * i / nx)
+finish(me, "cloth", grp=g, label="cloth")
 finish(mesh(vb, [(i, nx + i, nx + (i + 1) % nx, (i + 1) % nx) for i in range(nx)]), "cloth_red", grp=g)
 # ================= OUTSIDE
 YM, YL = 8.6, 12.6
@@ -744,6 +867,8 @@ json.dump(
         PIV=PIV,
         lamps=LAMPS,
         DX=DX,
+        TX=TX,
+        TZ=TZ,
         BX=BX,
         SY=SY,
         SZ=SZ,
@@ -1109,4 +1234,5 @@ NORMAL = -0.34  # lever leans towards the window when normal
 for k in range(1, 8):
     JO[f"lever{k}"].rotation_euler = (NORMAL, 0, 0)
 JO["duster"].rotation_euler = (NORMAL, 0, 0)
+print("turned right side out:", len(FLIPPED), "lines", sorted(set(FLIPPED)))
 exec(open(HERE + "/light.py").read())

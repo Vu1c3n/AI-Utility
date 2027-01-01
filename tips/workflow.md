@@ -7,7 +7,7 @@
 - Ask for effects by name: easing, input buffer, coyote time, screen shake, hit stop, particles, i-frames, hitbox size, telegraph.
 - Have the AI simulate hundreds of games as a perfect, a new and a careless player to check fairness.
 - Pick one place, one time of day and five colors.
-- Five short sounds made in code with Web Audio are enough. Add a mute button.
+- The post says five sounds made in code are enough. The owner disagrees unless the game is retro: use recordings (tips/game-must-haves.md, part 6). Add a mute button.
 - Hand a friend your phone, say nothing, and note every pause.
 
 ## Ask before building (from [Rumored God's post](https://x.com/RumoredGod/status/2138401932943511872))

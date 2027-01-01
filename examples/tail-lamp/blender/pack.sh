@@ -17,7 +17,16 @@ for n in('near','far'):
         a=out/w[...,None]; mx=float(np.percentile(a.max(2),99.7)); meta[f'{n}_{st}']=mx
         Image.fromarray((np.clip(a/mx,0,1)**(1/2.2)*255+.5).astype('uint8')).save(f'src/assets/lm_{n}_{st}.webp',quality=90,method=6)
 json.dump(meta,open('src/assets/lightmaps.json','w')); print(meta)
-for t,q,s in(('paint',80,512),('paint_n',80,512),('wood',82,512),('wood_n',80,512),('lino',80,512),('steel',80,512),('ballast',75,512),('grass',75,512),('labels',90,2048)): Image.open(f'blender/tex/{t}.png').resize((s,s)).save(f'src/assets/{t}.webp',quality=q,method=6)
+# size and quality by how close the player gets to a surface
+import glob
+size={'labels':2048,'paint':1024,'paint_n':1024,'floor':1024,'floor_n':768,'wood':768,'mahog':768}
+for f in glob.glob('src/assets/*.webp'):
+    if '/lm_' not in f: os.remove(f)
+for f in sorted(glob.glob('blender/tex/*.png')):
+    t=f.split('/')[-1][:-4]; im=Image.open(f); s=min(size.get(t,512),im.width)
+    if t.endswith('_r'): im=im.convert('L').resize((min(s,512),)*2); q=60
+    else: im=im.convert('RGB').resize((s,s),Image.LANCZOS); q=90 if t=='labels' else 72 if t.endswith('_n') else 80
+    im.save(f'src/assets/{t}.webp',quality=q,method=6)
 P
 cp blender/out/layout.json blender/out/materials.json src/assets/; python3 -c "import json; json.dump({'card': json.load(open('blender/tex/labels.json'))['card']}, open('src/assets/labels.json', 'w'))"
 npx gltf-transform weld blender/out/raw.glb blender/out/w.glb >/dev/null && npx gltf-transform meshopt blender/out/w.glb src/assets/models.glb --level medium >/dev/null; ls -la src/assets; npx gltf-transform inspect src/assets/models.glb | head -20

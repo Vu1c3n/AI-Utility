@@ -81,3 +81,6 @@ x.com/boilerplatedev/status/2138417351036985623 | tips/combat-feel.md
 ## Search for gaps, 2027-01-01
 Found through SubmitGame/awesome-ai-game-dev-tools, awesome-claude-code, awesome-agent-skills, awesome-cc0, awesome-godot, magictools and web searches. Each repo was downloaded far enough to read its license and last commit date.
 Left out: reverse-engineering and game-ripping tools, scrapers sold on getting past site blocks, archived or old models, microsoft/VibeVoice (its makers switched the main voice model off after misuse).
+
+## Game must-haves, 2027-01-01
+tips/game-must-haves.md comes from the owner's notes on Tail Lamp (loading screen, tutorial, signs, buttons, textures, sounds, bell codes, voice) and from fixing them. Licenses of the added sound and texture repos were read in each repo's main folder.

@@ -4,7 +4,7 @@
 
 # Every tool, A to Z
 
-461 tools. Each line goes to the page that describes it.
+467 tools. Each line goes to the page that describes it.
 
 **Jump to:** [0-9](#0-9), [A](#a), [B](#b), [C](#c), [D](#d), [E](#e), [F](#f), [G](#g), [H](#h), [I](#i), [J](#j), [K](#k), [L](#l), [M](#m), [N](#n), [O](#o), [P](#p), [Q](#q), [R](#r), [S](#s), [T](#t), [U](#u), [V](#v), [W](#w), [X](#x), [Y](#y), [Z](#z)
 
@@ -90,6 +90,7 @@
 - **[cadquery](https://github.com/CadQuery/cadquery)** ([CAD](cad.md))
 - **[camera-controls](https://github.com/yomotsu/camera-controls)** ([Web games](web-games.md))
 - **[canvas-confetti](https://github.com/catdad/canvas-confetti)** ([Web games](web-games.md))
+- **[cc0-catalog](https://github.com/zuujis-cc0/cc0-catalog)** ([Materials](materials.md))
 - **[cc0-game-sfx](https://github.com/mascari4615/cc0-game-sfx)** ([Sound](sound.md))
 - **[ccusage](https://github.com/ryoppippi/ccusage)** ([Agents](agents.md))
 - **[charm](https://github.com/littensy/charm)** ([Roblox](roblox.md))
@@ -142,6 +143,7 @@
 - **[electron-builder](https://github.com/electron-userland/electron-builder)** ([Apps](apps.md))
 - **[electron-store](https://github.com/sindresorhus/electron-store)** ([Apps](apps.md))
 - **[engine](https://github.com/playcanvas/engine)** ([Engines](engines.md))
+- **[ESC-50](https://github.com/karolpiczak/ESC-50)** ([Sound](sound.md))
 - **[eslint](https://github.com/eslint/eslint)** ([Code safety](code-safety.md))
 - **[exa-mcp-server](https://github.com/exa-labs/exa-mcp-server)** ([Search](search.md))
 - **[Excalibur](https://github.com/excaliburjs/Excalibur)** ([Web games](web-games.md))
@@ -246,6 +248,7 @@
 - **[jecs](https://github.com/Ukendio/jecs)** ([Roblox](roblox.md))
 - **[jest-lua](https://github.com/jsdotlua/jest-lua)** ([Roblox](roblox.md))
 - **[jest-roblox-cli](https://github.com/christopher-buss/jest-roblox-cli)** ([Roblox](roblox.md))
+- **[JMRI](https://github.com/JMRI/JMRI)** ([Sound](sound.md))
 - **[JoltPhysics](https://github.com/jrouwe/JoltPhysics)** ([Engines](engines.md))
 - **[jsfxr](https://github.com/chr15m/jsfxr)** ([Sound](sound.md))
 
@@ -260,6 +263,7 @@
 - **[KittenTTS](https://github.com/KittenML/KittenTTS)** ([Sound](sound.md))
 - **[koboldcpp](https://github.com/LostRuins/koboldcpp)** ([Apps](apps.md))
 - **[kokoro](https://github.com/hexgrad/kokoro)** ([Sound](sound.md))
+- **[kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx)** ([Sound](sound.md))
 - **[konva](https://github.com/konvajs/konva)** ([UI](ui.md))
 - **[krita](https://github.com/KDE/krita)** ([2D art](2d.md))
 - **[krita-ai-diffusion](https://github.com/Acly/krita-ai-diffusion)** ([2D art](2d.md))
@@ -353,6 +357,7 @@
 - **[openmoonray](https://github.com/OpenMoonRay/openmoonray)** ([Engines](engines.md))
 - **[openscad](https://github.com/openscad/openscad)** ([CAD](cad.md))
 - **[openscad-mcp](https://github.com/RobertCoop/openscad-mcp)** ([CAD](cad.md))
+- **[OpenSFX](https://github.com/OpenTTD/OpenSFX)** ([Sound](sound.md))
 - **[openverse](https://github.com/WordPress/openverse)** ([Search](search.md))
 - **[osv-scanner](https://github.com/google/osv-scanner)** ([Code safety](code-safety.md))
 
@@ -362,6 +367,7 @@
 - **[Paints-UNDO](https://github.com/lllyasviel/Paints-UNDO)** ([2D art](2d.md))
 - **[pandoc](https://github.com/jgm/pandoc)** ([Study](study.md))
 - **[PartCrafter](https://github.com/wgsxm/PartCrafter)** ([Photo to 3D](photo-to-3d.md))
+- **[peninsular-reveries](https://github.com/ironloon/peninsular-reveries)** ([Sound](sound.md))
 - **[penpot](https://github.com/penpot/penpot)** ([Essays](essays.md))
 - **[phantom-camera](https://github.com/ramokz/phantom-camera)** ([Engines](engines.md))
 - **[phaser](https://github.com/phaserjs/phaser)** ([Engines](engines.md))

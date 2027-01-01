@@ -16,6 +16,9 @@ src/rules.js, tuning.js | The railway: signals, locks, bells, endings. No graphi
 src/advice.js | What a good signaller does next. Feeds hints and tests
 src/main.js | Input, lever feel, messages, camera, each frame
 src/scene.js | Drawing: light, fog, trains, signals
-src/audio.js, words.js | Sound, and everything said
-blender/ | Models, textures and light, made from code
+src/tutor.js | The handover: the tutorial, taught by Walter
+src/lines.js | Everything said. Makes both voices and captions
+src/audio.js, words.js | Places the recordings in the room; ending texts
+sounds/ | Recordings, and the scripts that cut them and make the voices
+blender/ | Models and light from code, surfaces from scans (fetch_scans.sh gets them)
 test/ | Rules, simulated players, real-input playthroughs, screenshots, trailer

@@ -7,6 +7,13 @@ ChrisWu132/game-sfx | Trimmed MP3s in retro, realistic, casual and sci-fi styles
 Mcamento8/open-game-sfx-index | 1451 sounds from Kenney and OpenGameArt, searchable in the browser; Picking single files without downloading all | CC0 | UI Hits Move Reward
 Robj1925/free-sfx-library | 7,863 files gathered from 13 sources; Big fallback when the others miss | CC0, public domain or Unlicense | UI Hits Move Reward
 
+## Real recordings
+Also look in zuujis-cc0/cc0-catalog (listed in repos/materials.md): cast iron, chains, steam whistle, clocks, fire, wind, all CC0.
+karolpiczak/ESC-50 | 2000 labeled five-second field recordings: trains, bells, engines, rain, animals; Finding a real version of a sound | !collection is CC BY-NC, but each clip has its own license in its LICENSE file: use only CC0 or CC BY clips and credit them | Move World Creature
+ironloon/peninsular-reveries | Steam chuff, brake hiss, coupler clank and other effects cut from Freesound, each with source and license in ATTRIBUTIONS.md; Vehicles and toys | !code GPL; check each sound | Hits Move World
+OpenTTD/OpenSFX | Full sound set of a transport game; Vehicles, building, nature | !CC BY-SA: credit, and share changed sounds the same way | Hits Move World
+JMRI/JMRI | Model railway software with recorded signal bells, buzzers and levers in resources/sounds; Comparing your sound with a real one | !GPL, sound origins unclear: compare only, do not ship | Hits World
+
 ## Interface and menus
 Calinou/kenney-interface-sounds | 100 clicks, confirms, toggles, scratches; Menus, inventory, shop | CC0 | UI
 Calinou/kenney-ui-audio | 51 clicks, rollovers, switches; Button hover and press | CC0 | UI
@@ -33,6 +40,7 @@ goldfire/howler.js | Plays audio files in the browser; Web games with recorded s
 ## AI sound, voice and music
 ACE-Music/ACE-Step-1.5 | Turns a prompt and lyrics into a song on your computer; Soundtracks | MIT | Music
 hexgrad/kokoro | Small text-to-speech model; Narrator and character lines | Apache | Creature
+thewh1teagle/kokoro-onnx | Runs Kokoro on an ordinary processor, model files in its GitHub releases; Voicing a game with no graphics card | MIT, model Apache | Creature
 Tencent-Hunyuan/HunyuanVideo-Foley | Makes sound effects to match a video; Trailers and cutscenes | !Tencent license. not EU/UK/KR | Hits Move World
 LMMS/lmms | Desktop music studio with piano roll and beat editor; Composing soundtracks | GPL | Music
 

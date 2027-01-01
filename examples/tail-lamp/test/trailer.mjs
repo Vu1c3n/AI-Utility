@@ -129,9 +129,9 @@ await p.addStyleTag({ content: '#menuBtn{display:none}#title>*{transition:opacit
 await J("document.getElementById('title').classList.add('film')");
 await film(3.6); // the lamp, going away
 await J("TL.A.play('switch',{gain:.9}); TL.begin(false)");
-await film(1.6);
+await film(1.2);
 await skip("TL.g.trains[0].phase==='offered'||TL.g.offered");
-await film(2.8); // light on, bell 3-1
+await film(3.4); // light on, bell 3-1, the dots show it
 await film(3.6, taps('left', [3, 1], 0.1));
 await skip("TL.advise()?.do==='lever'");
 await film(3.6, [...pull(4, 0.1), ...pull(2, 1.5)]); // answer, pull
@@ -145,7 +145,7 @@ await film(4.6, [[0.1, 'TL.look(-1.08)']]); // no lamp on this one
 
 await J("TL.A.ready=false; location.hash=''");
 await J(
-  "(()=>{const t=document.getElementById('title');t.classList.remove('off','film');t.querySelectorAll('p,div').forEach(e=>e.style.display='none');document.getElementById('say').style.display='none';document.getElementById('c').style.opacity=0;document.body.style.background='#000'})()",
+  "(()=>{const t=document.getElementById('title');t.classList.remove('off','film');t.querySelectorAll('p,div,label').forEach(e=>e.style.display='none');document.getElementById('code').style.display='none';document.getElementById('say').style.display='none';document.getElementById('c').style.opacity=0;document.body.style.background='#000'})()",
 );
 await film(2.2);
 const total = n / FPS;

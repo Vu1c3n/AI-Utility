@@ -12,6 +12,9 @@
 - A message is false in some state: list every state that can trigger it, including too early, too late and twice.
 - Auto-fix broke it: linters can remove imports or change code that only looks unused. Rerun everything after.
 - Silent failure, old files reused: check the end of the log and the file dates, not only that a file exists.
+- Finished but missing a whole part: a list of what was built never shows what was not. Go through tips/game-must-haves.md, and play from a cold start.
+- Saying "made in code" as if it were a strength: sounds, textures and signs invented in code are placeholders. Replace them from the shelves or say they are placeholders.
+- Following a tip past its purpose: a tip from a quick-start post is for quick starts. The owner's notes win.
 - "Done" but broken: the routine above. Passing its own tests is not proof.
 - Almost right: one change at a time, read the diff.
 - Invented package: confirm it exists, who publishes it, and its history before installing.

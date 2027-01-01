@@ -5,11 +5,41 @@ import { advise } from './advice.js';
 import { T, NIGHT } from './tuning.js';
 import { createAudio } from './audio.js';
 import * as TXT from './words.js';
+import { LINES, WHO } from './lines.js';
+import { createTutor } from './tutor.js';
 const $ = (id) => document.getElementById(id),
   canvas = $('c'),
   A = createAudio(),
   dev = new URLSearchParams(location.search + '&' + location.hash.slice(1));
-const S = await createScene(canvas);
+// ---------- loading: a real measure of what has arrived, not a timer
+const SHARE = { paint: 0.2, light: 0.08, models: 0.17, sound: 0.25, fog: 0.3 },
+  STAGE = [
+    [0, 'Opening the signal box'],
+    [0.2, 'Lighting the stove'],
+    [0.38, 'Oiling the levers'],
+    [0.54, 'Tuning the bells'],
+    [0.68, 'Letting the fog in'],
+  ];
+let loaded = 0;
+const way = document.querySelector('.way');
+function tick(what, part) {
+  loaded = Math.min(1, loaded + (SHARE[what] ?? 1) * part);
+  way.style.setProperty('--p', loaded);
+  $('loadPct').textContent = Math.round(loaded * 100) + '%';
+  $('load').setAttribute('aria-valuenow', Math.round(loaded * 100));
+  $('loadWhat').textContent = STAGE.findLast((q) => loaded >= q[0] - 1e-6)[1];
+  ['a', 'b', 'c'].forEach((q, i) => way.querySelector('.sig.' + q).classList.toggle('off', loaded > [0.02, 0.3, 0.6][i]));
+}
+function loadFailed(e) {
+  way.classList.add('fail');
+  $('loadWhat').textContent = `The game could not start: ${e.message}. Try another browser, or turn on hardware acceleration.`;
+  $('loadPct').textContent = '';
+  throw e;
+}
+const [S] = await Promise.all([
+  createScene(canvas, tick).catch(loadFailed),
+  A.load((n) => tick('sound', n)).catch(() => tick('sound', 1)),
+]);
 const { cam, parts: P } = S;
 let g,
   mode = 'title',
@@ -19,53 +49,60 @@ let g,
   trains = new Map(),
   timers = [],
   lastAct = 0,
-  hintShown = '',
-  learned = new Set(),
+  heard = new Map(),
+  tutor = null,
+  ghost = null,
+  voices = true,
+  hover = '',
   lampT = 0,
   skyT = 0,
   speech = null,
   shake = 0;
 const later = (s, f) => timers.push({ at: clock + s, f });
-// ---------- words on screen: speech waits its turn and hints never cover it
+// ---------- people talking. One voice at a time; what your own hands caused may interrupt, the rest waits its turn
 let waiting = null;
-// what the railway reports waits until a person has finished talking; answers to your own hands (now = true) do not
-function say(who, line, secs = 5, now = false) {
-  if (speech?.hold && !now) {
-    waiting = { who, line, secs };
+function speak(id, { now = false, how: extra = '' } = {}) {
+  if (speech && !now) {
+    waiting = { id, extra, at: clock };
     return;
   }
-  speech = { who, line, until: clock + secs };
-  paintSay(who, line);
+  const [w, text] = LINES[id],
+    d = voices ? A.voice(id, w) : (A.hush(), 0);
+  speech = { who: WHO[w], line: text, extra, until: clock + (d ? d + 0.45 : 1.6 + text.length * 0.052), hold: w === 'E', id };
+  heard.set(id, (heard.get(id) || 0) + 1);
+  paintSay(speech.who, text, extra);
 }
-function paintSay(who, line) {
+const once = (id, n = 1, o) => (heard.get(id) || 0) < n && speak(id, o);
+function paintSay(who, line, extra = '') {
   $('who').textContent = who || '';
   $('line').textContent = line || '';
+  $('how').textContent = extra;
   $('say').classList.toggle('hide', !line);
 }
 let input = matchMedia('(pointer:coarse)').matches ? 'touch' : 'mouse';
 addEventListener('pointerdown', (e) => (input = e.pointerType === 'touch' ? 'touch' : 'mouse'), true);
 const done = { lever: 0, ring: 0, look: 0 };
 function how(ad) {
-  if (ad.do === 'lever' && done.lever < 2)
+  if (ad.do === 'lever' && done.lever < 4)
     return input === 'pad'
-      ? ' Choose it with the direction pad and hold A.'
+      ? 'Choose it with the direction pad, then hold A.'
       : input === 'keys'
-        ? ` Hold the ${ad.n} key.`
+        ? `Hold the ${ad.n} key.`
         : ad.to
-          ? ' Hold the handle and drag it down, towards you.'
-          : ' Hold the handle and drag it up, away from you.';
-  if (ad.do === 'ring' && done.ring < 2)
+          ? 'Hold the steel handle and drag it down, towards you.'
+          : 'Hold the steel handle and drag it up, away from you.';
+  if (ad.do === 'ring' && done.ring < 4)
     return input === 'pad'
-      ? ' Use the shoulder buttons.'
+      ? `Press the ${ad.side} shoulder button once for each dot.`
       : input === 'keys'
-        ? ` Press ${ad.side === 'left' ? 'Q' : 'P'} in that rhythm.`
-        : ` ${input === 'touch' ? 'Tap' : 'Click'} it in that rhythm.`;
-  if (/^Look right/.test(ad.text) && done.look < 2)
+        ? `Press ${ad.side === 'left' ? 'Q' : 'P'} once for each dot.`
+        : `${input === 'touch' ? 'Tap' : 'Click'} the brass button once for each dot.`;
+  if ((ad.do === 'look' || ad.do === 'report' || ad.id === 'a_lamp') && done.look < 2)
     return input === 'keys'
-      ? ' Hold the right arrow key.'
+      ? 'Hold the right arrow key.'
       : input === 'pad'
-        ? ' Push the left stick right.'
-        : ' Drag the view left and hold.';
+        ? 'Push the left stick right.'
+        : 'Drag the view to the left, and hold it there.';
   return '';
 }
 // ---------- levers: weight, catch, over-centre drop
@@ -78,7 +115,7 @@ function grab(k, auto) {
     if (k === 7) {
       LV[7].jig = 0.6;
       A.play('squeeze', { gain: 0.4 });
-      say('', 'Lever 7 is spare. It works nothing. The duster keeps damp hands off the steel.', 3.5);
+      speak('l_spare', { now: true });
     }
     return;
   }
@@ -108,16 +145,15 @@ function release(k) {
   l.held = false;
   lastAct = clock;
   if (Math.abs(l.p - l.side) > 0.12 && !l.block) l.fell = true;
-  if (l.block && !l.told && mode === 'play') say('', why(k, 1 - l.side, l.block), 4.5, true);
+  if (l.block && !l.told && mode === 'play') locked(k, 1 - l.side, l.block);
   if (!l.block && mode === 'play')
-    say(
-      '',
-      input === 'mouse' || input === 'touch'
-        ? `Keep hold, and swing lever ${k} all the way ${l.side ? 'up' : 'down'}.`
-        : `Keep holding until lever ${k} is right over.`,
-      3,
-      true,
-    );
+    speak('e_hold', {
+      now: true,
+      how:
+        input === 'mouse' || input === 'touch'
+          ? `Keep hold, and swing lever ${k} all the way ${l.side ? 'up' : 'down'}.`
+          : `Keep holding until lever ${k} is right over.`,
+    });
 }
 const WHY = (k, to, b) =>
   b === 'train'
@@ -141,6 +177,11 @@ function why(k, to, b) {
       : WHY(k, 1, b);
   return WHY(k, to, b);
 }
+const LOCK = { train: 'l_train', block: 'l_block', 'loop-full': 'l_full', 'goods-only': 'l_goods' };
+function locked(k, to, b) {
+  if (tutor?.blocked(k)) return;
+  speak(LOCK[b] || 'l_first', { now: true, how: typeof b === 'number' ? why(k, to, b) : '' });
+}
 function stepLever(l, dt) {
   const k = l.k,
     goal = 1 - l.side;
@@ -155,10 +196,10 @@ function stepLever(l, dt) {
       if (d > lim) {
         if (!l.told) {
           l.told = true;
-          A.play('thud', { gain: 0.6, pan: (k - 4) * 0.12 });
+          A.play('thud', { gain: 0.9, pan: (k - 4) * 0.12 });
           l.jig = 0.5;
           if (typeof l.block === 'number') LV[l.block].jig = 1;
-          say('', why(k, goal, l.block), 4.5, true);
+          locked(k, goal, l.block);
         }
         want = l.side + (goal ? lim : -lim);
       }
@@ -172,7 +213,7 @@ function stepLever(l, dt) {
     if (!l.block && prog > 0.1 && l.slow == null) l.slow = clock;
     if (prog < 0.08) l.slow = null;
     if (!l.block && prog > 0.12 && !l.drag) {
-      l.drag = A.play('drag', { gain: 0.35, rate: 0.9 / HEAVY[k], pan: (k - 4) * 0.12 }) || true;
+      l.drag = A.play('drag', { gain: 0.5, rate: 1 / HEAVY[k], pan: (k - 4) * 0.12 }) || true;
     }
     if (!l.block && Math.abs(l.p - goal) < 0.13) {
       // over the centre
@@ -180,8 +221,8 @@ function stepLever(l, dt) {
         l.held = false;
         l.fell = true;
         l.v = -2;
-        say('', 'Too slow. A thousand yards of wire dragged it back. Pull lever 1 in one quick swing.', 4.5);
-        A.play('clang', { gain: 0.5 });
+        speak('e_drag', { now: true });
+        A.play('back', { gain: 0.6 });
         return;
       }
       const b = g.setLever(k, goal);
@@ -193,8 +234,8 @@ function stepLever(l, dt) {
       l.held = false;
       l.v *= 0.4;
       l.ring = 0.06;
-      A.play('home', { gain: 1, rate: 1 / HEAVY[k], pan: (k - 4) * 0.12 });
-      later(0.06, () => A.play('latch', { gain: 0.8, pan: (k - 4) * 0.12 }));
+      A.play(goal ? 'home' : 'back', { gain: 1, rate: 1.06 / HEAVY[k], pan: (k - 4) * 0.12 });
+      later(0.1, () => A.play('latch', { gain: 0.55, pan: (k - 4) * 0.12 }));
       done.lever++;
       kick(goal ? 1 : -0.6);
       if (navigator.vibrate) navigator.vibrate(18);
@@ -207,7 +248,7 @@ function stepLever(l, dt) {
     l.p += l.v * dt;
     if (l.fell && Math.abs(d) < 0.04) {
       l.fell = false;
-      A.play('clang', { gain: 0.55, pan: (k - 4) * 0.12 });
+      A.play('back', { gain: 0.5, pan: (k - 4) * 0.12 });
       l.jig = 0.4;
       l.v *= -0.25;
     }
@@ -230,38 +271,39 @@ function tap(side) {
   b.taps.push(clock);
   b.key = 1;
   lastAct = clock;
-  A.play('tap', { gain: 0.5, pan: side === 'left' ? -0.5 : 0.5 });
-  A.bell(side, 0.02, 0.16);
-  drawTaps(side);
+  A.play('tap', { gain: 0.8, pan: side === 'left' ? -0.5 : 0.5 });
+  A.bell(side, 0.03, 0.34);
 }
-const endWait = (b) => {
-  const n = b.taps.length;
-  if (n < 2) return 1.25;
+// which codes make sense on this bell right now
+function wanted(side) {
+  const ad = tutor ? tutor.want : mode === 'play' ? advise(g) : null;
+  if (ad?.side !== side) return [];
+  return ad.do === 'report' ? [T.CODE_CLEAR, T.CODE_DANGER] : ad.do === 'ring' ? [ad.code] : [];
+}
+const sum = (c) => c.reduce((a, b) => a + b, 0);
+const endWait = (b, side) => {
+  const n = b.taps.length,
+    w = wanted(side);
+  if (w.length === 1 && n === sum(w[0])) return 0.34;
+  if (w.length === 2 && n === 6) return 0.34;
+  if (n < 2) return 1.6;
   const m = (b.taps[n - 1] - b.taps[0]) / (n - 1);
-  return Math.max(1.15, Math.min(2, m * 2.5));
+  return Math.max(1.2, Math.min(2.2, m * 2.6));
 };
-function drawTaps(side) {
-  const b = PL[side],
-    e = $('taps');
-  if (!b.taps.length) {
-    if (e.dataset.side === side) e.innerHTML = '';
-    return;
-  }
-  e.dataset.side = side;
-  const c = readTaps(b.taps);
-  e.innerHTML = c.map((n) => '<i></i>'.repeat(n)).join('<i class=p></i>');
-  const q = project(V(side === 'left' ? -L.BX : L.BX, L.SY - 0.2, L.SZ - 0.13));
-  e.style.left = q.x + 'px';
-  e.style.top = q.y + 14 + 'px';
+// Taps to code. The right number of rings is enough: an uneven hand is not a wrong answer.
+function heardAs(b, side) {
+  const hit = wanted(side).find((c) => sum(c) === b.taps.length);
+  return hit || readTaps(b.taps);
 }
-function ringOut(side, code, gain = 1) {
+function ringOut(side, code, means = '', gain = 1) {
   let t = 0;
+  PL[side].heard = { code, means, n: 0, until: 1e9 };
   for (const n of code) {
     for (let i = 0; i < n; i++) {
       PL[side].play.push({ at: clock + t, gain });
-      t += 0.34;
+      t += 0.38;
     }
-    t += 0.62;
+    t += 0.55;
   }
   return t;
 }
@@ -273,120 +315,186 @@ function stepBells(dt) {
       const e = b.play.shift();
       A.bell(side, 0, e.gain);
       b.ham = 1;
+      if (b.heard) {
+        b.heard.n++;
+        b.heard.until = clock + 1.7;
+      }
     }
-    if (b.taps.length && clock - b.taps[b.taps.length - 1] > endWait(b)) {
-      const c = readTaps(b.taps);
+    if (b.taps.length && clock - b.taps[b.taps.length - 1] > endWait(b, side)) {
+      const c = heardAs(b, side),
+        want = wanted(side),
+        good = want.some((w) => w.join() === c.join());
+      b.flash = { good, until: clock + (good ? 0.8 : 0.9), code: good ? c : want[0], n: b.taps.length };
       b.taps = [];
-      drawTaps(side);
-      if (['ok'].includes(g.ring(side, c))) done.ring++;
+      b.heard = null;
+      if (good) done.ring++;
+      if (!tutor?.ring(side, c)) g.ring(side, c);
     }
     b.key = Math.max(0, b.key - dt * 9);
     b.ham = Math.max(0, b.ham - dt * 7);
-    P['tap' + s].position.z = P.home['tap' + s].z - 0.012 * b.key;
+    P['tap' + s].position.z = P.home['tap' + s].z - 0.017 * b.key;
     P['hammer' + s].rotation.z = -0.55 * (1 - b.ham) * 0 + 0.32 * b.ham * 1;
     const d = P['dome' + s];
     d.rotation.z = calm ? 0 : Math.sin(clock * 90) * 0.02 * b.ham;
   }
 }
+// ---------- the code strip: shows each ring you hear as a dot, then shows the dots to ring, beating time until you start
+const beats = (code) => {
+  const o = [];
+  let t = 0;
+  for (const n of code) {
+    for (let i = 0; i < n; i++, t += 0.42) o.push(t);
+    t += 0.55;
+  }
+  return o;
+};
+const dots = (code) => code.map((n) => '<i></i>'.repeat(n)).join('<i class=gap></i>');
+let strip = { key: '', t0: 0 };
+function stepCode() {
+  let side,
+    head,
+    rows,
+    lit = 0,
+    cls = '',
+    due = '',
+    b;
+  for (const q of ['left', 'right']) {
+    const h = PL[q].heard;
+    if (h && (PL[q].play.length || clock < h.until)) {
+      [side, head, rows, lit] = [q, `${NAME[q]} rings <small>${h.means}</small>`, [{ code: h.code }], h.n];
+    } else if (h) PL[q].heard = null;
+  }
+  for (const q of ['left', 'right'])
+    if (PL[q].flash) {
+      if (clock > PL[q].flash.until) PL[q].flash = null;
+      else {
+        const f = PL[q].flash;
+        if (!f.code) continue;
+        [side, head, rows, lit, cls] = [
+          q,
+          f.good ? 'That’s it' : 'Try again',
+          [{ code: f.code }],
+          f.good ? 9 : f.n,
+          f.good ? 'good' : 'bad',
+        ];
+      }
+    }
+  const ad = mode !== 'play' || g.ending ? null : tutor ? tutor.want : advise(g);
+  if (ad && (ad.do === 'ring' || ad.do === 'report')) {
+    b = PL[ad.side];
+    if (!side || b.taps.length) {
+      side = ad.side;
+      due = ad.side;
+      lit = b.taps.length;
+      cls = '';
+      head = ad.do === 'report' ? `Tell ${NAME[side]}` : `Ring ${NAME[side]}`;
+      if (input === 'keys') head += ` <small>${side === 'left' ? 'Q' : 'P'} key</small>`;
+      rows =
+        ad.do === 'report'
+          ? [
+              { code: T.CODE_CLEAR, name: 'Red lamp seen' },
+              { code: T.CODE_DANGER, name: 'No lamp', red: 1 },
+            ]
+          : [{ code: ad.code }];
+    }
+  }
+  const e = $('code');
+  e.classList.toggle('hide', !side || mode !== 'play');
+  let beat = -1;
+  if (side && mode === 'play') {
+    const key = side + head + JSON.stringify(rows);
+    if (key !== strip.key) {
+      strip = { key, t0: clock };
+      e.innerHTML = `<p>${head}</p>${rows.map((q) => `<div class="row${q.red ? ' red' : ''}">${q.name ? `<span>${q.name}</span>` : ''}${dots(q.code)}</div>`).join('')}`;
+      strip.w = e.offsetWidth;
+    }
+    e.classList.toggle('good', cls === 'good');
+    e.classList.toggle('bad', cls === 'bad');
+    if (due && !lit && rows.length === 1) {
+      const o = beats(rows[0].code),
+        u = (clock - strip.t0) % (o[o.length - 1] + 1.9);
+      beat = o.findIndex((q) => u >= q && u < q + 0.24);
+      if (beat >= 0 && beat !== strip.beat) PL[due].key = 0.85;
+      strip.beat = beat;
+    }
+    for (const row of e.querySelectorAll('.row'))
+      [...row.querySelectorAll('i:not(.gap)')].forEach((d, i) => {
+        d.classList.toggle('on', i < lit);
+        d.classList.toggle('beat', i === beat);
+      });
+    const q = project(V(side === 'left' ? -L.TX : L.TX, L.SY - 0.22, L.TZ - 0.085)),
+      w = strip.w / 2 + 8,
+      behind = side === 'left' && yaw < -0.55 ? 0 : side === 'right' && yaw > 0.55 ? innerWidth : q.x, // looking away: keep it at the edge nearest the button
+      x = Math.max(w, Math.min(innerWidth - w, behind));
+    e.style.left = x + 'px';
+    e.style.top = (behind === q.x ? q.y + 12 : innerHeight * 0.16) + 'px';
+    e.classList.toggle('away', behind !== q.x);
+    e.style.setProperty('--tip', Math.max(-w + 26, Math.min(w - 26, q.x - x)) + 'px');
+  }
+  // the thing that needs your hand catches the light
+  for (const q of ['left', 'right']) {
+    const m = S.call[q === 'left' ? 'tapL' : 'tapR'];
+    m.emissiveIntensity = due === q ? (beat >= 0 || lit ? 1.1 : 0.28) : hover === q ? 0.3 : 0;
+  }
+  const show = ad?.do === 'lever' && (tutor || shown);
+  for (let k = 1; k <= 7; k++)
+    S.call['lever' + k].emissiveIntensity =
+      show && ad.n === k && !LV[k].held ? 0.16 + 0.12 * Math.sin(clock * 5) : hover === 'lever' + k ? 0.07 : 0;
+}
 // ---------- what the railway tells us
 const NAME = { left: 'Harrow Moor', right: 'Coldbrook' };
 function on(e) {
   const t = e.train,
-    K = t && T.KIND[t.kind],
-    code = K && K.code.join(', pause, ');
-  if (e.type === 'offer') {
-    const d = ringOut('left', K.code);
-    say(
-      'Harrow Moor rings',
-      `${code}. ${K.name[0].toUpperCase() + K.name.slice(1)}${e.again ? ', still waiting for your answer' : ''}.`,
-      d + 4,
-    );
-  }
-  if (e.type === 'accepted') {
-    say('', `You have accepted the ${K.name}.`, 2.4);
-  }
+    K = t && T.KIND[t.kind];
+  if (e.type === 'offer') ringOut('left', K.code, `“Will you take ${t.kind === 'express' ? 'an' : 'a'} ${K.name}?”`);
   if (e.type === 'onward') {
-    later(0.1, () =>
-      ringOut(
-        'right',
-        g.trains.find((x) => x.onward && x.phase !== 'gone' && x.phase !== 'away')?.code ||
-          T.KIND[(g.trains.find((x) => x.onward && !['gone', 'away'].includes(x.phase)) || g.trains[0]).kind].code,
-      ),
-    );
-    say('Coldbrook rings', 'the same back. The line ahead is clear.', 3.5);
+    const o = g.trains.find((x) => x.onward && !['gone', 'away'].includes(x.phase)) || g.trains[0];
+    later(0.1, () => ringOut('right', T.KIND[o.kind].code, '“Yes, line clear”'));
+    later(1.6, () => once('e_ahead'));
   }
   if (e.type === 'entering') {
-    ringOut('left', [2]);
-    say('Harrow Moor rings', `2. The ${K.name} is on its way to you.`, 4);
+    ringOut('left', [2], '“Train on its way”');
+    later(0.9, () => once('e_way'));
   }
   if (e.type === 'right-clear') {
-    ringOut('right', [2, 1]);
-    say('Coldbrook rings', '2, pause, 1. The train has reached him, lamp and all.', 4);
+    ringOut('right', [2, 1], '“Train has reached me”');
+    later(1.6, () => once('e_reached'));
   }
-  if (e.type === 'cleared')
-    say(
-      '',
-      e.wait < T.PROMPT ? 'Quickly reported. Harrow Moor can send the next.' : 'Reported. Harrow Moor has been waiting on you.',
-      3,
-    );
-  if (e.type === 'not-yet') say('Wait', 'until you have seen the last vehicle. Then ring 2, pause, 1 or 6.', 4.5, true);
-  if (e.type === 'too-late') say('Too late.', 'The express is already on the move.', 4, true);
-  if (e.type === 'misheard')
-    say(
-      e.side === 'left' ? 'Harrow Moor' : 'Coldbrook',
-      e.early
-        ? 'rings nothing back. The train has not cleared you yet.'
-        : e.want
-          ? `did not understand. The code is ${e.want.join(', pause, ')}.`
-          : 'rings nothing back. There is nothing to answer.',
-      4,
-      true,
-    );
-  if (e.type === 'busy') say('Coldbrook', 'will not take it. His section still has a train in it.', 4);
+  if (e.type === 'cleared') {
+    if (t.id === 'D') speak('e_sleep');
+    else if (e.wait >= T.PROMPT) speak('e_slow');
+    else once('e_quick');
+  }
+  if (e.type === 'not-yet') speak('e_notyet', { now: true });
+  if (e.type === 'too-late') speak('e_toolate', { now: true });
+  if (e.type === 'misheard') speak(e.early ? 'e_early' : e.want ? 'e_wrong' : 'e_nothing', { now: true });
+  if (e.type === 'busy') speak('e_busy', { now: true });
   if (e.type === 'restore') {
     LV[e.n].jig = 1;
-    say('', `Put lever ${e.n} back first. You cannot accept a train with your signals already clear.`, 4.5);
+    speak('e_restore', { now: true, how: `Put lever ${e.n} back first.` });
   }
-  if (e.type === 'stopped' && e.at !== 'loop') {
-    later(0.5, () => A.whistle(e.at === 'home' ? -0.8 : 0.7));
-    say(
-      '',
-      e.at === 'home' ? `The ${K.name} is standing at your home signal, whistling.` : `The ${K.name} is held at your starter.`,
-      4,
-    );
+  if (e.type === 'stopped') {
+    if (e.at !== 'loop') later(0.5, () => A.whistle(e.at === 'home' ? -0.8 : 0.7));
+    later(1.2, () => speak('e_' + e.at));
   }
-  if (e.type === 'stopped' && e.at === 'loop') say('', 'The goods is tucked into the loop. The main line is free.', 4);
-  if (e.type === 'arm-dropped') {
-  }
-  if (e.type === 'false-alarm')
-    say(
-      'Harrow Moor',
-      [
-        'stops everything and looks. That train had its lamp. Now ring 2, pause, 1.',
-        'stops everything again. That train had its lamp too. Once more and the inspector will send a relief.',
-        'does not ring back. The telephone goes instead, and it is the inspector.',
-      ][e.count - 1],
-      6,
-      true,
-    );
+  if (e.type === 'lever' && [1, 2, 5, 6].includes(e.n))
+    later(0.42, () => A.play('arm', { gain: 0.55, pan: e.n < 3 ? -0.7 : 0.7 }));
+  if (e.type === 'arm-dropped') A.play('arm', { gain: 0.4, pan: e.n < 3 ? -0.7 : 0.7 });
+  if (e.type === 'false-alarm') speak('e_false' + e.count, { now: true });
   if (e.type === 'call') {
     S.phoneRing = clock;
-    A.phone = A.play('phone', { gain: 0.5, pan: -0.6 });
-    later(4.4, () => g.call && (A.phone = A.play('phone', { gain: 0.5, pan: -0.6 })));
-    later(9, () => g.call && (A.phone = A.play('phone', { gain: 0.5, pan: -0.6 })));
-    say('Telephone', 'at the left end of the shelf.', 4);
+    for (let i = 0; i < 7; i++) later(i * 3.4, () => g.call && (A.phone = A.play('phone', { gain: 0.5, pan: -0.6, wander: 0 })));
   }
   if (e.type === 'call-answered') {
     quiet();
-    S.phoneUp = clock + 9;
-    say('Edith, at Harrow Moor', TXT.CALL[e.id], 12, true);
-    speech.hold = true;
+    A.play('lift', { gain: 0.8, pan: -0.6 });
+    speak(e.id, { now: true });
+    S.phoneUp = speech.until;
   }
-  if (e.type === 'call-missed') say('', 'The telephone stops.', 2.5);
   if (e.type === 'emergency') {
-    A.whistle(-0.9, 2.6, 0.2);
+    A.whistle(-0.9, 2.6, 0.8);
     shake = calm ? 0 : 1;
-    say('', 'A long whistle in the fog, and brakes.', 6);
+    later(1.2, () => speak('e_brakes', { now: true }));
   }
   if (e.type === 'ending') finish(e.kind);
 }
@@ -399,10 +507,14 @@ function quiet() {
 function finish(kind) {
   if (speech) speech.hold = false;
   waiting = null;
-  const wait = kind === 'near-miss' ? 4.5 : 3.5;
+  let wait = 3.5;
   if (kind === 'saved' || kind === 'late-save') {
-    ringOut('left', [6]);
-    say('Harrow Moor rings', '6 back. Everything stops.', 4);
+    ringOut('left', [6], '“Everything stopped”');
+    later(2.6, () => speak('x_saved', { now: true }));
+    wait = 6.4;
+  } else if (kind === 'near-miss') {
+    later(1.5, () => speak('x_near', { now: true }));
+    wait = 5.5;
   }
   skyT = 1;
   later(wait, showBook);
@@ -434,10 +546,11 @@ function showBook() {
   $('menuBtn').hidden = true;
   paintSay('', '');
   speech = null;
+  if (voices && g.ending === 'saved' && g.edith.trust >= 1) later(0.8, () => A.voice('thanks', 'E'));
   $('retry').focus();
 }
 // ---------- start, pause, retry
-function begin(soft) {
+function begin(soft, teach = false) {
   gentle = soft;
   $('gentle').checked = soft;
   for (const m of trains.values()) {
@@ -451,8 +564,38 @@ function begin(soft) {
   for (const b of Object.values(PL)) {
     b.taps = [];
     b.play = [];
+    b.heard = b.flash = null;
   }
   g = createGame({ emit: on });
+  heard.clear();
+  tutor = ghost = null;
+  if (teach) {
+    g.offerAt = Infinity; // Edith sends nothing until the handover is done
+    ghost = {
+      id: 'G',
+      kind: 'local',
+      cars: 3,
+      lamp: true,
+      phase: 'away',
+      x: 92,
+      v: 0.7,
+      len: 64.2,
+      looped: false,
+      enteredAt: 0,
+      tailPastAt: 0,
+      go: false,
+    };
+    ghost.leave = () => ghost && (ghost.go = true);
+    tutor = createTutor({
+      say: (id, now) => speak(id, { now }),
+      busy: () => !!speech,
+      lever: (n) => !!g.lever[n],
+      looked: () => yaw < -0.75,
+      ringOut: (side, c) => ringOut(side, c, '“Thank you”'),
+      ghost,
+    });
+  }
+  $('skipBtn').hidden = !teach;
   mode = 'play';
   yawGoal = 0;
   lampT = 1;
@@ -461,6 +604,7 @@ function begin(soft) {
   speech = waiting = null;
   S.phoneUp = 0;
   quiet();
+  A.hush();
   A.resume();
   $('book').hidden = true;
   $('title').classList.add('off');
@@ -469,12 +613,18 @@ function begin(soft) {
   paintSay('', '');
   canvas.focus();
 }
-const startGame = (soft) => {
+const startGame = (teach) => {
   A.start().then(() => A.play('switch', { gain: 0.9 }));
-  begin(soft);
+  begin($('gentleT').checked, teach);
 };
-$('start').onclick = () => startGame(false);
-$('startGentle').onclick = () => startGame(true);
+$('start').onclick = () => startGame(true);
+$('startAlone').onclick = () => startGame(false);
+$('skipBtn').onclick = () => {
+  tutor?.stop();
+  A.hush();
+  speech = waiting = null;
+  canvas.focus();
+};
 $('retry').onclick = () => begin(gentle);
 $('retryGentle').onclick = () => begin(true);
 function pause() {
@@ -497,12 +647,21 @@ $('phoneBtn').onclick = () => {
   canvas.focus();
 };
 $('menu').addEventListener('close', unpause);
-$('resume').onclick = () => $('menu').close();
+const shutMenu = () => {
+  $('menu').close();
+  unpause(); // now, not when the browser gets round to its close event
+  canvas.focus();
+};
+$('resume').onclick = shutMenu;
 $('again').onclick = () => {
   $('menu').close();
   begin(gentle);
 };
 $('vol').oninput = (e) => A.volume(e.target.value / 100);
+$('voices').onchange = (e) => {
+  voices = e.target.checked;
+  if (!voices) A.hush();
+};
 $('gentle').onchange = (e) => (gentle = e.target.checked);
 $('calm').checked = calm;
 $('calm').onchange = (e) => (calm = e.target.checked);
@@ -519,7 +678,10 @@ const hit = (w, h, d, name, parent, pos) => {
   hits.push(m);
 };
 for (let k = 1; k <= 7; k++) hit(0.19, 0.84, 0.14, 'lever' + k, P['lever' + k], new THREE.Vector3(0, 1.4, 0));
-for (const s of [-1, 1]) hit(0.34, 0.36, 0.3, s < 0 ? 'left' : 'right', S.prop, V(s * L.BX, L.SY, L.SZ + 0.14));
+for (const s of [-1, 1]) {
+  hit(0.34, 0.36, 0.3, s < 0 ? 'left' : 'right', S.prop, V(s * L.BX, L.SY, L.SZ + 0.14));
+  hit(0.24, 0.2, 0.12, s < 0 ? 'left' : 'right', S.prop, V(s * L.TX, L.SY - 0.24, L.TZ));
+}
 hit(0.3, 0.3, 0.3, 'phone', S.prop, V(-1.06, L.SY, L.SZ + 0.1));
 const project = (v) => {
   const q = v.clone().project(cam);
@@ -584,6 +746,7 @@ canvas.addEventListener('pointermove', (e) => {
   if (!p) {
     if (e.pointerType === 'mouse' && mode === 'play') {
       const n = pick(e);
+      hover = n || '';
       canvas.style.cursor = n ? (n.startsWith('lever') ? 'grab' : 'pointer') : 'ew-resize';
     }
     return;
@@ -660,7 +823,7 @@ function stepPad() {
       const press = dn(0),
         back = mode === 'pause' && (dn(1) || dn(9));
       pad.b = b;
-      if (back) $('menu').close();
+      if (back) shutMenu();
       else if (press) el[i].click();
       return;
     }
@@ -715,7 +878,6 @@ function frame(dt) {
     }
   }
   stepBells(dt);
-  if (PL[$('taps').dataset.side]?.taps.length) drawTaps($('taps').dataset.side);
   // light: lamp warms up like a filament, dawn comes at the end
   const a = S.lamp + (lampT - S.lamp) * Math.min(1, dt * (lampT ? 5 : 8));
   S.dawn = (S.dawn || 0) + (skyT - (S.dawn || 0)) * Math.min(1, dt * 0.5);
@@ -813,8 +975,13 @@ function frame(dt) {
   S.lights.head.intensity = S.lights.red.intensity = S.lights.cab.intensity = 0;
   const dots = { near: 0, home: 0, main: 0, loop: 0, away: 0 };
   click = 0;
+  if (ghost) {
+    ghost.v = Math.min(ghost.go ? 11 : 0.7, ghost.v + 0.7 * dt);
+    ghost.x += ghost.v * dt;
+  }
+  let pulling = false;
   if (g)
-    for (const t of g.trains) {
+    for (const t of ghost ? [...g.trains, ghost] : g.trains) {
       const vis = ['running', 'home', 'loop', 'starter', 'away'].includes(t.phase) && t.x > -240 && t.x - t.len < 200;
       let m = trains.get(t.id);
       if (!vis) {
@@ -842,6 +1009,7 @@ function frame(dt) {
           near = d;
           vx = (Math.max(-60, t.x) + Math.max(-60, a0)) / 2;
           vv = t.v;
+          pulling = t.phase === 'away' || t.v < T.KIND[t.kind].speed * 0.93;
           for (const c of m.v)
             for (const o of [2, c.len - 3])
               if (
@@ -909,31 +1077,57 @@ function frame(dt) {
       s.material.color.setRGB(0.07 + lit + 0.5 * D, 0.08 + lit * 0.8 + 0.5 * D, 0.1 + lit * 0.55 + 0.5 * D);
       s.material.opacity = Math.min(1, u.life * 1.5) * 0.8 * Math.exp(-Math.hypot(s.position.x, 10) * dens * 0.6);
     }
-  A.train(near, vx, vv, click);
+  A.train(near, vx, vv, click, pulling);
   S.lights.stove.intensity = 1.5 + (calm ? 0 : Math.sin(clock * 7) * 0.12 + Math.sin(clock * 17) * 0.08);
-  // hints: the first two trains are talked through; after that only if you stop, or on a gentle shift
-  if (mode === 'play') {
-    if (speech && clock > speech.until) {
-      speech = null;
-      paintSay('', '');
-      if (waiting) {
-        const w = waiting;
-        waiting = null;
-        say(w.who, w.line, w.secs);
-      }
+  if (mode === 'play') stepTalk(dt);
+  stepCode();
+}
+// ---------- Walter: talks you through the first train, then only says what is new, and steps in when you stop
+let now = { id: '', t0: 0, said: false },
+  shown = false;
+function stepTalk(dt) {
+  if (speech && clock > speech.until) {
+    speech = null;
+    paintSay('', '');
+    if (waiting && clock - waiting.at < 5) speak(waiting.id, { how: waiting.extra });
+    waiting = null;
+  }
+  if (tutor) {
+    tutor.step(dt);
+    if (!tutor.active) {
+      tutor = null;
+      $('skipBtn').hidden = true;
+      g.offerAt = g.t + 2.5;
+      for (const b of Object.values(PL)) b.taps = [];
+      return;
     }
-    const ad = advise(g),
-      fresh = g.next < 2 || gentle,
-      idle = clock - lastAct > (ad?.do === 'wait' ? 7 : 11);
-    if (!speech) {
-      const t = ad && (fresh || idle || ad.do === 'phone') ? ad.text + how(ad) : '';
-      if (t !== $('line').textContent) paintSay('', t);
-    }
-    if (ad && (fresh || idle)) {
-      if (ad.do === 'lever' && clock % 2.4 < dt && !LV[ad.n].held) LV[ad.n].jig = 0.45;
-      if (ad.do === 'ring' && clock % 2.4 < dt) PL[ad.side].key = 0.8;
+    const w = tutor.want;
+    if (w && tutor.name) paintSay(WHO.W, speech?.line || LINES[tutor.name][1], how(w));
+    else if (w && !speech) paintSay('', how(w));
+    if (w?.do === 'lever' && !speech && clock % 2.4 < dt && !LV[w.n].held) LV[w.n].jig = 0.45;
+    return;
+  }
+  const ad = advise(g),
+    asleep = g.next > 3,
+    idle = clock - lastAct > (ad?.do === 'wait' ? 8 : asleep ? 12 : 9);
+  shown = !!ad && (g.next < 2 || gentle || idle || ad.do === 'phone');
+  if (!ad) return;
+  if (ad.id !== now.id) now = { id: ad.id, t0: clock, said: false };
+  if (!speech) {
+    const ringing = PL.left.play.length || PL.right.play.length,
+      fresh = !heard.has(ad.id),
+      talk = ad.do === 'wait' ? fresh && g.next < 3 : g.next === 0 || gentle || (fresh && !asleep) || idle;
+    if (talk && !now.said && !ringing && clock - now.t0 > 0.5) {
+      now.said = true;
+      now.at = clock;
+      speak(ad.id, { how: how(ad) });
+    } else if (now.said && idle && ad.do !== 'wait' && clock - now.at > 15) now.said = false;
+    else {
+      const t = shown ? ad.text : '';
+      if (t !== $('line').textContent || (t && how(ad) !== $('how').textContent)) paintSay(t ? WHO.W : '', t, t ? how(ad) : '');
     }
   }
+  if (ad.do === 'lever' && shown && clock % 2.4 < dt && !LV[ad.n].held) LV[ad.n].jig = 0.45;
 }
 // title: the last coach of a train going away, its red lamp the only light
 g = createGame();
@@ -970,7 +1164,6 @@ function loop(n) {
   }
   requestAnimationFrame(loop);
 }
-if (!manual) requestAnimationFrame(loop);
 // for tests and for recording: step time by hand
 if (dev.has('manual') || dev.has('test'))
   window.TL = {
@@ -1001,9 +1194,18 @@ if (dev.has('manual') || dev.has('test'))
     look: (y) => (yawGoal = y),
     skip: (f) => f(g),
     finish,
+    get tutor() {
+      return tutor;
+    },
+    speech: () => speech,
     info: () => S.r.info.render,
     project,
     handleAt,
-    bellAt: (s) => project(V(s === 'left' ? -L.BX : L.BX, L.SY, L.SZ + 0.1)),
+    bellAt: (s) => project(V(s === 'left' ? -L.TX : L.TX, L.SY - 0.25, L.TZ)),
   };
+await S.warmUp((n) => tick('fog', n));
+setTimeout(() => $('load').classList.add('done'), 250);
+setTimeout(() => $('load').remove(), 1100);
+if (!manual) requestAnimationFrame(loop);
 document.body.dataset.ready = '1';
+$('start').focus();

@@ -39,19 +39,20 @@ const btn = async (i, hold = 0.05) => {
 let sel = 2;
 const tapEl = async (s) => (touch ? p.tap(s) : p.click(s));
 if (how === 'pad') {
-  await btn(13);
   await btn(0);
+  await p.waitForFunction(() => TL.mode === 'play', null, { timeout: 60000 });
   await step(0.5);
   await btn(9);
   const m = await p.evaluate(() => TL.mode);
   await btn(0);
-  await p.waitForTimeout(200);
+  await p.waitForFunction(() => TL.mode === 'play', null, { timeout: 5000 }).catch(() => {});
   if (m !== 'pause' || (await p.evaluate(() => TL.mode)) !== 'play') errs.push('pad could not pause and resume');
 } else await tapEl('#start');
+await p.waitForFunction(() => TL.mode === 'play', null, { timeout: 60000 });
 await step(1.2);
 let acts = 0,
   saw = [],
-  small = [];
+  taught = [];
 const lever = async (n, to) => {
   acts++;
   if (how === 'pad') {
@@ -152,6 +153,8 @@ for (let i = 0; i < 2500; i++) {
     break;
   }
   const a = await p.evaluate(() => {
+    const w = TL.tutor && TL.tutor.want;
+    if (TL.tutor) return w ? { ...w, tutor: TL.tutor.name || 'back' } : { do: 'wait', tutor: TL.tutor.name };
     const a = TL.advise();
     return TL.mode === 'over'
       ? { do: 'over' }
@@ -171,6 +174,13 @@ for (let i = 0; i < 2500; i++) {
     continue;
   }
   if (a.do === 'over') break;
+  if (a.tutor && !taught.includes(a.tutor)) taught.push(a.tutor);
+  if (a.do === 'look') {
+    await look(1);
+    await step(0.6);
+    await unlook();
+    continue;
+  }
   if (a.do === 'wait') await step(0.25);
   else if (a.do === 'lever') await lever(a.n, a.to);
   else if (a.do === 'ring') await ring(a.side, a.code);
@@ -228,6 +238,8 @@ console.log(
   JSON.stringify(r),
   'actions',
   acts,
+  '\n   taught',
+  taught.join(' '),
   '\n   saw',
   saw.join(' | '),
   '\n   sizes',

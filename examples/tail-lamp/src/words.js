@@ -1,10 +1,4 @@
-// Everything Edith says. She only knows what the bells told her and what she could see from her own window.
-export const CALL = {
-  hello:
-    'Hollin Moss? Edith. The fog is down to my steps and I can’t see my own signals. Ring me 2, 1 the moment each train is past you with its lamp, would you? It’s all I’ve got to go on tonight.',
-  warning:
-    'Edith again. That goods has just gone by me and I never saw a lamp on the back of it. Could be the fog. You’ve been quick with me all night, so I’d sooner say it. Look hard.',
-};
+// The page in the train register at the end of the night.
 const lateness = (n) =>
   n ? ` ${n} ${n === 1 ? 'minute' : 'minutes'} lost over the whole shift.` : ' Every train that ran was right time.';
 export const END = {

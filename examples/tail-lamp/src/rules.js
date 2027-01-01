@@ -112,7 +112,9 @@ export function createGame({ night = NIGHT, emit = () => {} } = {}) {
         say('accepted', { train: t });
         return 'ok';
       }
-      say('misheard', { side });
+      // a train has gone by and a report is due: this was an attempt at it, not a stray ring
+      const due = g.trains.some((t) => t.enteredAt != null && !t.cleared && tail(t) > T.CLEAR_TAIL);
+      say('misheard', { side, want: due ? T.CODE_CLEAR : null });
       return 'nothing';
     }
     const t = g.toOffer();

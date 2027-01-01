@@ -4,7 +4,7 @@
 
 # Library
 
-461 tools on 21 pages.
+467 tools on 21 pages.
 
 | Page | What it covers | Tools |
 |---|---|---|
@@ -15,12 +15,12 @@
 | [Modeling](modeling.md) | Making and repairing 3D models, mostly in Blender. | 23 |
 | [Photo to 3D](photo-to-3d.md) | Turning pictures, scans and videos into 3D. | 24 |
 | [Animation](animation.md) | Skeletons, movement, cloth and motion taken from video. | 20 |
-| [Materials](materials.md) | Textures and surfaces. | 10 |
+| [Materials](materials.md) | Textures and surfaces. | 11 |
 | [Lighting](lighting.md) | Lighting for pictures, video and 3D scenes. | 7 |
 | [Worlds](worlds.md) | Terrain, plants, weather and generated places. | 14 |
 | [2D art](2d.md) | Sprites, icons, images and 2D levels. | 20 |
 | [CAD](cad.md) | Exact parts and 3D printing. | 10 |
-| [Sound](sound.md) | Sound effects, music and voices. | 32 |
+| [Sound](sound.md) | Sound effects, music and voices. | 37 |
 | [Video](video.md) | Making, editing and shrinking video. | 16 |
 | [Essays](essays.md) | Transcripts, editing, sources and thumbnails for video essays. | 19 |
 | [Apps](apps.md) | Desktop apps, and apps that use several AI providers. | 12 |

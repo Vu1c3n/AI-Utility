@@ -3,7 +3,7 @@
 
 **AI agents: open [AGENTS.md](AGENTS.md), not this page.**
 
-My collection of **<!--total-->461<!--/total--> tools** and short guides for making games, art, sound, video and websites with AI. Nothing here needs installing. You point an AI at it, or look something up yourself.
+My collection of **<!--total-->467<!--/total--> tools** and short guides for making games, art, sound, video and websites with AI. Nothing here needs installing. You point an AI at it, or look something up yourself.
 
 ## Start here
 
@@ -38,6 +38,7 @@ To look something up yourself, find your goal below. **Guide** is what to know. 
 | Make it scary | [Horror](tips/horror.md) | |
 | Make characters seem alive | [NPC behavior](tips/npc-behavior.md) | |
 | Balance money and shops | [Game economy](tips/game-economy.md) | |
+| Check my game has everything a game needs | [Loading screen, tutorial, sounds, textures, voices](tips/game-must-haves.md) | [Sound](library/sound.md), [Materials](library/materials.md) |
 | Stop it looking cheap | [12 fixes](tips/game-polish.md), [professional look](tips/professional-look.md) | [UI](library/ui.md) |
 | Make it run faster | [Optimization](tips/optimization.md) | [Web games](library/web-games.md) |
 | Release it | [Publish checklist](tips/publish-checklist.md) | |

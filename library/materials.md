@@ -4,9 +4,14 @@
 
 # Materials
 
-Textures and surfaces. 10 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Textures and surfaces. 11 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
-**Jump to:** [Textures and materials](#textures-and-materials), [Lighting and review](#lighting-and-review), [Node-based textures](#node-based-textures)
+**Jump to:** [Start here: scans you can download from a shell](#start-here-scans-you-can-download-from-a-shell), [Textures and materials](#textures-and-materials), [Lighting and review](#lighting-and-review), [Node-based textures](#node-based-textures)
+
+
+## Start here: scans you can download from a shell
+
+- **[cc0-catalog](https://github.com/zuujis-cc0/cc0-catalog)** by zuujis-cc0<br>Index of 22,933 mirrored assets: Poly Haven and ambientCG textures, models and skies, OpenGameArt sounds. Each set is its own repo, so clone with `--depth 1 --filter=blob:none --no-checkout` and check out only the files you need.<br>Good for: first stop for any surface or prop.<br>**Open** (CC0)
 
 
 ## Textures and materials

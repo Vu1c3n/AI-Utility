@@ -11,7 +11,7 @@ const TEX = import.meta.glob('./assets/*.webp', { eager: true, query: '?url', im
 export const L = LAY,
   V = (x, y, z) => new THREE.Vector3(x, z, -y); // Blender metres to three.js
 export const LEAN = { off: -0.34, on: 0.14 };
-export async function createScene(canvas) {
+export async function createScene(canvas, tick = () => {}) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   r.autoClear = false;
   r.toneMapping = THREE.ACESFilmicToneMapping;
@@ -34,12 +34,17 @@ export async function createScene(canvas) {
   const names = [
       ...new Set(
         Object.values(MAT)
-          .flatMap((m) => [m.tex, m.nrm])
+          .flatMap((m) => [m.tex, m.nrm, m.rgh])
           .filter(Boolean),
       ),
     ],
     tx = {};
-  await Promise.all(names.map(async (n) => (tx[n] = await load(n, !n.endsWith('_n'), n !== 'labels'))));
+  await Promise.all(
+    names.map(async (n) => {
+      tx[n] = await load(n, !/_[nr]$/.test(n), n !== 'labels');
+      tick('paint', 1 / names.length);
+    }),
+  );
   tx.labels.generateMipmaps = true;
   tx.labels.anisotropy = 8;
   const lm = {};
@@ -48,6 +53,7 @@ export async function createScene(canvas) {
       ['lamp', 'sky'].map(async (s) => (lm[n + '_' + s] = await load(`lm_${n}_${s}`, false, false))),
     ),
   );
+  tick('light', 1);
   // ---- baked light: two photographs of the same room, lamp only and sky only, mixed into one map whenever the light changes
   const mixCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1),
     rt = {};
@@ -94,10 +100,11 @@ export async function createScene(canvas) {
     const c = new THREE.Color().fromArray(d.lin);
     const m = new THREE.MeshStandardMaterial({ name: n, color: c, roughness: d.rough, metalness: d.metal });
     if (d.tex) m.map = tx[d.tex];
-    if (d.nrm && layer !== 'out') {
+    if (d.nrm) {
       m.normalMap = tx[d.nrm];
-      m.normalScale.setScalar(d.tex === 'paint' ? 0.16 : 0.45);
+      m.normalScale.setScalar(n.startsWith('sc_') ? 1 : n === 'brass' ? 0.35 : 0.9);
     }
+    if (d.rgh && layer !== 'out') m.roughnessMap = tx[d.rgh];
     if (d.emit) {
       m.emissive.copy(c);
       m.emissiveIntensity = d.emit;
@@ -121,6 +128,7 @@ export async function createScene(canvas) {
   };
   S.mat = mat;
   const gl = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(modelsUrl);
+  tick('models', 1);
   const G = {};
   gl.scene.updateMatrixWorld(true);
   for (const o of [...gl.scene.children]) G[o.name] = o;
@@ -417,14 +425,31 @@ export async function createScene(canvas) {
   });
   // ---- props: pivots
   const P = S.parts;
+  // things that can ask for your hand get their own metal, so they can catch the light when it is their turn
+  const own = (o, n) => {
+    let m;
+    o.traverse((q) => {
+      if (q.isMesh && q.material.name === n) {
+        m ??= q.material.clone();
+        m.emissive.setRGB(1, 0.62, 0.22);
+        m.emissiveIntensity = 0;
+        q.material = m;
+      }
+    });
+    return m;
+  };
+  S.call = { tapL: own(G.tapL, 'brass'), tapR: own(G.tapR, 'brass') };
   for (let k = 1; k <= 7; k++) {
     P['lever' + k] = G['lever' + k];
+    S.call['lever' + k] = own(G['lever' + k], 'steel');
     P['lever' + k].rotation.x = LEAN.off;
     P['catch' + k] = P['lever' + k].getObjectByName('catch' + k);
   }
   for (const n of ['domeL', 'domeR', 'tapL', 'tapR', 'hammerL', 'hammerR', 'needleL', 'needleR', 'needleD', 'phone', 'duster'])
     P[n] = G[n];
   P.duster.rotation.x = LEAN.off;
+  P.tapL.scale.setScalar(1.3);
+  P.tapR.scale.setScalar(1.3);
   P.home = Object.fromEntries(
     Object.entries(P)
       .filter(([k, o]) => o?.position)
@@ -562,5 +587,23 @@ export async function createScene(canvas) {
   };
   S.setLight(0);
   S.reflect();
+  // draw everything once, in steps, so the first look round never stutters and the loading bar keeps moving
+  S.warmUp = async (step) => {
+    const g = ['loco', 'coach', 'wagon', 'van', 'taillamp'].map((n) => {
+      const o = G[n].clone();
+      o.position.add(V(0, 9, 0));
+      out.add(o);
+      return o;
+    });
+    for (const a of [-1, 0, 1]) {
+      cam.position.copy(V(0, -1.3, 1.66));
+      cam.rotation.set(0, a, 0, 'YXZ');
+      cam.updateMatrixWorld();
+      S.render();
+      step(1 / 3);
+      await new Promise((r) => setTimeout(r, 30));
+    }
+    for (const o of g) out.remove(o);
+  };
   return S;
 }

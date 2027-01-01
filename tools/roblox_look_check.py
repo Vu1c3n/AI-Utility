@@ -232,6 +232,10 @@ def check(base):
         if re.search(r'TweenService|Spring', src) and 'ReducedMotionEnabled' not in src: add('U11', 'FAIL', 'UI animates but never checks GuiService.ReducedMotionEnabled')
         if not re.search(r'TextService|LocalizationService|UITextSizeConstraint|AutomaticSize', src + ' '.join(n.cls + ' '.join(n.props) for n in nodes)): add('U12', 'WARN', 'no text growth handling; long words or larger player text may clip')
 
+    if src and (ui or prims or meshes or cp or cm):
+        if not re.search(r'RemoveDefaultLoadingScreen|PreloadAsync', src): add('U13', 'FAIL', 'no loading screen: a LocalScript in ReplicatedFirst that calls RemoveDefaultLoadingScreen and shows PreloadAsync progress')
+        if not has({'Sound'}) and 'SoundId' not in src: add('U14', 'WARN', 'no sounds found')
+
     waived = dict(re.findall(r'(?mi)^\W*waive:\s*([AU]\d+)\s+(.{8,})$', design))
     return [(r, 'WAIVED', m + ' | reason: ' + waived[r]) if r in waived and l == 'FAIL' else (r, l, m) for r, l, m in found]
 

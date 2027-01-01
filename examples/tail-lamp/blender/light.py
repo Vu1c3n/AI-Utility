@@ -61,7 +61,7 @@ if mode == "preview":
     S.render.resolution_x, S.render.resolution_y = 1200, 675
     S.cycles.samples = 40
     S.cycles.use_denoising = True
-    for nm, yaw in (("mid", 0),):
+    for nm, yaw in (("mid", 0), ("right", -62), ("left", 62)):
         co.location = (0, -1.45, 1.64)
         co.rotation_euler = (math.radians(80.5), 0, math.radians(yaw))
         S.render.filepath = f"{HERE}/../shots/pv_{nm}.png"
@@ -183,6 +183,7 @@ if mode in ("bake", "export"):
                 metal=m["metal"],
                 tex=m["tex"],
                 nrm=m["nrm"],
+                rgh=m["rgh"],
                 emit=m["emit"],
             )
             for n, m in MATS.items()

@@ -1,5 +1,6 @@
 # How this was made with this repo
 For agents. Copy the method, not the look. Evidence for each claim is a file or a command in this folder.
+Sections 1 to 6 cover the first version. The owner then found six gaps that no check here had caught: **read section 9 before copying the method.**
 Evidence limits: the step order, test results and times come from files and logs. DESIGN.md's table of looks was written up after the build; write yours first.
 
 ## 1. Route through the repo
@@ -14,9 +15,9 @@ Character | tips/npc-behavior.md | Edith knows only what bells and her own windo
 Tension | tips/horror.md | Hear it, then see it. One danger, shown by something missing. No fake alarms
 Words | tips/storytelling.md | Four normal trains set the pattern, the fifth breaks it
 Model and light | tips/3d-visuals.md, repos/modeling.md | Measured parts built in Blender from code, light baked, faults named and fixed from screenshots
-Sound | repos/sound.md | CC0 metal and wood from two listed libraries; bells, steam and whistle made in code
+Sound | repos/sound.md | First version made bells, steam and whistle in code, which the owner rejected. Now all recordings, see section 9
 Build | repos/engines.md, repos/web-games.md | three.js, vite-plugin-singlefile, glTF-Transform, glTF-Validator, Playwright
-Speed | tips/optimization.md | One 5.5 MB file (2.5 MB zipped), about 100 draw calls and 290k triangles
+Speed | tips/optimization.md | One file of 11.2 MB (6.7 MB zipped), about 120 draw calls and 325,000 triangles. Voices, recordings and scans doubled it from the first version
 Safety | repos/code-safety.md | Biome, Ruff, npm audit
 Finish | tips/game-polish.md, tips/publish-checklist.md, tips/ai-problems.md | Check lists before "done"
 Trailer | repos/video.md | FFmpeg, fed frame by frame
@@ -89,16 +90,41 @@ npm install
 npx vite build                       # dist/index.html, one file
 node test/rules.test.mjs && node test/players.mjs && node test/stuck.mjs && node test/advice.mjs
 node test/messages.mjs                 # sound after restart, speech not cut off
+node test/tutor.mjs                    # the tutorial, played badly on purpose
 node test/playtest.mjs mouse 1280 720      # or keys, touch, pad
 node test/shot.mjs name 1280 720           # pictures into shots/
 node test/trailer.mjs 24 1280 720          # film into shots/film/
-mkdir -p blender/out && python3 blender/textures.py && BLENDER_PYTHON blender/build.py bake && ./blender/pack.sh
+python3 sounds/make.py                 # effects from sounds/src
+PYTHON_WITH_KOKORO sounds/voices.py MODEL_DIR  # voices from src/lines.js
+./blender/fetch_scans.sh && mkdir -p blender/out && python3 blender/textures.py && BLENDER_PYTHON blender/build.py bake && ./blender/pack.sh
 ```
-BLENDER_PYTHON is a Python with Blender as a module (`pip install bpy`), 5.3 here. The models and light are already in `src/assets`, so the last line is needed only if you change them. Tests expect Chromium at /opt/pw-browsers/chromium; change the path in `test/` if yours is elsewhere.
+BLENDER_PYTHON is a Python with Blender as a module (`pip install bpy`), 5.3 here. The models and light are already in `src/assets`, so the last line is needed only if you change them. The same goes for sounds and voices. fetch_scans.sh downloads about 53 MB of CC0 scans and was run from empty to check it. Tests expect Chromium at /opt/pw-browsers/chromium; change the path in `test/` if yours is elsewhere.
 
 
 ## 8. State at hand-off
-Passed: all rule tests; full shifts by real input with mouse, keys and gamepad at 1280x720, touch at 390x844, 844x390 and 820x1180; no page errors. Ignoring the lamp loses, as it should.
-Not tested: frame rate on a real graphics card, a real phone or gamepad (events were simulated), screen readers, anyone hearing the sound by ear, a player who has never seen it.
-Known limits: levers are 33 px apart on a narrow phone, under the 44 px target. Nearest-handle picking and a number above the finger make up for part of it. Small text on the track diagram is hard to read at 1280x720. Biome still lists style notes. npm audit lists two moderate warnings (glob, minimatch) in the build tools; they are not in the game file.
-Owner approval: waiting for art, UI and UX scores.
+Passed: all rule tests; loading, tutorial and a full shift by real input with mouse, keys and gamepad at 1280x720, touch at 390x844, 844x390 and 820x1180; no page errors. Ignoring the lamp loses, as it should.
+**Not checked by ear:** every sound and voice was judged by measurements only. Also untested: frame rate on a real graphics card, a real phone or gamepad (events were simulated), screen readers, a player who has never seen it.
+Known limits: levers are 33 px apart on a narrow phone, under the 44 px target. Nearest-handle picking and a number above the finger make up for part of it. Small text on the track diagram is hard to read at 1280x720. npm audit lists two moderate warnings (glob, minimatch) in the build tools; they are not in the game file.
+Owner approval: second version, waiting for art, UI and UX scores.
+
+## 9. The owner's second round: what he saw that our checks missed
+Tests and the outside reviewer checked what was there. None asked what was missing, or whether a surface or a sound was good enough to ship. The general rules are now in tips/game-must-haves.md.
+
+His note | Cause | Fix | Where
+---|---|---|---
+No loading screen | Nobody listed what every game needs | A train pulls in along the bar as files really arrive. The script sits at the end of the page so this shows before 11 MB is read. Everything is drawn once before the title | `src/index.html`, `vite.config.js`, `tick` in `src/main.js`, `S.warmUp`
+No natural tutorial | Hints were counted as teaching | Walter, going home, hands over the shift. Look, lamp, ring, try a locked lever, learn why, free it, put it back. Waits for the player, no pop-ups | `src/tutor.js`
+Lever signs look fake | Text drawn on a flat label | Cast plates from photos: 4 mm thick, raised rim and letters, screws, paint chipped to metal | `cast`, `text` in `blender/build.py`
+Buttons look like signs | The bells you press carried name boards, while round number labels looked like buttons | Shapes swapped: brass push knobs with the name on the ring; numbers on screwed enamel ovals | tappers in `blender/build.py`
+No detailed textures | Surfaces were invented in code. The "gloss paint" file was 1.4 KB, a flat color | Color, roughness and normal from CC0 scans, recolored in code; scanned lantern, stool, clock, bucket and broom | `blender/textures.py`, `blender/fetch_scans.sh`
+Sounds are fake | tips/workflow.md said sounds made in code are enough, and it was followed | Every effect cut and layered from recordings. The bell's two main tones match a recorded signal bell (1113 and 2825 Hz against 1115 and 2803) | `sounds/make.py`
+Bell codes hard to see | The code was text in a caption and a chart on the wall | Dots under the button: they light as you hear the bell, beat time before you start, fill as you ring, turn green. The count is judged, not the timing | `stepCode`, `heardAs` in `src/main.js`
+Wanted a voice | Captions only | One file of lines makes both the speech and the captions. Two voices, Edith through a telephone filter | `src/lines.js`, `sounds/voices.py`
+
+### What the second round taught about working
+- **A black part was inside out.** The lever frame stayed black even at three times the light. Its faces pointed inward, so the bake stored pure black. `mesh()` in `blender/build.py` now measures the volume of every closed shape and turns it round; it found 25, including train parts. Look for the cause before adding light.
+- **A test can press a thing that is already done.** The playtest kept pulling a lever that was already over, because the tutorial went on asking while Walter finished his sentence. That was also a fault for players: prompts now stop the moment the step is done.
+- **Play the tutorial badly.** `test/tutor.mjs` found that looking out while Walter was still talking did not count, and that resuming waited for a late browser event, which swallowed the first rings.
+- **Widening what counts as right needs a matching message for wrong.** Two rings during a report answered "there's nothing to answer", which was false.
+- **Labels tied to objects need a place to go when the object is out of view.** The code strip jumped to the wrong side when the player looked away. It now waits at the edge nearest the button.
+- **Look at what a file holds before using its name.** ESC-50 as a whole is non-commercial, yet its clips have their own licenses. Each one used here was looked up.

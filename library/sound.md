@@ -4,9 +4,9 @@
 
 # Sound
 
-Sound effects, music and voices. 32 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Sound effects, music and voices. 37 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
-**Jump to:** [Start here](#start-here), [Interface and menus](#interface-and-menus), [Retro and style packs](#retro-and-style-packs), [Voices and extras](#voices-and-extras), [Music and a second effects pack](#music-and-a-second-effects-pack), [Make or play sounds](#make-or-play-sounds), [AI sound, voice and music](#ai-sound-voice-and-music), [Character voices](#character-voices), [Voice studio and splitting songs](#voice-studio-and-splitting-songs), [Speech and composing](#speech-and-composing)
+**Jump to:** [Start here](#start-here), [Real recordings](#real-recordings), [Interface and menus](#interface-and-menus), [Retro and style packs](#retro-and-style-packs), [Voices and extras](#voices-and-extras), [Music and a second effects pack](#music-and-a-second-effects-pack), [Make or play sounds](#make-or-play-sounds), [AI sound, voice and music](#ai-sound-voice-and-music), [Character voices](#character-voices), [Voice studio and splitting songs](#voice-studio-and-splitting-songs), [Speech and composing](#speech-and-composing)
 
 
 ## Start here
@@ -18,6 +18,19 @@ Sound effects, music and voices. 32 tools. [What the license labels mean](../REA
 - **[open-game-sfx-index](https://github.com/Mcamento8/open-game-sfx-index)** by Mcamento8<br>1451 sounds from Kenney and OpenGameArt, searchable in the browser.<br>Good for: picking single files without downloading all.<br>Has sounds for: menus, hits, move, reward<br>**Open** (CC0)
 
 - **[free-sfx-library](https://github.com/Robj1925/free-sfx-library)** by Robj1925<br>7,863 files gathered from 13 sources.<br>Good for: big fallback when the others miss.<br>Has sounds for: menus, hits, move, reward<br>**Open** (CC0, public domain or Unlicense)
+
+
+## Real recordings
+
+Also look in zuujis-cc0/cc0-catalog (listed in repos/materials.md): cast iron, chains, steam whistle, clocks, fire, wind, all CC0.
+
+- **[ESC-50](https://github.com/karolpiczak/ESC-50)** by karolpiczak<br>2000 labeled five-second field recordings: trains, bells, engines, rain, animals.<br>Good for: finding a real version of a sound.<br>Has sounds for: move, world, creature<br>**Check first:** collection is CC BY-NC, but each clip has its own license in its LICENSE file: use only CC0 or CC BY clips and credit them
+
+- **[peninsular-reveries](https://github.com/ironloon/peninsular-reveries)** by ironloon<br>Steam chuff, brake hiss, coupler clank and other effects cut from Freesound, each with source and license in ATTRIBUTIONS.md.<br>Good for: vehicles and toys.<br>Has sounds for: hits, move, world<br>**Check first:** code GPL; check each sound
+
+- **[OpenSFX](https://github.com/OpenTTD/OpenSFX)** by OpenTTD<br>Full sound set of a transport game.<br>Good for: vehicles, building, nature.<br>Has sounds for: hits, move, world<br>**Check first:** CC BY-SA: credit, and share changed sounds the same way
+
+- **[JMRI](https://github.com/JMRI/JMRI)** by JMRI<br>Model railway software with recorded signal bells, buzzers and levers in resources/sounds.<br>Good for: comparing your sound with a real one.<br>Has sounds for: hits, world<br>**Check first:** GPL, sound origins unclear: compare only, do not ship
 
 
 ## Interface and menus
@@ -66,6 +79,8 @@ Sound effects, music and voices. 32 tools. [What the license labels mean](../REA
 - **[ACE-Step-1.5](https://github.com/ACE-Music/ACE-Step-1.5)** by ACE-Music<br>Turns a prompt and lyrics into a song on your computer.<br>Good for: soundtracks.<br>Has sounds for: music<br>**Open** (MIT)
 
 - **[kokoro](https://github.com/hexgrad/kokoro)** by hexgrad<br>Small text-to-speech model.<br>Good for: narrator and character lines.<br>Has sounds for: creature<br>**Open** (Apache)
+
+- **[kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx)** by thewh1teagle<br>Runs Kokoro on an ordinary processor, model files in its GitHub releases.<br>Good for: voicing a game with no graphics card.<br>Has sounds for: creature<br>**Check first:** MIT, model Apache
 
 - **[HunyuanVideo-Foley](https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley)** by Tencent-Hunyuan<br>Makes sound effects to match a video.<br>Good for: trailers and cutscenes.<br>Has sounds for: hits, move, world<br>**Check first:** Tencent license. not EU/UK/KR
 

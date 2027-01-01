@@ -14,3 +14,4 @@ From [Leo Lee's post](https://x.com/leolee_log/status/2138579163963633759), shor
 12. Watch strangers play without helping; fix the biggest confusion, then retest.
 
 Item 10 and 12 need no code. An agent can check 1-9 from screenshots and playback.
+Also required for every game: tips/game-must-haves.md.

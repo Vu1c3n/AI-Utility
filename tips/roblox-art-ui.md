@@ -30,6 +30,7 @@ Budget: mesh limit 20,000 triangles; textures about 256 px for a 5-stud prop, 51
 - Contrast 4.5:1, or 3:1 for large text. Never color alone.
 
 ## 4. UX
+- Loading screen, tutorial, sounds: tips/game-must-haves.md is required. The checker fails a game with no loading screen.
 - First 30 seconds: one goal, one action, one reward, no text wall.
 - Phone first. Tap areas 44x44 or larger, clear of the thumbstick, jump button and top bar. Rearrange for narrow screens instead of shrinking everything.
 - Touch, mouse and gamepad all reach every action. Use Activated; show hints for PreferredInput.

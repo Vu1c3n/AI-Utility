@@ -1,5 +1,8 @@
 # materials: owner/repo | what; use | license
 
+## Start here: scans you can download from a shell
+zuujis-cc0/cc0-catalog | Index of 22,933 mirrored assets: Poly Haven and ambientCG textures, models and skies, OpenGameArt sounds. Each set is its own repo, so clone with `--depth 1 --filter=blob:none --no-checkout` and check out only the files you need; First stop for any surface or prop | CC0
+
 ## Textures and materials
 cbevss/claude-procedural-texture-generation | Skill that writes tileable PBR textures from code; Ground, walls, wood, metal | MIT
 cbevss/claude-photorealistic-materials | Skill for believable materials that survive export; Matching Blender and Three.js looks | MIT

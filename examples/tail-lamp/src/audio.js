@@ -1,203 +1,193 @@
-// Recorded CC0 metal and wood for the levers; bells, steam, whistle and wind are made here from physics-like recipes.
-const files = import.meta.glob('./assets/snd/*.mp3', { eager: true, query: '?url', import: 'default' });
+// Every sound is a real recording (see CREDITS.md). This file only places them in the room, follows the trains and plays the voices.
+const files = {
+  ...import.meta.glob('./assets/snd/*.mp3', { eager: true, query: '?url', import: 'default' }),
+  ...import.meta.glob('./assets/voice/*.mp3', { eager: true, query: '?url', import: 'default' }),
+};
+const name = (k) => (k.includes('/voice/') ? 'v:' : '') + k.split('/').pop().slice(0, -4);
 export function createAudio() {
-  let ctx, out, sfx, amb, noiseBuf, train, windG;
+  let ctx, out, sfx, amb, room, tr, speaking;
   const buf = {};
-  let vol = 0.8;
-  const A = { ready: false, log: [] };
-  A.start = async () => {
-    if (ctx) {
-      ctx.resume();
-      return;
-    }
+  let vol = 0.85,
+    begun = false;
+  const A = { ready: false, log: [], said: [] };
+
+  // called from the loading screen: everything is decoded before the night begins
+  A.load = async (tick = () => {}) => {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const comp = ctx.createDynamicsCompressor();
-    comp.threshold.value = -14;
-    comp.ratio.value = 4;
-    out = ctx.createGain();
-    out.gain.value = vol;
-    out.connect(comp).connect(ctx.destination);
-    sfx = ctx.createGain();
-    sfx.connect(out);
-    amb = ctx.createGain();
-    amb.connect(out);
-    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
-    const d = noiseBuf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     await Promise.all(
       Object.entries(files).map(async ([k, u]) => {
-        const b = await (await fetch(u)).arrayBuffer();
-        buf[k.split('/').pop().slice(0, -4)] = await ctx.decodeAudioData(b);
+        buf[name(k)] = await ctx.decodeAudioData(await (await fetch(u)).arrayBuffer());
+        tick(1 / Object.keys(files).length);
       }),
     );
-    windG = loop(260, 0.5, 0.05);
-    loop(95, 0.7, 0.05, 'lowpass');
-    A.ready = true;
-    trainBus();
-    if (buf.clock) {
-      const s = ctx.createBufferSource();
-      s.buffer = buf.clock;
-      s.loop = true;
-      const g = ctx.createGain();
-      g.gain.value = 0.05;
-      s.connect(g).connect(amb);
-      s.start();
-    }
   };
-  function noise(t, dur, f, q, g, type = 'bandpass', to = sfx) {
+  // called from the first click, because browsers keep sound off until then
+  A.start = async () => {
+    ctx.resume();
+    if (begun) return;
+    begun = true;
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -12;
+    comp.ratio.value = 4;
+    comp.attack.value = 0.004;
+    out = gain(vol);
+    out.connect(comp).connect(ctx.destination);
+    sfx = gain(1, out);
+    amb = gain(1, out);
+    // a small boarded room with glass on three sides: a short bright echo on everything that happens inside it
+    const n = Math.floor(ctx.sampleRate * 0.55),
+      ir = ctx.createBuffer(2, n, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) {
+      const d = ir.getChannelData(c);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp((-i / ctx.sampleRate) * 11) * (i < 500 ? i / 500 : 1);
+    }
+    const cv = ctx.createConvolver();
+    cv.buffer = ir;
+    room = gain(0.34);
+    room.connect(cv).connect(out);
+    bed('wind', 0.16);
+    bed('clock', 0.05, 0.55);
+    bed('fire', 0.1, -0.6);
+    tr = { p: ctx.createStereoPanner(), g: gain(0), lp: ctx.createBiquadFilter(), next: 0, beat: 0, hiss: 0 };
+    tr.lp.type = 'lowpass';
+    tr.lp.frequency.value = 900;
+    tr.lp.connect(tr.g).connect(tr.p).connect(amb);
+    tr.steam = track('steam', 0);
+    tr.wheels = track('wheels', 0);
+    A.ready = true;
+  };
+  const gain = (v, to) => {
+    const g = ctx.createGain();
+    g.gain.value = v;
+    if (to) g.connect(to);
+    return g;
+  };
+  const pan = (v, to) => {
+    const p = ctx.createStereoPanner();
+    p.pan.value = v;
+    p.connect(to);
+    return p;
+  };
+  function source(n, rate, to, loop = false, when = 0, off = 0) {
     const s = ctx.createBufferSource();
-    s.buffer = noiseBuf;
-    s.loop = true;
-    const b = ctx.createBiquadFilter();
-    b.type = type;
-    b.frequency.value = f;
-    b.Q.value = q;
-    const e = ctx.createGain();
-    e.gain.setValueAtTime(0, t);
-    e.gain.linearRampToValueAtTime(g, t + 0.012);
-    e.gain.exponentialRampToValueAtTime(0.0005, t + dur);
-    s.connect(b).connect(e).connect(to);
-    s.start(t, Math.random());
-    s.stop(t + dur + 0.05);
-    return b;
+    s.buffer = buf[n];
+    s.loop = loop;
+    s.playbackRate.value = rate;
+    s.connect(to);
+    s.start(ctx.currentTime + when, off);
+    return s;
   }
-  function loop(f, q, g, type = 'bandpass') {
-    const s = ctx.createBufferSource();
-    s.buffer = noiseBuf;
-    s.loop = true;
-    const b = ctx.createBiquadFilter();
-    b.type = type;
-    b.frequency.value = f;
-    b.Q.value = q;
-    const e = ctx.createGain();
-    e.gain.value = g;
-    const l = ctx.createOscillator(),
-      lg = ctx.createGain();
-    l.frequency.value = 0.07;
-    lg.gain.value = g * 0.5;
-    l.connect(lg).connect(e.gain);
-    l.start();
-    s.connect(b).connect(e).connect(amb);
-    s.start();
-    return e;
-  }
+  const bed = (n, g, p = 0) => source(n, 1, gain(g, pan(p, amb)), true, 0, 0);
+  const track = (n, g) => {
+    const e = gain(g, tr.lp);
+    return { e, s: source(n, 1, e, true) };
+  };
   A.volume = (v) => {
     vol = v;
     if (out) out.gain.setTargetAtTime(v, ctx.currentTime, 0.05);
   };
-  A.play = (n, { gain = 1, rate = 1, pan = 0, when = 0 } = {}) => {
+  // wander: small random change of pitch, so no two pulls or taps are the same
+  A.play = (n, { gain: g = 1, rate = 1, pan: p = 0, when = 0, wander = 0.07, echo = 1 } = {}) => {
     A.log.push(n);
     if (!A.ready || !buf[n]) return;
-    const s = ctx.createBufferSource();
-    s.buffer = buf[n];
-    s.playbackRate.value = rate * (1 + (Math.random() - 0.5) * 0.1);
-    const g = ctx.createGain();
-    g.gain.value = gain;
-    const p = ctx.createStereoPanner();
-    p.pan.value = pan;
-    s.connect(g).connect(p).connect(sfx);
-    s.start(ctx.currentTime + when);
-    return s;
+    const e = gain(g, pan(p, sfx));
+    if (echo) e.connect(room);
+    return source(n, rate * (1 + (Math.random() - 0.5) * wander), e, false, when);
   };
-  // two bells a player can tell apart with eyes shut: a round brass dome, and a flatter steel one
-  A.bell = (side, when = 0, gain = 1) => {
-    A.log.push('bell-' + side);
-    if (!A.ready) return;
-    const t = ctx.currentTime + when,
-      base = side === 'left' ? 1180 : 760,
-      parts =
-        side === 'left'
-          ? [
-              [1, 1, 1.5],
-              [2.76, 0.5, 0.8],
-              [5.4, 0.25, 0.35],
-              [0.5, 0.12, 1.8],
-            ]
-          : [
-              [1, 1, 0.8],
-              [2.2, 0.6, 0.5],
-              [3.9, 0.35, 0.3],
-              [6.1, 0.2, 0.15],
-            ];
-    const p = ctx.createStereoPanner();
-    p.pan.value = side === 'left' ? -0.5 : 0.5;
-    p.connect(sfx);
-    for (const [r, a, d] of parts) {
-      const o = ctx.createOscillator();
-      o.frequency.value = base * r * (1 + (Math.random() - 0.5) * 0.002);
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(0.2 * a * gain, t + 0.002);
-      g.gain.exponentialRampToValueAtTime(0.0004, t + d);
-      o.connect(g).connect(p);
-      o.start(t);
-      o.stop(t + d + 0.05);
-    }
-    noise(t, 0.03, 4200, 1, 0.25 * gain, 'bandpass', p);
+  // two bells a player can tell apart with eyes shut: a bright dome on the left, a deeper gong on the right
+  A.bell = (side, when = 0, g = 1) => {
+    A.play(side === 'left' ? 'bellL' : 'bellR', { gain: 0.55 * g, pan: side === 'left' ? -0.55 : 0.55, when, wander: 0.006 });
   };
-  A.whistle = (pan = 0, dur = 1.1, gain = 0.12) => {
+  A.whistle = (p = 0, dur = 1.1, g = 0.5) => {
     A.log.push('whistle');
     if (!A.ready) return;
+    const e = gain(0, pan(p, amb)),
+      t = ctx.currentTime;
+    e.connect(room);
+    for (const r of dur > 2 ? [0, 1.9] : [0]) {
+      e.gain.setTargetAtTime(g, t + r, 0.05);
+      e.gain.setTargetAtTime(0, t + r + Math.min(dur, 1.7), 0.12);
+      source('whistle', 1, e, false, r);
+    }
+  };
+  // ---- voices. Walter sits behind your left shoulder; Edith comes down a telephone wire
+  A.length = (id) => buf['v:' + id]?.duration || 0;
+  A.hush = () => {
+    if (!speaking) return;
+    speaking.g.gain.setTargetAtTime(0, ctx.currentTime, 0.04);
+    speaking.s.stop(ctx.currentTime + 0.25);
+    speaking = null;
+    amb.gain.setTargetAtTime(1, ctx.currentTime, 0.4);
+  };
+  A.voice = (id, who) => {
+    A.said.push(id);
+    if (!A.ready || !buf['v:' + id]) return 0;
+    A.hush();
     const t = ctx.currentTime,
-      p = ctx.createStereoPanner();
-    p.pan.value = pan;
-    p.connect(sfx);
-    for (const f of [652, 786, 1046]) {
-      const o = ctx.createOscillator();
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(f * 0.94, t);
-      o.frequency.linearRampToValueAtTime(f, t + 0.12);
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(gain, t + 0.07);
-      g.gain.setValueAtTime(gain, t + dur - 0.15);
-      g.gain.linearRampToValueAtTime(0, t + dur);
-      o.connect(g).connect(p);
-      o.start(t);
-      o.stop(t + dur);
+      d = A.length(id);
+    let to;
+    if (who === 'E') {
+      const hp = ctx.createBiquadFilter(),
+        lp = ctx.createBiquadFilter(),
+        sh = ctx.createWaveShaper();
+      hp.type = 'highpass';
+      hp.frequency.value = 420;
+      hp.Q.value = 1.1;
+      lp.type = 'lowpass';
+      lp.frequency.value = 2900;
+      sh.curve = Float32Array.from({ length: 257 }, (_, i) => Math.tanh(((i - 128) / 128) * 3.2) * 0.62);
+      hp.connect(sh)
+        .connect(lp)
+        .connect(gain(1, pan(-0.45, out)));
+      to = hp;
+    } else {
+      to = gain(1, pan(-0.34, out));
+      to.connect(gain(0.55, room));
     }
-    noise(t, dur, 2400, 0.8, gain * 0.7, 'bandpass', p);
+    const g = gain(who === 'E' ? 1.5 : 1.25, to),
+      s = source('v:' + id, 1, g);
+    speaking = { s, g };
+    amb.gain.setTargetAtTime(0.5, t, 0.15); // the night steps back while someone talks
+    s.onended = () => {
+      if (speaking?.s === s) {
+        speaking = null;
+        amb.gain.setTargetAtTime(1, ctx.currentTime, 0.5);
+      }
+    };
+    return d;
   };
-  function trainBus() {
-    const p = ctx.createStereoPanner(),
-      g = ctx.createGain();
-    g.gain.value = 0;
-    const lp = ctx.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.value = 900;
-    lp.connect(g).connect(p).connect(amb);
-    const r = ctx.createBufferSource();
-    r.buffer = noiseBuf;
-    r.loop = true;
-    const rb = ctx.createBiquadFilter();
-    rb.type = 'lowpass';
-    rb.frequency.value = 130;
-    const rg = ctx.createGain();
-    rg.gain.value = 0.5;
-    r.connect(rb).connect(rg).connect(lp);
-    r.start();
-    train = { p, g, lp, rg, next: 0, beat: 0 };
-  }
-  // nearest = metres to the closest part of the train, x = where its engine is
-  A.train = (nearest, x, v, clicks) => {
+  // ---- trains. nearest = metres to the closest part, x = where the middle is, v = speed, clacks = wheels crossing the joint outside, pulling = engine working
+  A.train = (nearest, x, v, clacks, pulling) => {
     if (!A.ready) return;
-    const t = ctx.currentTime;
-    const n = Math.min(1, 14 / Math.max(10, nearest));
-    train.g.gain.setTargetAtTime(v < 0.1 ? n * 0.05 : n * 0.95, t, 0.15);
-    train.lp.frequency.setTargetAtTime(350 + 5200 * n * n, t, 0.2);
-    train.p.pan.setTargetAtTime(Math.max(-0.9, Math.min(0.9, x / 45)), t, 0.1);
-    train.rg.gain.setTargetAtTime(Math.min(0.8, v / 22), t, 0.2);
-    if (v > 0.3 && t > train.next) {
-      train.next = t + Math.max(0.07, 1.1 / v);
-      const s = train.beat++ % 4 === 0 ? 1 : 0.72;
-      noise(t, Math.min(0.22, 0.9 / v + 0.05), 420 + Math.random() * 80, 0.9, 0.55 * s, 'bandpass', train.lp);
+    const t = ctx.currentTime,
+      n = Math.min(1, 15 / Math.max(10, nearest)),
+      go = Math.min(1, v / 18);
+    tr.g.gain.setTargetAtTime(nearest > 400 ? 0 : 0.15 + 0.95 * n, t, 0.15);
+    tr.lp.frequency.setTargetAtTime(420 + 9500 * n * n, t, 0.2);
+    tr.p.pan.setTargetAtTime(Math.max(-0.9, Math.min(0.9, x / 45)), t, 0.1);
+    tr.steam.e.gain.setTargetAtTime(nearest > 400 ? 0 : 0.9 * n * (0.15 + 0.85 * go), t, 0.25);
+    tr.steam.s.playbackRate.setTargetAtTime(0.82 + 0.3 * go, t, 0.3);
+    tr.wheels.e.gain.setTargetAtTime(nearest > 400 ? 0 : 1.1 * n * go, t, 0.25);
+    tr.wheels.s.playbackRate.setTargetAtTime(0.7 + 0.5 * go, t, 0.3);
+    if (nearest > 400) return;
+    // one beat of exhaust each quarter turn of a 1.4 m wheel, the heavy one first
+    if (v > 0.3 && t > tr.next) {
+      tr.next = t + Math.max(0.105, 1.1 / v);
+      const k = tr.beat++ % 4;
+      source(
+        'chuff',
+        (0.92 + 0.1 * go) * (1 + (Math.random() - 0.5) * 0.08),
+        gain((pulling ? 1 : 0.35) * (k ? 0.5 : 0.72) * (1 - 0.35 * go), tr.lp),
+      );
     }
-    for (let i = 0; i < clicks; i++) {
-      noise(t + i * 0.07, 0.05, 1500, 2, 0.5 * n, 'bandpass', train.lp);
-      noise(t + i * 0.07, 0.09, 210, 2, 0.9 * n, 'bandpass', train.lp);
+    if (v < 0.1 && t > tr.hiss) {
+      tr.hiss = t + 2.5 + Math.random() * 3;
+      source('hiss', 0.8 + Math.random() * 0.2, gain(0.35, tr.lp));
     }
+    for (let i = 0; i < clacks; i++)
+      source('joint', 0.94 + 0.12 * go + Math.random() * 0.05, gain(1.1 * n, tr.lp), false, i * 0.05);
   };
-  A.stop = () => ctx && ctx.suspend();
-  A.resume = () => ctx && ctx.resume();
+  A.stop = () => ctx?.suspend();
+  A.resume = () => begun && ctx.resume();
   return A;
 }
