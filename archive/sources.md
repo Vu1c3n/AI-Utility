@@ -46,3 +46,34 @@ For tips/professional-look.md.
 - Lantern: "Tranby house 49", Gnangarra, CC BY 2.5 AU
 - Glass float: "Large Glass Fishing Float with Net 1", Jon Zander, CC BY-SA 3.0
 - Cod: Gervais and Boulart plate, public domain
+## Added 2027-01-01
+Post | where it went
+x.com/leolee_log/status/2138876623994716462 | tips/optimization.md
+x.com/jamie_sleight/status/2138789126178509255 | tips/npc-behavior.md
+x.com/jamie_sleight/status/2138403848989593922 | tips/agent-teams.md
+x.com/kenonews/status/2112188239905702347 | tips/3d-visuals.md
+x.com/ZoriaHartson/status/2138658622464721103 | swarm claims, unverified
+x.com/Nickbuilds/status/2138475943446696199 | nothing to add
+x.com/poteto/status/2128224903812006072 | tips/agent-teams.md
+x.com/poteto/status/2130046873268334977 | tips/agent-teams.md
+x.com/poteto/status/2123159537016533493 | tips/agent-teams.md
+x.com/poteto/status/2137630422595231887 | tips/agent-teams.md
+x.com/poteto/status/2126754224843473374 | tips/agent-teams.md
+x.com/Kong_Hank/status/2138796093857239182 | tips/combat-feel.md
+x.com/beamnxw/status/2138608113938821559 | repos
+x.com/Jackmudr/status/2138771683096080665 | tips/workflow.md
+x.com/umbarbudin/status/2138641339122147645 | aiskilltree.xyz, not listed: asks for an X post to get in; a reply could not
+x.com/SilenceCaPrompt/status/2138653106208731352 | repos
+x.com/jrgarciadev/status/2131004401707778523 | cape.so, Apple-silicon Mac only
+x.com/softpoo/status/2130424523019395552 | tips/optimization.md
+x.com/hybridherbst/status/2138688194879107566 | repos/web-games.md
+x.com/maxinspo/status/2138546386903666789 | repos
+x.com/Jessica74087045/status/2138790991289028750 | tips/game-economy.md
+x.com/ImVizioz/status/2138652058500657511 | tips/horror.md
+x.com/molodoykiskaeb/status/2138681594315723259 | tips/horror.md
+x.com/0xqinshi/status/2138651553082798352 | repos
+x.com/hardway2023/status/2137239479115264053 | repos/video.md
+x.com/thecreativesys/status/2136970312977698911 | repos/video.md
+x.com/thecreativesys/status/2138412314663817423 | repos/video.md
+x.com/4rblaber/status/2138422465248337926 | tips/3d-visuals.md
+x.com/boilerplatedev/status/2138417351036985623 | tips/combat-feel.md

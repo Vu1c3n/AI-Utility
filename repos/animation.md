@@ -29,3 +29,7 @@ eth-ait/aitviewer | Views and checks 3D motion sequences; Spotting bad frames | 
 
 ## Check any animation
 Scrub frame by frame and play it: no sliding feet or hands, no joint snaps, varied speed, followers lag behind.
+## 2D characters, animals and reference
+jaisurya-dev-art/rigby2d | 2D bone and mesh animation app, desktop or browser, for Godot, Unity, Defold, Cocos and Phaser; Spine alternative | MIT or Apache
+maxliebscher/animaJS | 329 animated animals for three.js with behavior; Wildlife in web games | MIT
+lovisdotio/motion2code | Skill that rebuilds a motion video as SVG and GSAP code and compares side by side; Copying timing, not art | MIT

@@ -37,3 +37,17 @@ Frames at 60 fps.
 - Attack hitboxes 10-20% past the visual; player hurtbox slightly smaller.
 - Hit reaction follows the strike direction; light and heavy hits get different shake and sound.
 - Crowds: 1-2 attack tokens. Others circle or taunt. Avoid attacks from off screen.
+## Effects in numbers
+From [KyLove's 10 cards](https://x.com/Kong_Hank/status/2138796093857239182) and [Artun's 12](https://x.com/boilerplatedev/status/2138417351036985623). 60 fps. Give an AI one or two at a time.
+- Over about 120 ms of hitstop reads as lag. Keep reading input during the freeze; feedback never blocks control.
+- Flash: bright white 2 frames, fade over 3-4, by changing a shader value, not swapping materials. Different color for a block.
+- Slash: tapered arc, hot core to dark edge, breaking up as it fades, 15-20% wider than the blade.
+- Black-and-white impact frame: one frame, only for parries, guard breaks and boss kills. Add an off switch.
+- Shake: along the hit, dying out fast, roll under 1.5 degrees, strength slider. Slams kick down first.
+- Swing: about 40% wind-up, 2-3 strike frames with a smear, overshoot, settle. Player wind-up under 0.1 s, enemy 0.3-0.8 s.
+- Sparks: 12-20 stretched ones in a 35 degree cone plus 4-6 dark flecks, gone in 0.4 s. Slams add dust, debris and cracks that stay 2-4 s.
+- Squash to about 72% keeping volume, back in 0.15-0.22 s.
+- Zoom: 3 degrees in on wind-up, 6-8 out on release, back over 0.25 s. Separate slider.
+- Damage numbers: 0.6 s, merge hits within 0.2 s.
+- Sound: click, body and thump, pitch varied 5%, music dips briefly.
+- Jumping: 0.1 s grace after an edge, 0.12 s for an early press.

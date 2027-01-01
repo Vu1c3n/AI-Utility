@@ -21,3 +21,6 @@ languagetool-org/languagetool | Grammar and spelling checker; Final proofread | 
 ## Thumbnails and layouts
 GNOME/gimp | Image editor; Thumbnails | GPL
 penpot/penpot | Design tool in the browser; Thumbnail and UI layouts | MPL
+## More transcript tools
+ggml-org/whisper.cpp | Whisper on an ordinary computer, no Python; Offline transcripts | MIT
+yt-dlp/yt-dlp | Downloads videos and captions; Your own uploads or permitted clips, check the site's terms | Unlicense

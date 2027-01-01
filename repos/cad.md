@@ -12,3 +12,5 @@ openscad/openscad | Solid modeling from code; Printable figures and parts | GPL
 CadQuery/cadquery | Python CAD library; Parametric parts, STEP and STL | Apache
 build123d/build123d | Python CAD framework; Assemblies and printing | Apache
 elalish/manifold | Reliable mesh booleans, also for JavaScript; Cutting and joining meshes without holes | Apache
+## Desktop CAD
+FreeCAD/FreeCAD | Full parametric CAD program; Machines and printable parts | LGPL

@@ -38,3 +38,6 @@ LMMS/lmms | Desktop music studio with piano roll and beat editor; Composing soun
 
 ## Character voices
 SWivid/F5-TTS | Text to speech; Placeholder dialogue | !MIT code; models are CC BY-NC (no commercial use) | Creature
+## Voice studio and splitting songs
+debpalash/VoiceStudio | Local voice cloning, dubbing, narration; Your own or permitted voices only | !AGPL; default voice model is non-commercial
+adefossez/demucs | Splits a song into voice, drums, bass, other; Studying music | MIT

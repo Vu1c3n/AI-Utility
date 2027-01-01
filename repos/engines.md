@@ -14,7 +14,7 @@ sparkjsdev/spark | Gaussian splat renderer for three.js; Real captured places in
 takram-design-engineering/three-geospatial | Atmosphere and geospatial rendering; Sky, clouds, sunsets | MIT
 google/filament | Small real-time realistic renderer, many platforms; Mobile-friendly realistic graphics | Apache
 OpenMoonRay/openmoonray | DreamWorks offline path tracer; Cinematics and posters, not live gameplay | Apache
-00vchannel/00GameDevs-VFX | Listed as explosion and magic effects; Combat effects | Link did not open: may be gone or private
+00vchannel/00GameDevs-VFX | Not on GitHub. The post links git.patch.gg/00vchannel/00gamedevs-vfx-starter.git, which shows "Not found" in a browser; Combat effects | !unverified
 PavelDoGreat/WebGL-Fluid-Simulation | Fluid simulation in the browser; Smoke, magic and menu backgrounds | MIT
 
 ## More game engines

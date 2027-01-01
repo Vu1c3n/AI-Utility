@@ -4,7 +4,7 @@
 princeton-vl/infinigen | Procedural nature and indoor scenes in Blender; Forests, mountains, backgrounds | BSD
 mxgmn/WaveFunctionCollapse | Makes big patterns that match a small sample; Tile maps, dungeons, towns | MIT
 dgreenheck/ez-tree | Tree generator with a library for Three.js; Forests and orchards | MIT
-ZyFou/Procedural-Terrains | Listed as procedural terrain; Landscapes | Link did not open: may be gone or private
+ZyFou/ProceduralTerrains | GPU terrain studio in the browser: landscapes, planets, dioramas, plus a three.js package and Blender/Unity plugins; Landscapes | MIT core; plugins have their own licenses
 
 ## Real places and 3D scenes
 vvoovv/blosm | Imports real cities and terrain into Blender; City maps | !none

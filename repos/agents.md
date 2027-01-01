@@ -26,3 +26,5 @@ opencv/opencv | Image analysis library; Comparing model renders with references 
 
 ## Game skill packs
 gamedev-skills/awesome-gamedev-agent-skills | 82 game dev skills for 12 engines incl. Roblox, with a build-and-playtest loop; Better agent game work ; Full copy in skills/gamedev/ | Apache
+## Working style
+cursor/plugins | Open folder pstack: Lauren Tan's skills for expert wording, design choices, attack-testing answers and proof; Better prompts and checks | MIT in pstack; check other folders

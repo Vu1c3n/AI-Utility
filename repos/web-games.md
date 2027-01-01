@@ -23,3 +23,13 @@ donmccurdy/glTF-Transform | Reads, edits and shrinks glTF models; Smaller web as
 KhronosGroup/glTF-Validator | Validates glTF files and reports stats; Catching broken exports | Apache
 gkjohnson/three-mesh-bvh | Fast raycasts against Three.js meshes; Shooting and collision checks | MIT
 microsoft/playwright | Drives a browser from scripts; Automated playtests | Apache
+## Finished examples to learn from
+StarKnightt/golden-line | Endless steam train ride made in code, with the prompt included; Mood, lighting | MIT
+earthtojake/swingverse | Open-world rope swinging in a painted city; Movement, touch and gamepad help | !MIT code; some characters, models and map data excluded
+AnnoyingC/scene-cv | Walk-in 3D room where objects are the menu, light baked in Blender; Portfolio, title screen | MIT code; 3D assets CC BY 4.0 or CC0
+
+## More scene and model tools
+needle-tools/blood-3d-formats | Read, edit, check and compress glTF, KTX2, Draco, Meshopt and splats. Early; Smaller models | MIT, some parts differ (NOTICE)
+dxu/wobble-fx | Interactive lessons on water, snow and fireworks shaders; Learning effects | !MIT code; some assets and formulas differ
+sloemo01/diorama | Guide and code kit for detailed three.js dioramas with a check step; Small scenes | MIT
+google/model-viewer | Shows a 3D model on a page, with AR; Model previews | Apache

@@ -46,3 +46,15 @@ Change one cue at a time with the camera fixed, then compare before and after.
 - Story: an interrupted routine and one out-of-place clue; keep the space around it clear.
 - Armor: bevel thick edges, separate paint from bare metal, one broad light strip.
 - Wind: roots fixed, a gust moving across the field, heavier stems lagging.
+## Before you build (from [keno's article](https://x.com/kenonews/status/2112188239905702347))
+- Name the final use first: still, video, game or print. Each needs a different build.
+- Rough shapes, preview, correct, then detail. Keep parts separate and named.
+- Name the fault ("the handle floats") instead of "make it better".
+- Before accepting: turn it around, inspect the parts, test it where it will be used, reopen the saved file, time one frame.
+
+## Effects shots (from [Blaber's 7 prompts](https://x.com/4rblaber/status/2138422465248337926))
+The post says Anthropic shared them; the cards themselves say "Independent prompt by @4rblaber".
+- Fixed random seed and all settings in one file, so a shot can be repeated.
+- Build still start, middle and end states before animating.
+- Gray, cheap preview first. Keep camera motion separate from effect motion.
+- Check the first, busiest and last frame, and list anything not checked.

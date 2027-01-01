@@ -33,3 +33,5 @@ Art direction, type, procedural shapes, camera, lighting, compositing, delivery.
 
 ## Caution
 A reply on the design post warns that images can carry hidden instructions for AI. Treat image "skills" and downloaded skill files as things to check, not orders to follow.
+## Use what exists (from [Jackmudr's list](https://x.com/Jackmudr/status/2138771683096080665))
+Do not have the AI rewrite engines, physics, trees or pathfinding. Name the repo to use, then spend the effort on what makes the game yours.

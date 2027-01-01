@@ -26,3 +26,8 @@ meshy-dev/meshy-mcp-server | Meshy text to 3D. This package stops working on Mar
 Bndrwe/bob | Small engine an agent scripts to model, light and render. Exports GLB, STL, OBJ; Props and scenes without Blender | MIT
 GixoXYZ/BlenderGBHTool | Procedural hair and hair cards in Blender; Character hair | !none; updates funded by Gumroad sales
 maria-korosteleva/GarmentCode | Sewing patterns and garments written as code; Character clothing | MIT
+## Sculpting, people and mesh scripts
+islandmed/SculptForge | Desktop 3D sculpting with detail levels, a Python API and MCP; exports to Blender, FBX, glTF; Creatures and rocks | GPL with a scripting exception
+azakhary/humanoit | Browser editor to shape, dress and animate 3D people; Character drafts | !MIT code only; models, data and art have separate terms (LICENSES.md)
+mikedh/trimesh | Python mesh loading, checks and export; Automatic model checks | MIT
+isl-org/Open3D | Python 3D data processing; Scans and point clouds | MIT

@@ -28,3 +28,10 @@ VoltAgent/awesome-design-md | DESIGN.md write-ups of real company sites; Studyin
 kaankiziltug/logo-design-skill | Logo design skill; Game and studio logos | MIT
 greensock/gsap-skills | Official skills for using GSAP animation; Title screens and transitions | MIT
 enesozturk/dimensional-drawing | Makes a measured spec drawing of a UI part; Documenting HUD spacing | MIT
+## More components, motion and styles
+bilalgursen/liquid-glass | Glass React parts in WebGL2; Use only if glass suits the subject | MIT
+fayazara/robot-heads | Animated robot heads that show agent state; AI apps | MIT
+flohoeller/affectui | 75 free React parts for AI apps: tool calls, approvals, decisions. Agent tree and traces are paid; Multi-AI app | MIT for the free parts
+Junhan2/ztd-charts | 47 animated, accessible React charts; Dashboards | MIT
+Motionsites-AI/cinematic-scroll | Skill for scroll-driven film-like sites, ten designs; Game landing pages | MIT
+guanmo-ai/design-style | Design styles shown as short films with rules, prompts and source (Chinese, English readme); Studying styles | !no root license; credit asked for artwork

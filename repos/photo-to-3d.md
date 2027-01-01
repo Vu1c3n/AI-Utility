@@ -25,3 +25,8 @@ nerfstudio-project/gsplat | GPU library for training splats. Needs CUDA; Scanned
 
 ## Hunyuan 2.1
 Tencent-Hunyuan/Hunyuan3D-2.1 | Textured 3D asset from an image; Creatures and props | !Tencent license. not EU/UK/KR
+## Motion and more scanning tools
+facebookresearch/ActionMeshV2 | Turns a video into an animated 3D mesh, or moves your own model from a video. NVIDIA GPU; Creature motion reference | !FAIR noncommercial research license
+microsoft/TRELLIS | First version of TRELLIS.2, image or text to 3D; Fallback | !MIT; one optional part is non-commercial
+TencentARC/InstantMesh | Image to mesh; Rough props. Last update January 2025 | Apache
+nerfstudio-project/nerfstudio | Train and view scenes from photos; Scanned places | Apache
