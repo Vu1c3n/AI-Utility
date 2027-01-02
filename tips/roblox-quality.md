@@ -3,7 +3,7 @@
 
 ## Before building
 1. Check for Roblox Studio MCP tools. If connected, build and test in Studio. If not, say once that the work cannot be playtested here, give the setup step (Studio: Assistant > ... > Manage MCP Servers > Enable Studio as MCP server, then quick connect Claude), and label everything untested.
-2. If the Vu1c3n/AI-Utility repo is reachable, read its AGENTS.md and follow the Roblox row. Use existing libraries before writing your own.
+2. If the Vu1c3n/AI-Utility repo is reachable, read its full.md and follow the Roblox row. Use existing libraries before writing your own.
 3. Write a one-page spec: core loop in one sentence, controls, this milestone's features, pass conditions for each, and what must not change.
 4. Read tips/roblox-art-ui.md; it is required. Write the art direction in DESIGN.md: a specific look from the game's world, palette, shapes, materials, lighting, UI style, sound, one signature element. Take references the user gives. No default Roblox gray parts or generic UI.
 

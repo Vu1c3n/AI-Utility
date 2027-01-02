@@ -17,6 +17,18 @@ Tell me which files you used.
 Task:
 ```
 
+### Three sizes
+
+| | When | What to add after "Task:" |
+|---|---|---|
+| **Quick** | Everyday jobs. This is the default: one short card and one check | nothing |
+| **Deeper** | The result was weak in one place | "Go deeper on the look" (or sound, story, speed) |
+| **Full** | Something you will publish or judge closely | "Use full.md" |
+
+AI that can't open GitHub? Paste in [AGENTS.md](AGENTS.md) and one card from [quick](quick).
+
+You can run the check yourself: `python3 tools/quick_check.py FILE_OR_FOLDER`
+
 To look something up yourself, find your goal below. **Guide** is what to know. **Tools** is what to use.
 
 ## See it in use
@@ -104,4 +116,4 @@ This is a summary, not legal advice. I haven't tested these tools for safety, so
 | [tools](tools) | The Roblox look checker and the page builder |
 | [archive](archive/sources.md) | Where everything came from |
 
-To add a tool, send an AI the link and say "Add this to AI-Utility, following AGENTS.md".
+To add a tool, send an AI the link and say "Add this to AI-Utility, following full.md".

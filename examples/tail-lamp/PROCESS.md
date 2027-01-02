@@ -4,11 +4,11 @@ Sections 1 to 6 cover the first version. The owner then found six gaps that no c
 Evidence limits: the step order, test results and times come from files and logs. DESIGN.md's table of looks was written up after the build; write yours first.
 
 ## 1. Route through the repo
-The task matched several AGENTS.md rows, so they were combined and each file was read once.
+The task matched several rows of the full directory (now full.md), so they were combined and each file was read once.
 
 Step | Repo file | What it changed here
 ---|---|---
-Start | AGENTS.md | Rows used: browser game, 3D model, lighting, NPC, sound, menus, trailer, release
+Start | full.md (was AGENTS.md) | Rows used: browser game, 3D model, lighting, NPC, sound, menus, trailer, release
 Look | tips/design.md, tips/professional-look.md | Look taken from a real place. Levers, bells and dials are the interface
 Plan | tips/workflow.md, tips/game-design.md | One verb, then a gray version with no graphics, then simulated players
 Character | tips/npc-behavior.md | Edith knows only what bells and her own window told her. Her warning comes only if you were quick with her earlier

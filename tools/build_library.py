@@ -163,7 +163,7 @@ def main():
     for p in lib.glob('*.md'):
         if p.name not in pages: problems.append(f'library/{p.name} is not made by this script')
     for p in [readme, *lib.glob('*.md')]: links_ok(p)
-    agents = (ROOT/'AGENTS.md').read_text(); human = readme.read_text()
+    agents = (ROOT/'AGENTS.md').read_text() + (ROOT/'full.md').read_text() + ''.join(p.read_text() for p in (ROOT/'quick').glob('*.md')); human = readme.read_text()
     for f in re.findall(r'\b(?:repos|tips|tools|prompts|skills)/[\w./-]+\.(?:md|py)', agents):
         if not (ROOT/f).exists(): problems.append(f'AGENTS.md: {f} does not exist')
     for d in ('tips', 'repos'):
