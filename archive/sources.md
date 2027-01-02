@@ -84,3 +84,6 @@ Left out: reverse-engineering and game-ripping tools, scrapers sold on getting p
 
 ## Game must-haves, 2027-01-01
 tips/game-must-haves.md comes from the owner's notes on Tail Lamp (loading screen, tutorial, signs, buttons, textures, sounds, bell codes, voice) and from fixing them. Licenses of the added sound and texture repos were read in each repo's main folder.
+
+## Realistic objects and owner PC, 2027-01-01
+tips/realistic-objects.md and tips/owner-pc.md come from our own work on examples/repair-bench and the PC setup, and from the owner's score. Bell reference: Elroy M. Avery, School Physics (1895), page 556, https://etc.usf.edu/clipart/36000/36084/elec_bell_36084.htm

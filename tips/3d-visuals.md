@@ -1,4 +1,5 @@
 # 3D and visual quality
+Tested on our own work and approved by the owner: tips/realistic-objects.md. Most of this page is collected from posts.
 ## Getting better visuals from AI
 Source: [Jackmudr](https://x.com/Jackmudr/status/2137002525484028022), translated from Chinese
 The author says two very different results came from the same model, scene and camera moves, because of the prompt and visual review.
@@ -20,7 +21,7 @@ The author says two very different results came from the same model, scene and c
 - Use flat orthographic reference views, and have the AI write a parts list with measurements before modeling.
 - One part per prompt. Judge with numbers, and use a fresh reviewer that did not build it.
 - The official Blender MCP runs AI-written code with no guards. Work on copies.
-- The official and community add-ons use the same port; run only one.
+- The official and community add-ons use the same port; run only one. The official one needs Blender 5.1 or newer. Setup and safe use: tools/pc-render/README.md.
 - Scene prompts ([example](https://x.com/semichenkko/status/2138433729584640295)) name the materials, props, weather, camera motion, render settings and the faults to remove.
 
 ## Measure renders with OpenCV (from [a post in Chinese](https://x.com/Linwzot/status/2138187082090844186))

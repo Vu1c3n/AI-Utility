@@ -24,6 +24,8 @@ Required for games and interactive scenes, any engine. Every game also needs tip
 
 Scene and overlay built separately will show their joins. List everything drawn over a scene and check each item for the same camera, light and materials.
 
+**Approved examples:** examples/repair-bench (9.4/10). Ask for a score after each delivery, and what kept it from a 10.
+
 ## Design the main action
 1. Write the real beats. Fishing: swing back, throw, wait, strike, fight, land. Mining: swing, crack, pry, collect.
 2. Give each beat an input with the same feel: build-up = hold, release = let go, struggle = push and ease off, snap decision = quick press.

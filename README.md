@@ -39,6 +39,8 @@ To look something up yourself, find your goal below. **Guide** is what to know. 
 | Make characters seem alive | [NPC behavior](tips/npc-behavior.md) | |
 | Balance money and shops | [Game economy](tips/game-economy.md) | |
 | Check my game has everything a game needs | [Loading screen, tutorial, sounds, textures, voices](tips/game-must-haves.md) | [Sound](library/sound.md), [Materials](library/materials.md) |
+| Make an object look real | [Realistic objects](tips/realistic-objects.md), [worked example](examples/repair-bench/README.md) | [Materials](library/materials.md), [3D models](library/modeling.md) |
+| Let an AI use my PC safely | [Working on your PC](tips/owner-pc.md), [rendering on it](tools/pc-render/README.md) | - |
 | Stop it looking cheap | [12 fixes](tips/game-polish.md), [professional look](tips/professional-look.md) | [UI](library/ui.md) |
 | Make it run faster | [Optimization](tips/optimization.md) | [Web games](library/web-games.md) |
 | Release it | [Publish checklist](tips/publish-checklist.md) | |

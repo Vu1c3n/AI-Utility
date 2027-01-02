@@ -26,6 +26,8 @@ A logic fix, tuning or a text-only chat game needs no design files.
 ## Worked example
 Building a whole game or a big project: read examples/tail-lamp/PROCESS.md. It shows the order of work, which repo files served which step, what each check caught, what only the owner caught (section 9) and reusable techniques. Copy the method, never the look. Do not open its src/ unless you need one of the techniques listed there.
 
+A realistic object or still picture: examples/repair-bench/README.md (look approved, 9.4/10).
+
 ## Games
 Task | Read | Tools
 Roblox game | tips/roblox.md, tips/roblox-quality.md | repos/roblox.md
@@ -45,12 +47,13 @@ Release | tips/publish-checklist.md | -
 
 ## Art and 3D
 Task | Read | Tools
-Model in Blender or code | tips/3d-visuals.md | repos/modeling.md
+Model in Blender or code | tips/3d-visuals.md, tips/realistic-objects.md | repos/modeling.md
 Picture, scan or video to 3D | tips/3d-visuals.md | repos/photo-to-3d.md
 Rigging, motion, cloth | - | repos/animation.md
-Textures and materials | tips/3d-visuals.md, tips/game-must-haves.md (parts 4 and 5) | repos/materials.md
-Lighting | tips/3d-visuals.md | repos/lighting.md
+Textures and materials | tips/realistic-objects.md, tips/3d-visuals.md, tips/game-must-haves.md (parts 4 and 5) | repos/materials.md
+Lighting | tips/realistic-objects.md, tips/3d-visuals.md | repos/lighting.md
 Blender render or light bake on the owner's PC | tools/pc-render/README.md, tips/workflow.md (Slow steps) | -
+Anything on the owner's PC, his accounts, or a site that blocks you | tips/owner-pc.md | -
 Terrain, plants, weather, maps | - | repos/worlds.md
 Sprites, icons, 2D levels, images | - | repos/2d.md
 Exact parts, 3D printing | - | repos/cad.md

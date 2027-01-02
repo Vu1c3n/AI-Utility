@@ -15,6 +15,14 @@
 - Finished but missing a whole part: a list of what was built never shows what was not. Go through tips/game-must-haves.md, and play from a cold start.
 - Saying "made in code" as if it were a strength: sounds, textures and signs invented in code are placeholders. Replace them from the shelves or say they are placeholders.
 - Following a tip past its purpose: a tip from a quick-start post is for quick starts. The owner's notes win.
+- One of our own tips caused the fault: correct the tip, not only the work, or the next agent repeats it.
+- A symptom fixed twice: after the second try stop adjusting and look for the cause. More light did not fix a part that was inside out.
+- A test fails: find out whether the game or the test is wrong before changing either. Sometimes both are.
+- Actions done early are ignored: if the player does the right thing while someone is still talking, remember it.
+- Waiting on an event the system sends later (a dialog closing): do the work on the click itself.
+- Sounds or models that require credit: the credit must be inside the thing you hand over, not only in the repo.
+- Extra work nobody asked for: the trailer took 8 minutes. Offer it instead.
+- Judged only by numbers: if you cannot hear, play or touch it, say so and ask for that check.
 - "Done" but broken: the routine above. Passing its own tests is not proof.
 - Almost right: one change at a time, read the diff.
 - Invented package: confirm it exists, who publishes it, and its history before installing.

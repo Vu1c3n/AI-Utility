@@ -16,7 +16,8 @@ From timing a 79-minute job, where about 33 minutes went to three renders and ro
 - **Draft while working, full quality once at the end.** A draft bake at half size and 8 samples is enough to judge placement.
 - **No trailer unless asked,** or once the look is approved.
 - **Time every slow step and write it down.** Before starting one over 2 minutes, line up other work to do during it.
-- Use the owner's graphics card: tools/pc-render/README.md. About 10 times faster.
+- Use the owner's graphics card: tools/pc-render/README.md. Tail Lamp's light took 61 s there instead of 649 s.
+- Find where time went from file dates and logs, not from memory.
 
 ## Ask before building (from [Rumored God's post](https://x.com/RumoredGod/status/2138401932943511872))
 - Give the goal and folder, then tell the AI to ask you questions before it starts.
