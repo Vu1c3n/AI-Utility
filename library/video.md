@@ -4,7 +4,7 @@
 
 # Video
 
-Making, editing and shrinking video. 16 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Making, editing and shrinking video. 18 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
 **Jump to:** [Making and editing](#making-and-editing), [Compressing recordings](#compressing-recordings), [Video from code and AI](#video-from-code-and-ai), [Recording and motion](#recording-and-motion)
 
@@ -51,3 +51,7 @@ Making, editing and shrinking video. 16 tools. [What the license labels mean](..
 - **[manimgx](https://github.com/academa-labs/manimgx)** by academa-labs<br>Faster Manim-style animation with 3D.<br>Good for: explainers.<br>**Open** (MIT)
 
 - **[LTX-2](https://github.com/Lightricks/LTX-2)** by Lightricks<br>Video model that also makes sound.<br>Good for: cutscene drafts.<br>**Check first:** Own community license for the model
+
+- **[ntsc-rs](https://github.com/ntsc-rs/ntsc-rs)** by ntsc-rs<br>VHS and old TV look, as an app or editing plugin.<br>Good for: horror footage, retro essays.<br>**Check first:** Free code, the app window is GPL
+
+- **[OpenColorIO](https://github.com/AcademySoftwareFoundation/OpenColorIO)** by AcademySoftwareFoundation<br>Film color management.<br>Good for: matching colors between Blender and the edit.<br>**Open** (BSD)

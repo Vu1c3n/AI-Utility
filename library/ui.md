@@ -4,7 +4,7 @@
 
 # UI
 
-Menus, websites, interface animation and design help. 27 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Menus, websites, interface animation and design help. 31 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
 **Jump to:** [Animation libraries](#animation-libraries), [Drawing and graphics](#drawing-and-graphics), [Video and GIF from code](#video-and-gif-from-code), [Design skills for AI](#design-skills-for-ai), [More components, motion and styles](#more-components-motion-and-styles)
 
@@ -76,3 +76,11 @@ Menus, websites, interface animation and design help. 27 tools. [What the licens
 - **[cinematic-scroll](https://github.com/Motionsites-AI/cinematic-scroll)** by Motionsites-AI<br>Skill for scroll-driven film-like sites, ten designs.<br>Good for: game landing pages.<br>**Open** (MIT)
 
 - **[design-style](https://github.com/guanmo-ai/design-style)** by guanmo-ai<br>Design styles shown as short films with rules, prompts and source (Chinese, English readme).<br>Good for: studying styles.<br>**Check first:** no root license; credit asked for artwork
+
+- **[theatre](https://github.com/theatre-js/theatre)** by theatre-js<br>Timeline for camera moves and web animation. Last changed April 2024.<br>Good for: cutscenes in the browser.<br>**Open** (Apache)
+
+- **[design-dna](https://github.com/zanwei/design-dna)** by zanwei<br>Turns a reference picture or page into measured colors, type and effects.<br>Good for: following a reference closely. Do not clone a brand.<br>**Open** (MIT)
+
+- **[ui](https://github.com/shadcn-ui/ui)** by shadcn-ui<br>Ready React parts you own and edit.<br>Good for: tools and dashboards. Restyle it, the default look is everywhere.<br>**Open** (MIT)
+
+- **[tailwindcss](https://github.com/tailwindlabs/tailwindcss)** by tailwindlabs<br>Styling with short class names.<br>Good for: fast layouts. Same warning.<br>**Open** (MIT)

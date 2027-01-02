@@ -33,3 +33,18 @@ Coyote time: jump still works just after the edge. Hitstop: tiny freeze on a hit
 Ask: "give me the expert words for what I am describing, then rewrite my request with them" (a full version is the reframe skill in cursor/plugins, folder pstack).
 
 Unverified: a viral post credits an 8,420-agent swarm with $31.2M of work. No source was given.
+
+## Keep only rules that prove themselves
+From [Codez's summary of Lauren Tan's setup](https://x.com/0xCodez/status/2138366337223414102) and [beamnxw's prompt notes](https://x.com/hayatomaruu/status/2139142380561547388) (shared as "by OpenAI"; the pages say "independent notes").
+- Agent keeps asking the same thing? Decide once and write it in the project's principles or goals file.
+- A rule that code can check becomes a check, and its text is deleted. Then plant five bugs and see which are caught.
+- Changing a rule: run old and new on the same tasks, judge without knowing which is which. No difference means delete it.
+- Replace a long procedure with one case that would expose a wrong answer.
+- Reviewers did not build it, do not know who did, and block only on a fault they can reproduce. Two rounds, then stop.
+- Long runs need a finish line, what must not change, and a limit on attempts.
+- Ask for a working piece early. Change one thing at a time from the same camera or input.
+- For a bug too fast to describe, give a recording and ask for the last good moment and the first bad one.
+
+## Two requests worth copying
+- Clean-up of AI-written code ([gabriel](https://x.com/gabriel1/status/2129588890600423774)): question every layer, cut branches and lines hard, strict types. Tests first, on a branch.
+- Speed ([Lauren Tan](https://x.com/poteto/status/2139142978375463208)): fix the cause instead of hiding it with caches and time limits; work out what the hardware could do; keep only measured gains. For code that runs constantly, not for small fixes.

@@ -4,9 +4,9 @@
 
 # Code safety
 
-Catching secrets, bad packages and mistakes in code. 10 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Catching secrets, bad packages and mistakes in code. 17 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
-**Jump to:** [Secrets](#secrets), [Packages](#packages), [Code checks](#code-checks), [Keeping to the plan](#keeping-to-the-plan)
+**Jump to:** [Secrets](#secrets), [Packages](#packages), [Code checks](#code-checks), [Keeping to the plan](#keeping-to-the-plan), [Do the tests work](#do-the-tests-work)
 
 
 ## Secrets
@@ -35,7 +35,24 @@ Catching secrets, bad packages and mistakes in code. 10 tools. [What the license
 
 - **[ruff](https://github.com/astral-sh/ruff)** by astral-sh<br>Python linter and formatter.<br>Good for: scripts and Blender tools.<br>**Open** (MIT)
 
+- **[oxc](https://github.com/oxc-project/oxc)** by oxc-project<br>Very fast JavaScript linter and formatter.<br>Good for: your own rules as checks.<br>**Open** (MIT)
+
+- **[pr-agent](https://github.com/qodo-ai/pr-agent)** by qodo-ai<br>AI review of a GitHub pull request.<br>Good for: second look before merging.<br>**Open** (MIT)
+
 
 ## Keeping to the plan
 
 - **[spec-kit](https://github.com/github/spec-kit)** by github<br>Spec, plan and task steps for coding agents.<br>Good for: stopping drift from your intent.<br>**Open** (MIT)
+
+
+## Do the tests work
+
+- **[stryker-js](https://github.com/stryker-mutator/stryker-js)** by stryker-mutator<br>Plants bugs to see if your tests notice.<br>Good for: proving tests are worth having.<br>**Open** (Apache)
+
+- **[bombadil](https://github.com/antithesishq/bombadil)** by antithesishq<br>Clicks through a web page at random until a rule breaks.<br>Good for: bugs nobody thought of.<br>**Open** (MIT)
+
+- **[vitest](https://github.com/vitest-dev/vitest)** by vitest-dev<br>Test runner for JavaScript.<br>Good for: web games and Electron.<br>**Open** (MIT)
+
+- **[hyperfine](https://github.com/sharkdp/hyperfine)** by sharkdp<br>Times a command before and after a change.<br>Good for: proof it got faster.<br>**Open** (MIT or Apache)
+
+- **[verification-skill-example](https://github.com/poteto/verification-skill-example)** by poteto<br>Example map of everything a user can do, for an agent to test.<br>Good for: shape to copy.<br>**Look only:** no license

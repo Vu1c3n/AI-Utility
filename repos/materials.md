@@ -18,3 +18,4 @@ Haoming9527/realistic | Lighting, camera and blind visual review tools for an ag
 
 ## Node-based textures
 RodZill4/material-maker | Free node editor for game textures; Substance Designer alternative | MIT
+AcademySoftwareFoundation/MaterialX | Standard file format for materials; Moving a look between programs | Apache

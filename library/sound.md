@@ -4,7 +4,7 @@
 
 # Sound
 
-Sound effects, music and voices. 37 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Sound effects, music and voices. 38 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
 **Jump to:** [Start here](#start-here), [Real recordings](#real-recordings), [Interface and menus](#interface-and-menus), [Retro and style packs](#retro-and-style-packs), [Voices and extras](#voices-and-extras), [Music and a second effects pack](#music-and-a-second-effects-pack), [Make or play sounds](#make-or-play-sounds), [AI sound, voice and music](#ai-sound-voice-and-music), [Character voices](#character-voices), [Voice studio and splitting songs](#voice-studio-and-splitting-songs), [Speech and composing](#speech-and-composing)
 
@@ -90,6 +90,8 @@ Also look in zuujis-cc0/cc0-catalog (listed in repos/materials.md): cast iron, c
 ## Character voices
 
 - **[F5-TTS](https://github.com/SWivid/F5-TTS)** by SWivid<br>Text to speech.<br>Good for: placeholder dialogue.<br>Has sounds for: creature<br>**Check first:** MIT code; models are CC BY-NC (no commercial use)
+
+- **[VoxCPM](https://github.com/OpenBMB/VoxCPM)** by OpenBMB<br>Speech in 30 languages, makes a new voice from a description.<br>Good for: characters and narration. Do not clone a real person without consent.<br>**Open** (Apache)
 
 
 ## Voice studio and splitting songs

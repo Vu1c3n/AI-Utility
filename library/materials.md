@@ -4,7 +4,7 @@
 
 # Materials
 
-Textures and surfaces. 11 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Textures and surfaces. 12 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
 **Jump to:** [Start here: scans you can download from a shell](#start-here-scans-you-can-download-from-a-shell), [Textures and materials](#textures-and-materials), [Lighting and review](#lighting-and-review), [Node-based textures](#node-based-textures)
 
@@ -41,3 +41,5 @@ Textures and surfaces. 11 tools. [What the license labels mean](../README.md#wha
 ## Node-based textures
 
 - **[material-maker](https://github.com/RodZill4/material-maker)** by RodZill4<br>Free node editor for game textures.<br>Good for: substance Designer alternative.<br>**Open** (MIT)
+
+- **[MaterialX](https://github.com/AcademySoftwareFoundation/MaterialX)** by AcademySoftwareFoundation<br>Standard file format for materials.<br>Good for: moving a look between programs.<br>**Open** (Apache)

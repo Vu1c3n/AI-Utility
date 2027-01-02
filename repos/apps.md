@@ -17,3 +17,7 @@ ollama/ollama | Runs open models on your computer; Free offline option (models h
 ggml-org/llama.cpp | Runs many open models on ordinary hardware; Free offline AI | MIT
 LostRuins/koboldcpp | One-file program for story and role-play models; Offline chat RPG | AGPL
 open-webui/open-webui | Chat page for local and online models; One screen for many AIs | !Own license with branding rules
+
+## Put it online
+supabase/supabase | Database, sign-in and storage; Apps with accounts or saves | Apache
+coollabsio/coolify | Hosts your apps on your own server; Avoiding monthly hosting plans | Apache

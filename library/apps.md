@@ -4,9 +4,9 @@
 
 # Apps
 
-Desktop apps, and apps that use several AI providers. 12 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Desktop apps, and apps that use several AI providers. 14 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
-**Jump to:** [Desktop apps](#desktop-apps), [Many AI providers](#many-ai-providers), [Run AI on your own computer](#run-ai-on-your-own-computer)
+**Jump to:** [Desktop apps](#desktop-apps), [Many AI providers](#many-ai-providers), [Run AI on your own computer](#run-ai-on-your-own-computer), [Put it online](#put-it-online)
 
 
 ## Desktop apps
@@ -40,3 +40,10 @@ Desktop apps, and apps that use several AI providers. 12 tools. [What the licens
 - **[koboldcpp](https://github.com/LostRuins/koboldcpp)** by LostRuins<br>One-file program for story and role-play models.<br>Good for: offline chat RPG.<br>**Share-alike** (AGPL)
 
 - **[open-webui](https://github.com/open-webui/open-webui)** by open-webui<br>Chat page for local and online models.<br>Good for: one screen for many AIs.<br>**Check first:** Own license with branding rules
+
+
+## Put it online
+
+- **[supabase](https://github.com/supabase/supabase)** by supabase<br>Database, sign-in and storage.<br>Good for: apps with accounts or saves.<br>**Open** (Apache)
+
+- **[coolify](https://github.com/coollabsio/coolify)** by coollabsio<br>Hosts your apps on your own server.<br>Good for: avoiding monthly hosting plans.<br>**Open** (Apache)

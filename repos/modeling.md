@@ -8,6 +8,8 @@ Patriciadesu/mesh-miser | Builds models as Blender code using fewer tokens, expo
 ChaitanyaKis/prop-forge | Models real-size, game-ready props in headless Blender; Furniture, tools, scenery. Needs Blender 5.2 | MIT
 king78122/dollkit | Character sheet to a model you can dress. Slow; Outfit and character customization | MIT
 Tripo-Developer/Tripo-Studio-MCP | Create, texture, rig and export from text or drawings; Fast characters and props. Uses Tripo credits | !none
+EL4CTEO/rust-blender-mcp | Faster Blender control: 21 typed tools, up to 200 steps in one call, undo on failure. Its 30x is tool calls, not whole jobs; Blender 4.2+ | Apache
+Hash-7777/frontier_blender_skill | Skill for lit, realistic scenes and short films with sound, checking its own pictures; Trailers and cutscenes. New | MIT
 
 ## Characters and mesh cleanup
 makehumancommunity/mpfb2 | Human generator for Blender; Base bodies and hands for characters | GPL code, CC0 parts

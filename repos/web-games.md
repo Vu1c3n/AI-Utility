@@ -5,6 +5,7 @@ dimforge/rapier | 2D and 3D physics; Collisions, stacking, ragdolls | Apache
 yomotsu/camera-controls | Smooth camera for three.js; Follow and orbit cameras | MIT
 yoannmoinet/nipplejs | Virtual joystick for touch; Phone controls | MIT
 dmotz/trystero | Peer-to-peer multiplayer without your own server; Small co-op and party games | MIT
+donmccurdy/three-pathfinding | Walkable areas and routes for three.js; Enemies that chase without walking through walls | MIT
 
 ## Juice and polish
 juliangarnier/anime | Animation engine for the web; Menus, score pops, transitions | MIT

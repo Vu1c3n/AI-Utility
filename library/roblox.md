@@ -4,7 +4,7 @@
 
 # Roblox
 
-Building, testing and running Roblox games. 52 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Building, testing and running Roblox games. 59 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
 **Jump to:** [Build and tools](#build-and-tools), [Check and test](#check-and-test), [Data and AI control](#data-and-ai-control), [UI](#ui), [Game systems](#game-systems), [State and networking](#state-and-networking), [Assets, templates, reference](#assets-templates-reference), [Test loop without Studio](#test-loop-without-studio), [Agent skills and Studio control](#agent-skills-and-studio-control)
 
@@ -140,3 +140,17 @@ Simulators approximate the engine. Several are new: review before running.
 - **[Roqer](https://github.com/S4US/Roqer)** by S4US<br>Agent app for Studio that uses your Claude or ChatGPT plan.<br>Good for: building inside Studio.<br>**Share-alike** (AGPL)
 
 - **[cube](https://github.com/Roblox/cube)** by Roblox<br>Roblox's own text to 3D research model.<br>Good for: studying how it works.<br>**Check first:** Research only, no games or products
+
+- **[roblox-ai](https://github.com/isaiahagi/roblox-ai)** by isaiahagi<br>257 real Roblox games and 328 creator posts to study, with search and MCP.<br>Good for: finding references before designing.<br>**Check first:** MIT tools only. The pictures belong to their games: study, do not reuse
+
+- **[Stud-UI-Clean-Roblox](https://github.com/TemporaryLooker22/Stud-UI-Clean-Roblox)** by TemporaryLooker22<br>Tested Luau kit for chunky stud-style menus, shops and HUDs.<br>Good for: simulator games. One look, so not for every game.<br>**Open** (MIT)
+
+- **[animate-roblox-characters](https://github.com/dillydog580/animate-roblox-characters)** by dillydog580<br>R6 and R15 animation in Blender with foot and loop checks, exports to Roblox.<br>Good for: walks, attacks, emotes.<br>**Open** (MIT)
+
+- **[roblox-skills](https://github.com/AshExplained/roblox-skills)** by AshExplained<br>About 40 skills from idea to live updates.<br>Good for: economy, retention, first-minute design.<br>**Open** (MIT)
+
+- **[roblox-ai-skills](https://github.com/SyphoDev-yt/roblox-ai-skills)** by SyphoDev-yt<br>18 skills plus helper agents from idea to launch.<br>Good for: picking an idea, launch numbers.<br>**Check first:** Free to use in games, do not sell the skills
+
+- **[weppy-roblox-mcp](https://github.com/hope1026/weppy-roblox-mcp)** by hope1026<br>Studio control across several places, terrain, lighting, sync.<br>Good for: if the built-in server is not enough.<br>**Check first:** Own license. Basic free, Pro paid
+
+- **[roblox-game-skill](https://github.com/brockmartin/roblox-game-skill)** by brockmartin<br>Large reference library for Luau and game systems. Last changed March 2026.<br>Good for: learning only.<br>**Look only:** no license

@@ -4,7 +4,7 @@
 
 # Worlds
 
-Terrain, plants, weather and generated places. 14 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Terrain, plants, weather and generated places. 15 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
 **Jump to:** [Generators](#generators), [Real places and 3D scenes](#real-places-and-3d-scenes), [Plants, noise and weather](#plants-noise-and-weather), [Level building and ready models](#level-building-and-ready-models)
 
@@ -25,6 +25,8 @@ Terrain, plants, weather and generated places. 14 tools. [What the license label
 - **[blosm](https://github.com/vvoovv/blosm)** by vvoovv<br>Imports real cities and terrain into Blender.<br>Good for: city maps.<br>**Look only:** no license
 
 - **[open-3d-skills](https://github.com/Moh4696/open-3d-skills)** by Moh4696<br>Nine agent skills for 3D and animated websites.<br>Good for: three.js scenes and title screens.<br>**Open** (MIT)
+
+- **[BlenderGIS](https://github.com/domlysz/BlenderGIS)** by domlysz<br>Real terrain and city maps inside Blender.<br>Good for: landscapes based on a real place.<br>**Share-alike** (GPL)
 
 
 ## Plants, noise and weather

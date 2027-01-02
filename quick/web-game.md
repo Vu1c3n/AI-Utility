@@ -8,4 +8,4 @@
 5. Teach by doing, with the real controls. Mouse, touch and keys all work.
 6. Look from the subject's own materials, one light with a reason.
 **Check:** quick_check with --shot, then play one round from a cold start.
-**More when:** it feels flat -> quick/game-feel.md. Models or surfaces -> quick/3d.md. Full game -> tips/game-must-haves.md, tips/professional-look.md.
+**More when:** it feels flat -> quick/game-feel.md. Scene looks plain -> tips/scene-tricks.md. Models or surfaces -> quick/3d.md. Full game -> tips/game-must-haves.md, tips/professional-look.md.

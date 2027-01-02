@@ -35,3 +35,7 @@ flohoeller/affectui | 75 free React parts for AI apps: tool calls, approvals, de
 Junhan2/ztd-charts | 47 animated, accessible React charts; Dashboards | MIT
 Motionsites-AI/cinematic-scroll | Skill for scroll-driven film-like sites, ten designs; Game landing pages | MIT
 guanmo-ai/design-style | Design styles shown as short films with rules, prompts and source (Chinese, English readme); Studying styles | !no root license; credit asked for artwork
+theatre-js/theatre | Timeline for camera moves and web animation. Last changed April 2024; Cutscenes in the browser | Apache
+zanwei/design-dna | Turns a reference picture or page into measured colors, type and effects; Following a reference closely. Do not clone a brand | MIT
+shadcn-ui/ui | Ready React parts you own and edit; Tools and dashboards. Restyle it, the default look is everywhere | MIT
+tailwindlabs/tailwindcss | Styling with short class names; Fast layouts. Same warning | MIT

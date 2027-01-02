@@ -43,3 +43,25 @@ oraios/serena | Lets an agent find and edit code by symbol; Large projects | !Mi
 ryoppippi/ccusage | Shows Claude Code token use by day and session; Saving tokens | MIT
 anomalyco/opencode | Open coding agent that works with many models; Alternative to Claude Code | MIT
 openai/codex | OpenAI's coding agent; Second opinion on code | Apache
+OpenHands/OpenHands | Open coding agent with its own workspace; Long coding jobs | MIT
+Aider-AI/aider | Coding agent in the terminal that saves each change to git; Small edits | Apache
+wshobson/agents | Large set of ready agent roles and skills; Borrow one, do not install all | MIT
+bmad-code-org/BMAD-METHOD | Planning method with roles from idea to code; Big projects | MIT
+eyaltoledano/claude-task-master | Splits a plan into tracked tasks; Long builds | !MIT, may not be sold
+gastownhall/beads | Task list that agents read and update; Work across many sessions | MIT
+agentsmd/agents.md | The AGENTS.md format itself; Writing project rules | MIT
+poteto/how | Explains how existing code works before it is changed; Old or AI-written projects | MIT
+
+## Running many agents
+matt-quant-heads-io/spool | Swarms with different ways of talking to each other; Experiments. The 109,000-agent run used eight H200 GPUs | MIT
+poteto/noodle | Runs a team of agents from skill files; Automated pipelines | MIT
+openai/symphony | Turns tickets into separate agent runs; Automated pipelines | Apache
+openai/openai-agents-python | Library for building agents; Your own agent app | MIT
+openai/openai-guardrails-python | Checks on what goes in and out of an AI; Chat apps for other people | MIT
+openai/codex-action | Runs Codex inside GitHub Actions; Automatic reviews | Apache
+max-sixty/worktrunk | A separate working folder per agent; Two agents on one project | MIT or Apache
+tmux/tmux | Many terminals in one, keeps running; Long jobs on Mac or Linux | ISC
+e2b-dev/E2B | Cloud sandboxes for running AI code. Needs an account; Untrusted code | Apache
+langfuse/langfuse | Records what an AI app did and cost; Finding waste | !MIT except enterprise folders
+karpathy/llm-council | Several models answer, rank each other, one sums up; Hard questions | none
+karpathy/autoresearch | Agent that runs and measures its own experiments; Idea to copy | none

@@ -4,7 +4,7 @@
 
 # Prompts and memory
 
-Testing prompts and giving AI a memory. 5 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Testing prompts and giving AI a memory. 6 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
 
 ## Test and shrink prompts
@@ -14,6 +14,8 @@ Testing prompts and giving AI a memory. 5 tools. [What the license labels mean](
 - **[tiktoken](https://github.com/openai/tiktoken)** by openai<br>Counts tokens for OpenAI models.<br>Good for: rough size estimate for other models.<br>**Open** (MIT)
 
 - **[LLMLingua](https://github.com/microsoft/LLMLingua)** by microsoft<br>Compresses long prompts.<br>Good for: lower cost. Retest after, meaning can shift.<br>**Open** (MIT)
+
+- **[SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator)** by NVIDIA<br>Checks skills for quality, overlap and safety, then compares results with and without one.<br>Good for: cleaning up a skill folder. Basic check is free, full test uses a paid model.<br>**Open** (Apache)
 
 
 ## Long-term memory and chat games

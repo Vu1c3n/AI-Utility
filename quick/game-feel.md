@@ -10,4 +10,4 @@ Pick the one line you need. Add one thing, play, then decide on the next.
 - **Menus:** what you press stands out, labels are flat. One goal on screen. The world shows it before a panel does.
 - **Looks cheap:** fix light first, then surfaces, then sound, then movement. Same detail everywhere.
 **Check:** play two minutes with a goal. Name the dullest 10 seconds and change only that.
-**More when:** tips/game-design.md, combat-feel.md, npc-behavior.md, game-economy.md, horror.md, game-polish.md, game-must-haves.md, professional-look.md (all in tips/). Open one.
+**More when:** tips/game-design.md, combat-feel.md (bosses too), scene-tricks.md, npc-behavior.md, game-economy.md, horror.md, game-polish.md, game-must-haves.md, professional-look.md (all in tips/). Open one.

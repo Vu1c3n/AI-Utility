@@ -4,7 +4,7 @@
 
 # Modeling
 
-Making and repairing 3D models, mostly in Blender. 23 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Making and repairing 3D models, mostly in Blender. 25 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
 **Jump to:** [Claude in Blender](#claude-in-blender), [Characters and mesh cleanup](#characters-and-mesh-cleanup), [More Blender and model tools](#more-blender-and-model-tools), [Agent engines, hair and clothes](#agent-engines-hair-and-clothes), [Sculpting, people and mesh scripts](#sculpting-people-and-mesh-scripts)
 
@@ -24,6 +24,10 @@ Making and repairing 3D models, mostly in Blender. 23 tools. [What the license l
 - **[dollkit](https://github.com/king78122/dollkit)** by king78122<br>Character sheet to a model you can dress. Slow.<br>Good for: outfit and character customization.<br>**Open** (MIT)
 
 - **[Tripo-Studio-MCP](https://github.com/Tripo-Developer/Tripo-Studio-MCP)** by Tripo-Developer<br>Create, texture, rig and export from text or drawings.<br>Good for: fast characters and props. Uses Tripo credits.<br>**Look only:** no license
+
+- **[rust-blender-mcp](https://github.com/EL4CTEO/rust-blender-mcp)** by EL4CTEO<br>Faster Blender control: 21 typed tools, up to 200 steps in one call, undo on failure. Its 30x is tool calls, not whole jobs.<br>Good for: blender 4.2+.<br>**Open** (Apache)
+
+- **[frontier_blender_skill](https://github.com/Hash-7777/frontier_blender_skill)** by Hash-7777<br>Skill for lit, realistic scenes and short films with sound, checking its own pictures.<br>Good for: trailers and cutscenes. New.<br>**Open** (MIT)
 
 
 ## Characters and mesh cleanup

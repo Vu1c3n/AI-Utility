@@ -22,3 +22,4 @@ Not GitHub repos. From a shared list, descriptions not checked site by site. Rea
 - https://steamdb.info: Steam data
 - https://gamalytic.com: Sales estimates
 - https://itch.io/jams: Game jams
+- https://gamehunt.lol: Listing site for games made with AI; not tried here

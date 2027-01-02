@@ -14,6 +14,7 @@ EbookFoundation/free-programming-books | Long list of free programming books; Fi
 ZeKaiNie/universal-examprep-skill | Tutor that teaches from your slides, homework and past exams; Exam practice | MIT
 hluaguo/learn-faster-kit | Coach with practice and spaced review; Learning a new topic | MIT
 Li-Evan/Bloom | One-to-one tutor that checks mastery before moving on; Hard concepts | MIT
+janestreet/agent_skills | One skill, a strict tutor: tests you, asks one question at a time, reviews later; Learning programming or an exam topic | MIT
 
 ## Notes, papers and diagrams
 zotero/zotero | Saves sources and makes citations; School papers, essay sources | AGPL

@@ -9,6 +9,7 @@ ZyFou/ProceduralTerrains | GPU terrain studio in the browser: landscapes, planet
 ## Real places and 3D scenes
 vvoovv/blosm | Imports real cities and terrain into Blender; City maps | !none
 Moh4696/open-3d-skills | Nine agent skills for 3D and animated websites; Three.js scenes and title screens | MIT
+domlysz/BlenderGIS | Real terrain and city maps inside Blender; Landscapes based on a real place | GPL
 
 ## Plants, noise and weather
 kalairajah-personal/leafdraw | Seeded procedural leaf drawings; Foliage art and textures | MIT

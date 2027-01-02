@@ -4,9 +4,9 @@
 
 # Agents
 
-Skills and connections that let an AI do more. 27 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Skills and connections that let an AI do more. 47 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
-**Jump to:** [Design and testing](#design-and-testing), [Unity](#unity), [Godot](#godot), [Claude setup and memory](#claude-setup-and-memory), [Agent pipeline tools](#agent-pipeline-tools), [Game skill packs](#game-skill-packs), [Working style](#working-style), [Build whole games by asking](#build-whole-games-by-asking), [Better coding agents](#better-coding-agents)
+**Jump to:** [Design and testing](#design-and-testing), [Unity](#unity), [Godot](#godot), [Claude setup and memory](#claude-setup-and-memory), [Agent pipeline tools](#agent-pipeline-tools), [Game skill packs](#game-skill-packs), [Working style](#working-style), [Build whole games by asking](#build-whole-games-by-asking), [Better coding agents](#better-coding-agents), [Running many agents](#running-many-agents)
 
 
 ## Design and testing
@@ -88,3 +88,46 @@ Skills and connections that let an AI do more. 27 tools. [What the license label
 - **[opencode](https://github.com/anomalyco/opencode)** by anomalyco<br>Open coding agent that works with many models.<br>Good for: alternative to Claude Code.<br>**Open** (MIT)
 
 - **[codex](https://github.com/openai/codex)** by openai<br>OpenAI's coding agent.<br>Good for: second opinion on code.<br>**Open** (Apache)
+
+- **[OpenHands](https://github.com/OpenHands/OpenHands)** by OpenHands<br>Open coding agent with its own workspace.<br>Good for: long coding jobs.<br>**Open** (MIT)
+
+- **[aider](https://github.com/Aider-AI/aider)** by Aider-AI<br>Coding agent in the terminal that saves each change to git.<br>Good for: small edits.<br>**Open** (Apache)
+
+- **[agents](https://github.com/wshobson/agents)** by wshobson<br>Large set of ready agent roles and skills.<br>Good for: borrow one, do not install all.<br>**Open** (MIT)
+
+- **[BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD)** by bmad-code-org<br>Planning method with roles from idea to code.<br>Good for: big projects.<br>**Open** (MIT)
+
+- **[claude-task-master](https://github.com/eyaltoledano/claude-task-master)** by eyaltoledano<br>Splits a plan into tracked tasks.<br>Good for: long builds.<br>**Check first:** MIT, may not be sold
+
+- **[beads](https://github.com/gastownhall/beads)** by gastownhall<br>Task list that agents read and update.<br>Good for: work across many sessions.<br>**Open** (MIT)
+
+- **[agents.md](https://github.com/agentsmd/agents.md)** by agentsmd<br>The AGENTS.md format itself.<br>Good for: writing project rules.<br>**Open** (MIT)
+
+- **[how](https://github.com/poteto/how)** by poteto<br>Explains how existing code works before it is changed.<br>Good for: old or AI-written projects.<br>**Open** (MIT)
+
+
+## Running many agents
+
+- **[spool](https://github.com/matt-quant-heads-io/spool)** by matt-quant-heads-io<br>Swarms with different ways of talking to each other.<br>Good for: experiments. The 109,000-agent run used eight H200 GPUs.<br>**Open** (MIT)
+
+- **[noodle](https://github.com/poteto/noodle)** by poteto<br>Runs a team of agents from skill files.<br>Good for: automated pipelines.<br>**Open** (MIT)
+
+- **[symphony](https://github.com/openai/symphony)** by openai<br>Turns tickets into separate agent runs.<br>Good for: automated pipelines.<br>**Open** (Apache)
+
+- **[openai-agents-python](https://github.com/openai/openai-agents-python)** by openai<br>Library for building agents.<br>Good for: your own agent app.<br>**Open** (MIT)
+
+- **[openai-guardrails-python](https://github.com/openai/openai-guardrails-python)** by openai<br>Checks on what goes in and out of an AI.<br>Good for: chat apps for other people.<br>**Open** (MIT)
+
+- **[codex-action](https://github.com/openai/codex-action)** by openai<br>Runs Codex inside GitHub Actions.<br>Good for: automatic reviews.<br>**Open** (Apache)
+
+- **[worktrunk](https://github.com/max-sixty/worktrunk)** by max-sixty<br>A separate working folder per agent.<br>Good for: two agents on one project.<br>**Open** (MIT or Apache)
+
+- **[tmux](https://github.com/tmux/tmux)** by tmux<br>Many terminals in one, keeps running.<br>Good for: long jobs on Mac or Linux.<br>**Open** (ISC)
+
+- **[E2B](https://github.com/e2b-dev/E2B)** by e2b-dev<br>Cloud sandboxes for running AI code. Needs an account.<br>Good for: untrusted code.<br>**Open** (Apache)
+
+- **[langfuse](https://github.com/langfuse/langfuse)** by langfuse<br>Records what an AI app did and cost.<br>Good for: finding waste.<br>**Check first:** MIT except enterprise folders
+
+- **[llm-council](https://github.com/karpathy/llm-council)** by karpathy<br>Several models answer, rank each other, one sums up.<br>Good for: hard questions.<br>**Look only:** no license
+
+- **[autoresearch](https://github.com/karpathy/autoresearch)** by karpathy<br>Agent that runs and measures its own experiments.<br>Good for: idea to copy.<br>**Look only:** no license

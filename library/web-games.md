@@ -4,7 +4,7 @@
 
 # Web games
 
-Parts for games that run in a browser, plus finished ones to learn from. 31 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Parts for games that run in a browser, plus finished ones to learn from. 32 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
 **Jump to:** [Physics, controls, play](#physics-controls-play), [Juice and polish](#juice-and-polish), [Scene skills, tools and shipping](#scene-skills-tools-and-shipping), [Model checks, collisions and testing](#model-checks-collisions-and-testing), [Finished examples to learn from](#finished-examples-to-learn-from), [More scene and model tools](#more-scene-and-model-tools), [More ways to build web games](#more-ways-to-build-web-games)
 
@@ -18,6 +18,8 @@ Parts for games that run in a browser, plus finished ones to learn from. 31 tool
 - **[nipplejs](https://github.com/yoannmoinet/nipplejs)** by yoannmoinet<br>Virtual joystick for touch.<br>Good for: phone controls.<br>**Open** (MIT)
 
 - **[trystero](https://github.com/dmotz/trystero)** by dmotz<br>Peer-to-peer multiplayer without your own server.<br>Good for: small co-op and party games.<br>**Open** (MIT)
+
+- **[three-pathfinding](https://github.com/donmccurdy/three-pathfinding)** by donmccurdy<br>Walkable areas and routes for three.js.<br>Good for: enemies that chase without walking through walls.<br>**Open** (MIT)
 
 
 ## Juice and polish

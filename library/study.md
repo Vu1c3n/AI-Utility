@@ -4,7 +4,7 @@
 
 # Study
 
-Learning to program, studying, papers and diagrams. 19 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Learning to program, studying, papers and diagrams. 20 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
 **Jump to:** [Learn programming](#learn-programming), [Study with AI](#study-with-ai), [Notes, papers and diagrams](#notes-papers-and-diagrams), [Everyday coding tools](#everyday-coding-tools)
 
@@ -35,6 +35,8 @@ Learning to program, studying, papers and diagrams. 19 tools. [What the license 
 - **[learn-faster-kit](https://github.com/hluaguo/learn-faster-kit)** by hluaguo<br>Coach with practice and spaced review.<br>Good for: learning a new topic.<br>**Open** (MIT)
 
 - **[Bloom](https://github.com/Li-Evan/Bloom)** by Li-Evan<br>One-to-one tutor that checks mastery before moving on.<br>Good for: hard concepts.<br>**Open** (MIT)
+
+- **[agent_skills](https://github.com/janestreet/agent_skills)** by janestreet<br>One skill, a strict tutor: tests you, asks one question at a time, reviews later.<br>Good for: learning programming or an exam topic.<br>**Open** (MIT)
 
 
 ## Notes, papers and diagrams

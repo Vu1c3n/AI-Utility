@@ -58,3 +58,10 @@ A deliberate style choice may waive an A or U rule with a line in DESIGN.md: `Wa
 
 ## Report to the owner
 Paste the checker's last line, attach the screenshots, and list waivers and scores. NOT READY: fix it. READY TO SHOW: basics and evidence are there, awaiting the owner. READY: he approved.
+
+## New surface controls (Early Access, announced 2026-12-11)
+[Roblox's post](https://devforum.roblox.com/t/early-access-build-richer-more-believable-materials-coat-occlusion-and-new-surface-controls/5027583). Apply, then test in a copy: such places cannot be published or used in Team Create yet, and names may change. **Do not use in a game he will publish until it leaves Early Access.**
+- SurfaceAppearance gets Roughness and Metalness (no map) or RoughnessScale and MetalnessScale (with a map), so one texture set gives matte, satin and polished versions.
+- SpecularWeight: lower it for cloth and chalky paint. Metals go dark.
+- Coat: clear gloss for car paint, varnish, glazed pots. Occlusion: darker seams and vents, from a map or from the normal map.
+- They can change while the game runs, for example surfaces getting wet in rain.

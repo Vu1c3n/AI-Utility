@@ -4,7 +4,7 @@
 
 # Photo to 3D
 
-Turning pictures, scans and videos into 3D. 24 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
+Turning pictures, scans and videos into 3D. 26 tools. [What the license labels mean](../README.md#what-the-license-labels-mean)
 
 **Jump to:** [Object from a picture](#object-from-a-picture), [Scenes from photos](#scenes-from-photos), [More generators](#more-generators), [People, parts and splats](#people-parts-and-splats), [Hunyuan 2.1](#hunyuan-21), [Motion and more scanning tools](#motion-and-more-scanning-tools), [Full pipelines and photogrammetry](#full-pipelines-and-photogrammetry)
 
@@ -32,6 +32,10 @@ Turning pictures, scans and videos into 3D. 24 tools. [What the license labels m
 - **[Hunyuan3D-2](https://github.com/Tencent-Hunyuan/Hunyuan3D-2)** by Tencent-Hunyuan<br>Textured 3D models from images or text.<br>Good for: props and creatures.<br>**Check first:** Tencent license. not EU/UK/KR
 
 - **[hf-assets-mcp](https://github.com/IvanGlazyrin/hf-assets-mcp)** by IvanGlazyrin<br>Makes images, meshes, sound and music through free Hugging Face Spaces.<br>Good for: assets without your own GPU.<br>**Check first:** MIT code. Check each model used
+
+- **[stable-fast-3d](https://github.com/Stability-AI/stable-fast-3d)** by Stability-AI<br>One picture to a mesh with UVs and materials.<br>Good for: quick props.<br>**Check first:** Stability community license, read before selling
+
+- **[Depth-Anything-V2](https://github.com/DepthAnything/Depth-Anything-V2)** by DepthAnything<br>Depth from one picture.<br>Good for: turning a photo into layers or relief.<br>**Check first:** Apache for the Small model only, larger ones non-commercial
 
 
 ## People, parts and splats

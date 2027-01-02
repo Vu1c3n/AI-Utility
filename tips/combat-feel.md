@@ -25,6 +25,19 @@ Source: [Jessica74087045](https://x.com/Jessica74087045/status/21380854098589941
 ## Boss fights (from [Fanrex's post](https://x.com/Oxfanrex/status/2138058407961862398))
 - Get the dodge right first, tune timings while playing, and let someone else test.
 
+### Ten boss mechanics (from [Jessica Daniels' cards](https://x.com/Jessica74087045/status/2139137727090311550))
+Pick two or three per boss. Every one follows the same rule: show it, let the player answer, show the result.
+1. Phase change: teach a move first, then at half health change one rule about it. Not every attack at once.
+2. Weak point: hits on armor clang; it opens just before its own attack. If it glows, it must be hittable.
+3. Telegraph: readable pose, marked floor, aim locked before the swing, damage only on contact.
+4. Summons: visible eggs that can be broken in time. Limit how many are alive.
+5. Stagger: a second meter; full means a fall and a big opening. Start the recovery clock after the fall ends.
+6. Breaking arena: damage shows before the floor goes. Always leave a way back to the boss.
+7. Recovery: the strongest attack leaves it open. Do not cancel that when the player comes close.
+8. Interrupt: a visible cast that a named move can stop. Interruptible and uninterruptible casts look different.
+9. Breakable part: cracks, comes off, and that attack is gone for good.
+10. Enrage: a visible clock, one penalty, and a slow careful player can still win.
+
 ## Starting numbers (from [Demetrius' post](https://x.com/Demetrius_Grego/status/2138394363722117586); tune by playing)
 Frames at 60 fps.
 - Attack phases: wind-up 6-8 frames light, 16-24 heavy; hitbox live only 2-4; long recovery on strong moves so a miss can be punished.

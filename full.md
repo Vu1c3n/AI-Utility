@@ -47,7 +47,7 @@ Model in Blender or code | tips/3d-visuals.md, tips/realistic-objects.md | repos
 Picture, scan or video to 3D | tips/3d-visuals.md | repos/photo-to-3d.md
 Rigging, motion, cloth | - | repos/animation.md
 Textures and materials | tips/realistic-objects.md, tips/3d-visuals.md, tips/game-must-haves.md (parts 4 and 5) | repos/materials.md
-Lighting | tips/realistic-objects.md, tips/3d-visuals.md | repos/lighting.md
+Lighting | tips/realistic-objects.md, tips/3d-visuals.md, tips/scene-tricks.md | repos/lighting.md
 Blender render or light bake on the owner's PC | tools/pc-render/README.md, tips/workflow.md (Slow steps) | -
 Anything on the owner's PC, his accounts, or a site that blocks you | tips/owner-pc.md | -
 Terrain, plants, weather, maps | - | repos/worlds.md

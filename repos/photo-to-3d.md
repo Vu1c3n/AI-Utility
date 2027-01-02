@@ -13,6 +13,8 @@ ByteDance-Seed/Depth-Anything-3 | Depth and 3D from photos or video; Depth effec
 ## More generators
 Tencent-Hunyuan/Hunyuan3D-2 | Textured 3D models from images or text; Props and creatures | !Tencent license. not EU/UK/KR
 IvanGlazyrin/hf-assets-mcp | Makes images, meshes, sound and music through free Hugging Face Spaces; Assets without your own GPU | !MIT code. Check each model used
+Stability-AI/stable-fast-3d | One picture to a mesh with UVs and materials; Quick props | !Stability community license, read before selling
+DepthAnything/Depth-Anything-V2 | Depth from one picture; Turning a photo into layers or relief | !Apache for the Small model only, larger ones non-commercial
 
 ## People, parts and splats
 eth-ait/GaussianHaircut | Rebuilds hair strands from a video of one person; Hair reference | !CC BY-NC: no commercial use

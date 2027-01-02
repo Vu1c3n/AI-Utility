@@ -22,3 +22,5 @@ obsproject/obs-studio | Records and streams your screen; Gameplay footage | GPL
 iart-ai/motion-skills | About 50 motion graphics skills: moving type, charts, explainers; Video essay graphics | MIT
 academa-labs/manimgx | Faster Manim-style animation with 3D; Explainers | MIT
 Lightricks/LTX-2 | Video model that also makes sound; Cutscene drafts | !Own community license for the model
+ntsc-rs/ntsc-rs | VHS and old TV look, as an app or editing plugin; Horror footage, retro essays | !Free code, the app window is GPL
+AcademySoftwareFoundation/OpenColorIO | Film color management; Matching colors between Blender and the edit | BSD

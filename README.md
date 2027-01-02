@@ -3,7 +3,7 @@
 
 **AI agents: open [AGENTS.md](AGENTS.md), not this page.**
 
-My collection of **<!--total-->467<!--/total--> tools** and short guides for making games, art, sound, video and websites with AI. Nothing here needs installing. You point an AI at it, or look something up yourself.
+My collection of **<!--total-->519<!--/total--> tools** and short guides for making games, art, sound, video and websites with AI. Nothing here needs installing. You point an AI at it, or look something up yourself.
 
 ## Start here
 
@@ -54,6 +54,7 @@ To look something up yourself, find your goal below. **Guide** is what to know. 
 | Make an object look real | [Realistic objects](tips/realistic-objects.md), [worked example](examples/repair-bench/README.md) | [Materials](library/materials.md), [3D models](library/modeling.md) |
 | Let an AI use my PC safely | [Working on your PC](tips/owner-pc.md), [rendering on it](tools/pc-render/README.md) | - |
 | Stop it looking cheap | [12 fixes](tips/game-polish.md), [professional look](tips/professional-look.md) | [UI](library/ui.md) |
+| Make a plain scene look impressive | [Scene tricks](tips/scene-tricks.md) | [Lighting](library/lighting.md) |
 | Make it run faster | [Optimization](tips/optimization.md) | [Web games](library/web-games.md) |
 | Release it | [Publish checklist](tips/publish-checklist.md) | |
 

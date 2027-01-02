@@ -70,3 +70,10 @@ RoDesignerAI/roblox-skills | Skills for UI, effects, combat and Blender export, 
 EL4CTEO/rbx-studio-mcp | 35 Studio tools with screenshots and playtests; If the built-in server is not enough | MIT
 S4US/Roqer | Agent app for Studio that uses your Claude or ChatGPT plan; Building inside Studio | AGPL
 Roblox/cube | Roblox's own text to 3D research model; Studying how it works | !Research only, no games or products
+isaiahagi/roblox-ai | 257 real Roblox games and 328 creator posts to study, with search and MCP; Finding references before designing | !MIT tools only. The pictures belong to their games: study, do not reuse
+TemporaryLooker22/Stud-UI-Clean-Roblox | Tested Luau kit for chunky stud-style menus, shops and HUDs; Simulator games. One look, so not for every game | MIT
+dillydog580/animate-roblox-characters | R6 and R15 animation in Blender with foot and loop checks, exports to Roblox; Walks, attacks, emotes | MIT
+AshExplained/roblox-skills | About 40 skills from idea to live updates; Economy, retention, first-minute design | MIT
+SyphoDev-yt/roblox-ai-skills | 18 skills plus helper agents from idea to launch; Picking an idea, launch numbers | !Free to use in games, do not sell the skills
+hope1026/weppy-roblox-mcp | Studio control across several places, terrain, lighting, sync; If the built-in server is not enough | !Own license. Basic free, Pro paid
+brockmartin/roblox-game-skill | Large reference library for Luau and game systems. Last changed March 2026; Learning only | none
