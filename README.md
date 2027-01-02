@@ -37,6 +37,8 @@ To look something up yourself, find your goal below. **Guide** is what to know. 
 
 [![Tail Lamp, a railway signal box at night](examples/tail-lamp/media/play.jpg)](examples/tail-lamp/README.md)
 
+[**Keep the White**](examples/keep-the-white/README.md) is a small egg-painting game made with the quick path only, in about half an hour.
+
 ## Make a game
 
 | I want to | Guide | Tools |

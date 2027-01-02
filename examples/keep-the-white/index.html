@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Keep the White</title>
+<style>
+  :root { --ink: #2a1a16; --red: #a3161c; --linen: #efe7d6; }
+  * { box-sizing: border-box; margin: 0 }
+  html, body { height: 100%; overflow: hidden; background: var(--linen); color: var(--ink); font: 20px/1.35 Kurale, Georgia, serif; touch-action: none; user-select: none; -webkit-user-select: none }
+  #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: none }
+  button { font: inherit; color: var(--ink); background: var(--linen); border: 0; outline: 2px dashed var(--red); outline-offset: -6px; padding: 11px 20px; min-height: 46px; cursor: pointer; box-shadow: 0 3px 8px #2a1a1655 }
+  button:hover { background: #fff9ec } button:active { transform: translateY(2px); box-shadow: 0 1px 2px #2a1a1666 } button:focus-visible { outline: 3px solid var(--red) }
+  #load { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; background: var(--linen); z-index: 9; transition: opacity .6s }
+  #load canvas { width: min(84vw, 660px) }
+  #title { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: space-between; padding: max(26px, 4vh) 20px max(28px, 5vh); text-align: center; z-index: 5; pointer-events: none }
+  #title button, #end button { pointer-events: auto; font-size: 24px; padding: 13px 34px }
+  #title canvas { width: min(90vw, 640px) }
+  #title p { background: var(--linen); padding: 8px 16px; max-width: 34em; margin-bottom: 14px }
+  #say { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); translate: -50% 0; width: max-content; max-width: min(92vw, 34em); background: var(--linen); padding: 11px 20px; text-align: center; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 3 }
+  .tag { position: fixed; translate: -50% 0; display: none; z-index: 2; white-space: nowrap; padding: 9px 16px; font-size: 18px }
+  #top { position: fixed; top: max(12px, env(safe-area-inset-top)); right: 12px; display: none; gap: 8px; z-index: 4 }
+  #top button { font-size: 17px; padding: 8px 15px; min-height: 42px }
+  #ring { position: fixed; width: 34px; height: 34px; margin: -44px 0 0 -44px; border-radius: 50%; display: none; pointer-events: none; z-index: 2; background: conic-gradient(#8a4d0c calc(var(--v) * 1turn), #2a1a1633 0); mask: radial-gradient(circle, #0000 9px, #000 10px); -webkit-mask: radial-gradient(circle, #0000 9px, #000 10px) }
+  #panel, #pause { position: fixed; left: 50%; translate: -50% 0; display: none; flex-direction: column; gap: 14px; align-items: center; text-align: center; background: var(--linen); padding: 20px 26px; z-index: 6; width: max-content; max-width: 92vw }
+  #panel { bottom: max(18px, 3vh) } #pause { top: 50%; translate: -50% -50% } #panel canvas { height: 46px } .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center }
+  #end { position: fixed; inset: auto 0 max(78px, 10vh); display: none; flex-wrap: wrap; justify-content: center; gap: 14px; align-items: center; text-align: center; z-index: 5; pointer-events: none } #end p { background: var(--linen); padding: 9px 18px; max-width: 90vw }
+  @media (min-aspect-ratio: 1/1) { #panel { left: auto; right: 2.5vw; translate: 0 50%; bottom: 50%; max-width: 30vw } }
+  @media (max-height: 480px) { #end { bottom: 66px } #end button { font-size: 18px; padding: 8px 22px } #say { bottom: 8px; padding: 7px 16px; font-size: 18px; max-width: 64vw } #panel { padding: 14px 18px; gap: 10px } }
+  #pause table { text-align: left; border-spacing: 14px 3px; font-size: 18px }
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="A white egg on embroidered linen, with jars of dye and a candle"></canvas>
+<div id="load"><canvas id="bar" width="1320" height="150"></canvas><span id="what">Laying the table</span></div>
+<div id="title"><canvas id="name" width="1280" height="160" role="img" aria-label="Keep the White"></canvas><div><p>Cover what should keep its color with wax. Then dip. You can't undo a dip.</p><button id="go">Start</button></div></div>
+<div id="top"><button id="mute">Sound on</button><button id="stop">Pause</button></div>
+<button class="tag" id="dip">Dip</button><button class="tag" id="heat">Heat wax</button>
+<div id="ring"></div><div id="say" aria-live="polite"></div>
+<div id="panel"><canvas id="stars" width="300" height="92"></canvas><div id="how"></div><div class="row"><button id="again">Paint it again</button><button id="nextEgg">Next egg</button></div></div>
+<div id="pause"><b>Paused</b><table><tr><td>Draw wax</td><td>press on the egg, or arrows + Space</td></tr><tr><td>Turn the egg</td><td>drag the cloth, or A D W S</td></tr><tr><td>Heat wax</td><td>hold on the flame, or H</td></tr><tr><td>Dip</td><td>press the jar, or Enter</td></tr><tr><td>Sound</td><td>M</td></tr></table><div class="row"><button id="resume">Go on</button><button id="restart">Start this egg again</button></div></div>
+<div id="end"><p id="endText">Three eggs, and not one dip undone.</p><button id="more">Paint another set</button></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
