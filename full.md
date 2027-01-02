@@ -57,6 +57,8 @@ Visual effects | tips/3d-visuals.md, tips/combat-feel.md | repos/web-games.md, r
 
 ## Sound, video, web, apps, writing
 Task | Read | Tools
+Revising an existing project | tips/revising.md | tools/compare_versions.py, repos/browser-tools.md
+Small tool, HTML file, extension or script | tips/tool-making.md | repos/browser-tools.md
 Sound effects, music, voice | tips/game-must-haves.md (parts 6 and 8) | repos/sound.md
 Video, trailer, motion graphics | tips/storytelling.md | repos/video.md, repos/ui.md
 Webpage or interface | prompts/index.md (examples of variety, do not copy) | repos/ui.md

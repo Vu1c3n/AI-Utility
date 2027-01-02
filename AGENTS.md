@@ -10,6 +10,7 @@ For AI agents. Humans: README.md. "Owner" is the person you work for. Everything
 
 Job | Card
 ---|---
+Changing, fixing, restyling or rebuilding something that exists (then its own card) | quick/revise.md
 Roblox, anything | quick/roblox.md
 Game in a browser | quick/web-game.md
 Unity, Godot, Unreal, other engine | quick/engine-game.md
@@ -20,7 +21,8 @@ Sprites, icons, images, 2D levels | quick/2d.md
 Sound, music, voice | quick/sound.md
 Video, trailer, motion graphics, essay editing | quick/video.md
 Webpage or interface | quick/webpage.md
-Desktop app or tool, several AI providers | quick/app.md
+Small tool, HTML file, extension, script | quick/tool.md
+Desktop app, several AI providers | quick/app.md
 Essay, script, story, schoolwork, captions | quick/writing.md
 Code, bug, package, secrets, learning to program | quick/code.md
 Prompts, AI memory, chat RPG, skills, several agents | quick/ai-work.md

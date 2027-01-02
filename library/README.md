@@ -4,7 +4,7 @@
 
 # Library
 
-519 tools on 21 pages.
+554 tools on 22 pages.
 
 | Page | What it covers | Tools |
 |---|---|---|
@@ -12,6 +12,7 @@
 | [Web games](web-games.md) | Parts for games that run in a browser, plus finished ones to learn from. | 32 |
 | [Engines](engines.md) | Programs and libraries that run a game: drawing, physics, movement and servers. | 41 |
 | [UI](ui.md) | Menus, websites, interface animation and design help. | 31 |
+| [Browser tools](browser-tools.md) | Pieces for one-file HTML tools, and for changing old projects. | 35 |
 | [Modeling](modeling.md) | Making and repairing 3D models, mostly in Blender. | 25 |
 | [Photo to 3D](photo-to-3d.md) | Turning pictures, scans and videos into 3D. | 26 |
 | [Animation](animation.md) | Skeletons, movement, cloth and motion taken from video. | 20 |

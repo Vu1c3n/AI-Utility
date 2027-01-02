@@ -10,6 +10,7 @@ TITLES = {  # file: (title, one plain sentence)
  'web-games': ('Web games', 'Parts for games that run in a browser, plus finished ones to learn from.'),
  'engines': ('Engines', 'Programs and libraries that run a game: drawing, physics, movement and servers.'),
  'ui': ('UI', 'Menus, websites, interface animation and design help.'),
+ 'browser-tools': ('Browser tools', 'Pieces for one-file HTML tools, and for changing old projects.'),
  'modeling': ('Modeling', 'Making and repairing 3D models, mostly in Blender.'),
  'photo-to-3d': ('Photo to 3D', 'Turning pictures, scans and videos into 3D.'),
  'animation': ('Animation', 'Skeletons, movement, cloth and motion taken from video.'),

@@ -4,7 +4,7 @@
 
 # Every tool, A to Z
 
-519 tools. Each line goes to the page that describes it.
+554 tools. Each line goes to the page that describes it.
 
 **Jump to:** [0-9](#0-9), [A](#a), [B](#b), [C](#c), [D](#d), [E](#e), [F](#f), [G](#g), [H](#h), [I](#i), [J](#j), [K](#k), [L](#l), [M](#m), [N](#n), [O](#o), [P](#p), [Q](#q), [R](#r), [S](#s), [T](#t), [U](#u), [V](#v), [W](#w), [X](#x), [Y](#y), [Z](#z)
 
@@ -37,6 +37,7 @@
 - **[animate-roblox-characters](https://github.com/dillydog580/animate-roblox-characters)** ([Roblox](roblox.md))
 - **[anime](https://github.com/juliangarnier/anime)** ([Web games](web-games.md))
 - **[anthropic-sdk-python](https://github.com/anthropics/anthropic-sdk-python)** ([Agents](agents.md))
+- **[ApprovalTests.Python](https://github.com/approvals/ApprovalTests.Python)** ([Browser tools](browser-tools.md))
 - **[ArchiveBox](https://github.com/ArchiveBox/ArchiveBox)** ([Essays](essays.md))
 - **[arxiv-mcp-server](https://github.com/blazickjp/arxiv-mcp-server)** ([Search](search.md))
 - **[aseprite](https://github.com/aseprite/aseprite)** ([2D art](2d.md))
@@ -58,6 +59,7 @@
 - **[awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills)** ([Agents](agents.md))
 - **[awesome-godot](https://github.com/godotengine/awesome-godot)** ([Search](search.md))
 - **[awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers)** ([Search](search.md))
+- **[axe-core](https://github.com/dequelabs/axe-core)** ([Browser tools](browser-tools.md))
 
 
 ## B
@@ -87,6 +89,7 @@
 - **[bombadil](https://github.com/antithesishq/bombadil)** ([Code safety](code-safety.md))
 - **[brainmaxxing](https://github.com/poteto/brainmaxxing)** ([Agents](agents.md))
 - **[brave-search-mcp-server](https://github.com/brave/brave-search-mcp-server)** ([Search](search.md))
+- **[browser-fs-access](https://github.com/GoogleChromeLabs/browser-fs-access)** ([Browser tools](browser-tools.md))
 - **[browser-use](https://github.com/browser-use/browser-use)** ([Search](search.md))
 - **[build-your-own-x](https://github.com/codecrafters-io/build-your-own-x)** ([Study](study.md))
 - **[build123d](https://github.com/build123d/build123d)** ([CAD](cad.md))
@@ -118,12 +121,14 @@
 - **[colyseus](https://github.com/colyseus/colyseus)** ([Engines](engines.md))
 - **[ComfyUI](https://github.com/comfyanonymous/ComfyUI)** ([2D art](2d.md))
 - **[comfyui-relight](https://github.com/EnragedAntelope/comfyui-relight)** ([Lighting](lighting.md))
+- **[comlink](https://github.com/GoogleChromeLabs/comlink)** ([Browser tools](browser-tools.md))
 - **[computer-science](https://github.com/ossu/computer-science)** ([Study](study.md))
 - **[context7](https://github.com/upstash/context7)** ([Search](search.md))
 - **[coolify](https://github.com/coollabsio/coolify)** ([Apps](apps.md))
 - **[crawl4ai](https://github.com/unclecode/crawl4ai)** ([Search](search.md))
 - **[creator-docs](https://github.com/Roblox/creator-docs)** ([Roblox](roblox.md))
 - **[cube](https://github.com/Roblox/cube)** ([Roblox](roblox.md))
+- **[CyberChef](https://github.com/gchq/CyberChef)** ([Browser tools](browser-tools.md))
 
 
 ## D
@@ -138,12 +143,16 @@
 - **[Depth-Anything-V2](https://github.com/DepthAnything/Depth-Anything-V2)** ([Photo to 3D](photo-to-3d.md))
 - **[design-dna](https://github.com/zanwei/design-dna)** ([UI](ui.md))
 - **[design-style](https://github.com/guanmo-ai/design-style)** ([UI](ui.md))
+- **[dev](https://github.com/codemirror/dev)** ([Browser tools](browser-tools.md))
+- **[Dexie.js](https://github.com/dexie/Dexie.js)** ([Browser tools](browser-tools.md))
 - **[dialogic](https://github.com/dialogic-godot/dialogic)** ([Engines](engines.md))
+- **[difftastic](https://github.com/Wilfred/difftastic)** ([Browser tools](browser-tools.md))
 - **[DiffusionLight](https://github.com/DiffusionLight/DiffusionLight)** ([Lighting](lighting.md))
 - **[dimensional-drawing](https://github.com/enesozturk/dimensional-drawing)** ([UI](ui.md))
 - **[diorama](https://github.com/sloemo01/diorama)** ([Web games](web-games.md))
 - **[docling](https://github.com/docling-project/docling)** ([Search](search.md))
 - **[dollkit](https://github.com/king78122/dollkit)** ([Modeling](modeling.md))
+- **[DOMPurify](https://github.com/cure53/DOMPurify)** ([Browser tools](browser-tools.md))
 - **[dream-textures](https://github.com/carson-katri/dream-textures)** ([Materials](materials.md))
 - **[drei](https://github.com/pmndrs/drei)** ([Web games](web-games.md))
 - **[duckduckgo-mcp-server](https://github.com/nickclyde/duckduckgo-mcp-server)** ([Search](search.md))
@@ -159,6 +168,7 @@
 - **[electron-builder](https://github.com/electron-userland/electron-builder)** ([Apps](apps.md))
 - **[electron-store](https://github.com/sindresorhus/electron-store)** ([Apps](apps.md))
 - **[engine](https://github.com/playcanvas/engine)** ([Engines](engines.md))
+- **[esbuild](https://github.com/evanw/esbuild)** ([Browser tools](browser-tools.md))
 - **[ESC-50](https://github.com/karolpiczak/ESC-50)** ([Sound](sound.md))
 - **[eslint](https://github.com/eslint/eslint)** ([Code safety](code-safety.md))
 - **[exa-mcp-server](https://github.com/exa-labs/exa-mcp-server)** ([Search](search.md))
@@ -175,7 +185,9 @@
 - **[fastmcp](https://github.com/PrefectHQ/fastmcp)** ([Study](study.md))
 - **[FastNoiseLite](https://github.com/Auburn/FastNoiseLite)** ([Worlds](worlds.md))
 - **[fennara-godot-ai](https://github.com/fennaraOfficial/fennara-godot-ai)** ([Agents](agents.md))
+- **[fflate](https://github.com/101arrowz/fflate)** ([Browser tools](browser-tools.md))
 - **[FFmpeg](https://github.com/FFmpeg/FFmpeg)** ([Video](video.md))
+- **[ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm)** ([Browser tools](browser-tools.md))
 - **[fiddle](https://github.com/electron/fiddle)** ([Apps](apps.md))
 - **[filament](https://github.com/google/filament)** ([Engines](engines.md))
 - **[firecrawl](https://github.com/firecrawl/firecrawl)** ([Search](search.md))
@@ -249,7 +261,9 @@
 
 - **[IC-Light](https://github.com/lllyasviel/IC-Light)** ([Lighting](lighting.md))
 - **[icons](https://github.com/game-icons/icons)** ([2D art](2d.md))
+- **[idb-keyval](https://github.com/jakearchibald/idb-keyval)** ([Browser tools](browser-tools.md))
 - **[image-to-3dlab](https://github.com/Bingeljell/image-to-3dlab)** ([Photo to 3D](photo-to-3d.md))
+- **[imagededup](https://github.com/idealo/imagededup)** ([Browser tools](browser-tools.md))
 - **[img2threejs](https://github.com/img2threejs/img2threejs)** ([Photo to 3D](photo-to-3d.md))
 - **[imgui](https://github.com/ocornut/imgui)** ([Engines](engines.md))
 - **[impeccable](https://github.com/pbakaus/impeccable)** ([UI](ui.md))
@@ -258,6 +272,7 @@
 - **[InstantMesh](https://github.com/TencentARC/InstantMesh)** ([Photo to 3D](photo-to-3d.md))
 - **[InvokeAI](https://github.com/invoke-ai/InvokeAI)** ([2D art](2d.md))
 - **[Iris](https://github.com/SirMallard/Iris)** ([Roblox](roblox.md))
+- **[it-tools](https://github.com/CorentinTh/it-tools)** ([Browser tools](browser-tools.md))
 
 
 ## J
@@ -269,6 +284,7 @@
 - **[jest-roblox-cli](https://github.com/christopher-buss/jest-roblox-cli)** ([Roblox](roblox.md))
 - **[JMRI](https://github.com/JMRI/JMRI)** ([Sound](sound.md))
 - **[JoltPhysics](https://github.com/jrouwe/JoltPhysics)** ([Engines](engines.md))
+- **[jscpd](https://github.com/kucherenko/jscpd)** ([Browser tools](browser-tools.md))
 - **[jsfxr](https://github.com/chr15m/jsfxr)** ([Sound](sound.md))
 
 
@@ -280,6 +296,7 @@
 - **[kenney-ui-audio](https://github.com/Calinou/kenney-ui-audio)** ([Sound](sound.md))
 - **[kimodo](https://github.com/nv-tlabs/kimodo)** ([Animation](animation.md))
 - **[KittenTTS](https://github.com/KittenML/KittenTTS)** ([Sound](sound.md))
+- **[knip](https://github.com/webpro-nl/knip)** ([Browser tools](browser-tools.md))
 - **[koboldcpp](https://github.com/LostRuins/koboldcpp)** ([Apps](apps.md))
 - **[kokoro](https://github.com/hexgrad/kokoro)** ([Sound](sound.md))
 - **[kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx)** ([Sound](sound.md))
@@ -324,6 +341,7 @@
 - **[manifold](https://github.com/elalish/manifold)** ([CAD](cad.md))
 - **[manim](https://github.com/ManimCommunity/manim)** ([UI](ui.md))
 - **[manimgx](https://github.com/academa-labs/manimgx)** ([Video](video.md))
+- **[marked](https://github.com/markedjs/marked)** ([Browser tools](browser-tools.md))
 - **[markitdown](https://github.com/microsoft/markitdown)** ([Search](search.md))
 - **[material-maker](https://github.com/RodZill4/material-maker)** ([Materials](materials.md))
 - **[Materialize](https://github.com/BoundingBoxSoftware/Materialize)** ([Materials](materials.md))
@@ -331,6 +349,7 @@
 - **[matter](https://github.com/matter-ecs/matter)** ([Roblox](roblox.md))
 - **[mcp-cadquery](https://github.com/bertvanbrakel/mcp-cadquery)** ([CAD](cad.md))
 - **[mcp-for-blender](https://github.com/ahujasid/mcp-for-blender)** ([Modeling](modeling.md))
+- **[mediabunny](https://github.com/Vanilagy/mediabunny)** ([Browser tools](browser-tools.md))
 - **[mem0](https://github.com/mem0ai/mem0)** ([Prompts and memory](prompts-memory.md))
 - **[mermaid](https://github.com/mermaid-js/mermaid)** ([Study](study.md))
 - **[mesh-miser](https://github.com/Patriciadesu/mesh-miser)** ([Modeling](modeling.md))
@@ -340,6 +359,7 @@
 - **[meshy-mcp-server](https://github.com/meshy-dev/meshy-mcp-server)** ([Modeling](modeling.md))
 - **[Meta-open-sound](https://github.com/facebookincubator/Meta-open-sound)** ([Sound](sound.md))
 - **[MifBlender](https://github.com/mifsopo1/MifBlender)** ([Modeling](modeling.md))
+- **[minisearch](https://github.com/lucaong/minisearch)** ([Browser tools](browser-tools.md))
 - **[Mirror](https://github.com/MirrorNetworking/Mirror)** ([Agents](agents.md))
 - **[ml-agents](https://github.com/Unity-Technologies/ml-agents)** ([Engines](engines.md))
 - **[MMAudio](https://github.com/hkchengrex/MMAudio)** ([Sound](sound.md))
@@ -370,6 +390,7 @@
 - **[obs-studio](https://github.com/obsproject/obs-studio)** ([Video](video.md))
 - **[ola](https://github.com/franciscop/ola)** ([UI](ui.md))
 - **[ollama](https://github.com/ollama/ollama)** ([Apps](apps.md))
+- **[omni-tools](https://github.com/iib0011/omni-tools)** ([Browser tools](browser-tools.md))
 - **[open-3d-skills](https://github.com/Moh4696/open-3d-skills)** ([Worlds](worlds.md))
 - **[open-game-sfx-index](https://github.com/Mcamento8/open-game-sfx-index)** ([Sound](sound.md))
 - **[open-source-3D-assets](https://github.com/ToxSam/open-source-3D-assets)** ([Worlds](worlds.md))
@@ -395,12 +416,16 @@
 
 - **[Paints-UNDO](https://github.com/lllyasviel/Paints-UNDO)** ([2D art](2d.md))
 - **[pandoc](https://github.com/jgm/pandoc)** ([Study](study.md))
+- **[PapaParse](https://github.com/mholt/PapaParse)** ([Browser tools](browser-tools.md))
 - **[PartCrafter](https://github.com/wgsxm/PartCrafter)** ([Photo to 3D](photo-to-3d.md))
+- **[pdf-lib](https://github.com/Hopding/pdf-lib)** ([Browser tools](browser-tools.md))
+- **[pdf.js](https://github.com/mozilla/pdf.js)** ([Browser tools](browser-tools.md))
 - **[peninsular-reveries](https://github.com/ironloon/peninsular-reveries)** ([Sound](sound.md))
 - **[penpot](https://github.com/penpot/penpot)** ([Essays](essays.md))
 - **[phantom-camera](https://github.com/ramokz/phantom-camera)** ([Engines](engines.md))
 - **[phaser](https://github.com/phaserjs/phaser)** ([Engines](engines.md))
 - **[piskel](https://github.com/piskelapp/piskel)** ([2D art](2d.md))
+- **[pixelmatch](https://github.com/mapbox/pixelmatch)** ([Browser tools](browser-tools.md))
 - **[Pixelorama](https://github.com/Orama-Interactive/Pixelorama)** ([2D art](2d.md))
 - **[place-ci-cd-demo](https://github.com/Roblox/place-ci-cd-demo)** ([Roblox](roblox.md))
 - **[playwright](https://github.com/microsoft/playwright)** ([Web games](web-games.md))
@@ -410,11 +435,13 @@
 - **[polyhavenassets](https://github.com/Poly-Haven/polyhavenassets)** ([Materials](materials.md))
 - **[postprocessing](https://github.com/pmndrs/postprocessing)** ([Engines](engines.md))
 - **[pr-agent](https://github.com/qodo-ai/pr-agent)** ([Code safety](code-safety.md))
+- **[preact](https://github.com/preactjs/preact)** ([Browser tools](browser-tools.md))
 - **[ProceduralTerrains](https://github.com/ZyFou/ProceduralTerrains)** ([Worlds](worlds.md))
 - **[ProfileStore](https://github.com/MadStudioRoblox/ProfileStore)** ([Roblox](roblox.md))
 - **[promptfoo](https://github.com/promptfoo/promptfoo)** ([Prompts and memory](prompts-memory.md))
 - **[prop-forge](https://github.com/ChaitanyaKis/prop-forge)** ([Modeling](modeling.md))
 - **[pymeshfix](https://github.com/pyvista/pymeshfix)** ([Modeling](modeling.md))
+- **[pyodide](https://github.com/pyodide/pyodide)** ([Browser tools](browser-tools.md))
 - **[PySceneDetect](https://github.com/Breakthrough/PySceneDetect)** ([Essays](essays.md))
 - **[Python](https://github.com/TheAlgorithms/Python)** ([Study](study.md))
 - **[python](https://github.com/exercism/python)** ([Study](study.md))
@@ -495,12 +522,15 @@
 - **[servers](https://github.com/modelcontextprotocol/servers)** ([Agents](agents.md))
 - **[shifty](https://github.com/jeremyckahn/shifty)** ([UI](ui.md))
 - **[SillyTavern](https://github.com/SillyTavern/SillyTavern)** ([Prompts and memory](prompts-memory.md))
+- **[SingleFile](https://github.com/gildas-lormeau/SingleFile)** ([Browser tools](browser-tools.md))
 - **[SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator)** ([Prompts and memory](prompts-memory.md))
 - **[skills](https://github.com/emilkowalski/skills)** ([UI](ui.md))
+- **[skills](https://github.com/wondelai/skills)** ([Browser tools](browser-tools.md))
 - **[skills](https://github.com/anthropics/skills)** ([Agents](agents.md))
 - **[SkinTokens](https://github.com/VAST-AI-Research/SkinTokens)** ([Animation](animation.md))
 - **[slop-bench](https://github.com/dailydotdev/slop-bench)** ([Web games](web-games.md))
 - **[SmoothNet](https://github.com/cure-lab/SmoothNet)** ([Animation](animation.md))
+- **[Sortable](https://github.com/SortableJS/Sortable)** ([Browser tools](browser-tools.md))
 - **[sound-cc0](https://github.com/code4fukui/sound-cc0)** ([Sound](sound.md))
 - **[soundfetch](https://github.com/losera/soundfetch)** ([Search](search.md))
 - **[spark](https://github.com/sparkjsdev/spark)** ([Engines](engines.md))
@@ -509,6 +539,7 @@
 - **[spritefusion-pixel-snapper](https://github.com/Hugo-Dz/spritefusion-pixel-snapper)** ([2D art](2d.md))
 - **[sqlitebrowser](https://github.com/sqlitebrowser/sqlitebrowser)** ([Study](study.md))
 - **[Squash](https://github.com/Data-Oriented-House/Squash)** ([Roblox](roblox.md))
+- **[squoosh](https://github.com/GoogleChromeLabs/squoosh)** ([Browser tools](browser-tools.md))
 - **[stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp)** ([2D art](2d.md))
 - **[stable-fast-3d](https://github.com/Stability-AI/stable-fast-3d)** ([Photo to 3D](photo-to-3d.md))
 - **[Starter-Kit-3D-Platformer](https://github.com/KenneyNL/Starter-Kit-3D-Platformer)** ([Worlds](worlds.md))
@@ -538,6 +569,7 @@
 - **[tauri](https://github.com/tauri-apps/tauri)** ([Apps](apps.md))
 - **[tavily-mcp](https://github.com/tavily-ai/tavily-mcp)** ([Search](search.md))
 - **[Terrain3D](https://github.com/TokisanGames/Terrain3D)** ([Engines](engines.md))
+- **[tesseract.js](https://github.com/naptha/tesseract.js)** ([Browser tools](browser-tools.md))
 - **[theatre](https://github.com/theatre-js/theatre)** ([UI](ui.md))
 - **[three-geospatial](https://github.com/takram-design-engineering/three-geospatial)** ([Engines](engines.md))
 - **[three-good-godrays](https://github.com/Ameobea/three-good-godrays)** ([Lighting](lighting.md))
@@ -556,9 +588,11 @@
 - **[tinyrenderer](https://github.com/ssloy/tinyrenderer)** ([Engines](engines.md))
 - **[tmux](https://github.com/tmux/tmux)** ([Agents](agents.md))
 - **[Tone.js](https://github.com/Tonejs/Tone.js)** ([Sound](sound.md))
+- **[tools](https://github.com/simonw/tools)** ([Browser tools](browser-tools.md))
 - **[TopbarPlus](https://github.com/1ForeverHD/TopbarPlus)** ([Roblox](roblox.md))
 - **[tracy](https://github.com/wolfpld/tracy)** ([Engines](engines.md))
 - **[trafilatura](https://github.com/adbar/trafilatura)** ([Search](search.md))
+- **[transformers.js](https://github.com/huggingface/transformers.js)** ([Browser tools](browser-tools.md))
 - **[TRELLIS](https://github.com/microsoft/TRELLIS)** ([Photo to 3D](photo-to-3d.md))
 - **[TRELLIS.2](https://github.com/microsoft/TRELLIS.2)** ([Photo to 3D](photo-to-3d.md))
 - **[TrenchBroom](https://github.com/TrenchBroom/TrenchBroom)** ([Worlds](worlds.md))
@@ -613,6 +647,7 @@
 - **[wiggle-bones](https://github.com/Hans-xwh/wiggle-bones)** ([Animation](animation.md))
 - **[wobble-fx](https://github.com/dxu/wobble-fx)** ([Web games](web-games.md))
 - **[worktrunk](https://github.com/max-sixty/worktrunk)** ([Agents](agents.md))
+- **[wxt](https://github.com/wxt-dev/wxt)** ([Browser tools](browser-tools.md))
 
 
 ## X

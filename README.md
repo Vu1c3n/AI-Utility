@@ -3,7 +3,7 @@
 
 **AI agents: open [AGENTS.md](AGENTS.md), not this page.**
 
-My collection of **<!--total-->519<!--/total--> tools** and short guides for making games, art, sound, video and websites with AI. Nothing here needs installing. You point an AI at it, or look something up yourself.
+My collection of **<!--total-->554<!--/total--> tools** and short guides for making games, art, sound, video and websites with AI. Nothing here needs installing. You point an AI at it, or look something up yourself.
 
 ## Start here
 
@@ -28,6 +28,8 @@ Task:
 AI that can't open GitHub? Paste in [AGENTS.md](AGENTS.md) and one card from [quick](quick).
 
 You can run the check yourself: `python3 tools/quick_check.py FILE_OR_FOLDER`
+
+**Changing an old project?** Attach it and say what to change, what to remove, and what you like. To see what a new version lost: `python3 tools/compare_versions.py OLD NEW`
 
 To look something up yourself, find your goal below. **Guide** is what to know. **Tools** is what to use.
 
@@ -81,6 +83,8 @@ To look something up yourself, find your goal below. **Guide** is what to know. 
 | Make a trailer or video | [Storytelling](tips/storytelling.md) | [Video](library/video.md) |
 | Write or edit a video essay | [Storytelling](tips/storytelling.md) | [Essays](library/essays.md) |
 | Make a website that isn't generic | [Design rules](tips/design.md), [20 style prompts](library/webpage-prompts.md) | [UI](library/ui.md) |
+| Improve something I already made | [Revising](tips/revising.md) | [Browser tools](library/browser-tools.md) |
+| Make a small tool, like Framehunt | [Making tools](tips/tool-making.md), [starter file](examples/html-tool/starter.html) | [Browser tools](library/browser-tools.md) |
 | Make a desktop app | | [Apps](library/apps.md) |
 | Study, code or write a paper | | [Study](library/study.md) |
 | Find free assets and lessons | [Useful websites](tips/websites.md) | |

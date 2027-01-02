@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Starter for a one-file tool. Works by double-clicking it. Plain on purpose: give it its own look before delivering.
+     Replace: NAME (also used for saved settings), work(), show(), the words, the style. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeated lines</title>
+<style>
+  body { margin: 0; padding: 24px; font: 17px/1.5 Georgia, serif; max-width: 900px }
+  #in { width: 100%; min-height: 200px; font: 15px/1.5 Consolas, monospace; box-sizing: border-box }
+  button, .pick { font: inherit; min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border: 1px solid; background: none; color: inherit; cursor: pointer }
+  :focus-visible, .pick:focus-within { outline: 3px solid #0a58ca; outline-offset: 2px }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; align-items: center }
+  .drag { outline: 3px dashed } #file { position: absolute; opacity: 0; width: 1px } [hidden] { display: none !important }
+</style>
+</head>
+<body>
+<h1>Repeated lines</h1>
+<label for="in">Paste text, drop a text file anywhere, or open one.</label>
+<textarea id="in" spellcheck="false"></textarea>
+<div class="row">
+  <button id="go">Find repeats</button><label class="pick">Open a file<input id="file" type="file" accept=".txt,.csv,.log,.md,text/*"></label>
+  <label><input id="case" type="checkbox"> Capital letters matter</label><button id="stop" hidden>Stop</button>
+</div>
+<p id="status" role="status"></p>
+<pre id="out"></pre>
+<div class="row" id="after" hidden><button id="copy">Copy result</button><button id="save">Save as file</button></div>
+<script>
+const NAME = 'repeated-lines', MAX_MB = 200, $ = (id) => document.getElementById(id);
+
+// The job itself. Runs in the background, so it can only use what is passed in. Call tell(0..1) for progress.
+function work({ text, matchCase }, tell) {
+  const seen = new Map(), lines = text.split(/\r?\n/);
+  lines.forEach((l, i) => { const k = matchCase ? l.trim() : l.trim().toLowerCase(); if (k) seen.set(k, { line: l.trim(), n: (seen.get(k)?.n || 0) + 1 }); if (i % 50000 === 0) tell(i / lines.length); });
+  return { total: lines.length, repeats: [...seen.values()].filter((x) => x.n > 1).sort((a, b) => b.n - a.n) };
+}
+function show(r) { // textContent, never innerHTML, for anything that came from a file, a page or a person
+  $('out').textContent = r.repeats.map((x) => x.n + '\t' + x.line).join('\n');
+  say(r.repeats.length ? r.repeats.length + ' lines repeat, out of ' + r.total + '.' : 'No repeats in ' + r.total + ' lines.'); $('after').hidden = !r.repeats.length;
+}
+
+const say = (t) => { $('status').textContent = t; };
+// Saved settings. Every HTML file opened from disk shares one store: start keys with NAME, never put secrets here.
+const settings = { get(k, d) { try { return JSON.parse(localStorage.getItem(NAME + '.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(NAME + '.' + k, JSON.stringify(v)); } catch { /* storage blocked: still works, just forgets */ } } };
+
+let stopNow = null;
+let loaded = null; // an opened file stays a file: putting a big one in the text box would freeze the page
+function inBackground(input) { // a worker made from text, because a worker file is blocked when opened from disk
+  return new Promise((ok, no) => {
+    let w, url; const end = (f, v) => { w?.terminate(); URL.revokeObjectURL(url); stopNow = null; f(v); };
+    try { url = URL.createObjectURL(new Blob([work.toString() + ';onmessage=async(e)=>{try{const d=e.data;if(d.file)d.text=await d.file.text();postMessage({done:work(d,(p)=>postMessage({p}))})}catch(x){postMessage({bad:x.message})}}'], { type: 'text/javascript' })); w = new Worker(url); }
+    catch { setTimeout(async () => { try { if (input.file) input.text = await input.file.text(); ok(work(input, () => {})); } catch (e) { no(e); } }, 50); return; } // some previews refuse workers: do it here, the page pauses
+    stopNow = () => end(no, new Error('Stopped.'));
+    w.onmessage = ({ data: d }) => ('p' in d ? say('Working, ' + Math.round(d.p * 100) + '%') : 'bad' in d ? end(no, new Error(d.bad)) : end(ok, d.done)); w.onerror = () => end(no, new Error('It stopped unexpectedly. The file may be too large for this computer.')); w.postMessage(input);
+  });
+}
+async function run() {
+  const text = $('in').value, file = loaded; if (!file && !text.trim()) return say('Nothing to check yet. Paste some text or open a file.');
+  $('go').disabled = true; $('stop').hidden = false; $('after').hidden = true; $('out').textContent = ''; say('Working');
+  try { show(await inBackground({ text, file, matchCase: $('case').checked })); } catch (e) { say(e.message); } finally { $('go').disabled = false; $('stop').hidden = true; }
+}
+async function open(file) {
+  if (!file) return; if (file.size > MAX_MB * 1e6) return say(file.name + ' is ' + Math.round(file.size / 1e6) + ' MB. The limit is ' + MAX_MB + ' MB.');
+  if ((await file.slice(0, 4000).text()).includes('\0')) return say(file.name + ' is not a text file.'); loaded = file; $('in').value = ''; $('in').placeholder = 'Using ' + file.name + '. Type here to use text instead.'; run();
+}
+$('in').oninput = () => { loaded = null; $('in').placeholder = ''; }; $('go').onclick = run; $('stop').onclick = () => stopNow?.(); $('file').onchange = (e) => { open(e.target.files[0]); e.target.value = ''; };
+$('case').checked = settings.get('case', false); $('case').onchange = () => settings.set('case', $('case').checked);
+addEventListener('dragover', (e) => { e.preventDefault(); document.body.classList.add('drag'); }); addEventListener('dragleave', () => document.body.classList.remove('drag')); addEventListener('drop', (e) => { e.preventDefault(); document.body.classList.remove('drag'); open(e.dataTransfer.files[0]); });
+addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) run(); if (e.key === 'Escape') stopNow?.(); });
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('out').textContent); say('Copied.'); } catch { getSelection().selectAllChildren($('out')); say('The browser blocked copying. It is selected: press Ctrl+C.'); } };
+$('save').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('out').textContent], { type: 'text/plain' })); a.download = NAME + '.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); };
+</script>
+</body>
+</html>
