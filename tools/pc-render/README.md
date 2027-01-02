@@ -29,4 +29,9 @@ Working example: `job` mode in examples/tail-lamp/blender/light.py (add `draft` 
 Browser games filmed frame by frame (test/trailer.mjs) are drawn by the browser, not by Blender.
 
 ## Blender MCP
-Also set up: the official Blender Lab MCP add-on, for working live in an open Blender. It runs AI-written code with no guard, so use it on copies and prefer this worker for renders. It needs the Blender connector in the Claude desktop app and Blender open.
+Connected and tested 2027-01-01: the official Blender Lab add-on 1.0.3 with the Blender connector in the Claude desktop app. Tools are named `mcp__remote-devices__Blender__*`. Blender must be open on the PC.
+
+- Use it to build and look at models live, and for quick stills: a 1280x800 test at 256 samples took 6 s. Use the worker for bakes and long jobs, since a long render freezes the open window.
+- It runs any code with no guard. Look first (`get_objects_summary`, `bpy.data.is_dirty`), work in a new scene or a copy, and never delete, overwrite or save the owner's file unless asked.
+- The graphics card is off by default here. Set `compute_device_type = 'OPTIX'` in the Cycles preferences for the render, then put the old value back.
+- Pictures saved under `3D Objects\Claude Render\done` can be copied back and checked.
