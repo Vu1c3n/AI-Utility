@@ -20,7 +20,7 @@ blender/blender | The full 3D suite: modeling, rigging, animation, rendering; Ma
 mifsopo1/MifBlender | Typed Blender tools for an agent (the post says 759); Controlled edits and render comparison | MIT
 sandraschi/blender-mcp | Controls Blender in plain language, can run without a screen; Batch exporting GLB and STL | MIT
 JannisX11/blockbench | Low-poly editor with pixel textures; Blocky characters and props | GPL
-meshy-dev/meshy-mcp-server | Meshy text to 3D. This package stops working on March 15, 2027; use their hosted MCP; Quick models, uses credits | MIT
+meshy-dev/meshy-mcp-server | Meshy text or image to 3D. This package stops working on March 15, 2027; use their hosted MCP or website. Cloud sessions may have meshy.ai blocked, and the owner must sign in himself; Quick models of soft or organic props, uses credits | MIT
 
 ## Agent engines, hair and clothes
 Bndrwe/bob | Small engine an agent scripts to model, light and render. Exports GLB, STL, OBJ; Props and scenes without Blender | MIT

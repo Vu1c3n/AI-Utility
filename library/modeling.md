@@ -47,7 +47,7 @@ Making and repairing 3D models, mostly in Blender. 23 tools. [What the license l
 
 - **[blockbench](https://github.com/JannisX11/blockbench)** by JannisX11<br>Low-poly editor with pixel textures.<br>Good for: blocky characters and props.<br>**Share-alike** (GPL)
 
-- **[meshy-mcp-server](https://github.com/meshy-dev/meshy-mcp-server)** by meshy-dev<br>Meshy text to 3D. This package stops working on March 15, 2027; use their hosted MCP.<br>Good for: quick models, uses credits.<br>**Open** (MIT)
+- **[meshy-mcp-server](https://github.com/meshy-dev/meshy-mcp-server)** by meshy-dev<br>Meshy text or image to 3D. This package stops working on March 15, 2027; use their hosted MCP or website. Cloud sessions may have meshy.ai blocked, and the owner must sign in himself.<br>Good for: quick models of soft or organic props, uses credits.<br>**Open** (MIT)
 
 
 ## Agent engines, hair and clothes

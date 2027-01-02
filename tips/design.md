@@ -21,3 +21,4 @@ Cream + serif + terracotta; near-black + neon accent; purple gradients; rows of 
 ## Look log (date | project | look | layout | technique)
 2026-12-31 | Nusfjord cod demo | Norwegian fishing harbor, painted wood, enamel, chalk | view from a rowing boat, shop of drawers | Blender scene with a canvas rod, signs cut as real objects
 2027-01-01 | Tail Lamp | British railway signal box: gloss paint, steel levers, brass, lamp light against fog | seated inside one room, instruments above, levers below, windows round | three.js with two Blender light bakes mixed live, CC0 scans and real recordings; levers with weight, bell codes as dots, spoken in-world tutorial
+2027-01-01 | Repair bench still | Clock repairer's bench: oiled leather, mahogany, brass, green silk wire | one object on a mat, tools placed mid-job | Blender scene built from an 1895 engraving, CC0 scans, worn-edge and dirt-in-corners materials, rendered on the owner's PC

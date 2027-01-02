@@ -35,3 +35,5 @@ Connected and tested 2027-01-01: the official Blender Lab add-on 1.0.3 with the 
 - It runs any code with no guard. Look first (`get_objects_summary`, `bpy.data.is_dirty`), work in a new scene or a copy, and never delete, overwrite or save the owner's file unless asked.
 - The graphics card is off by default here. Set `compute_device_type = 'OPTIX'` in the Cycles preferences for the render, then put the old value back.
 - Pictures saved under `3D Objects\Claude Render\done` can be copied back and checked.
+- To hand over a big scene: build it in the cloud with the same Blender version, pack the textures into the .blend, copy it to the folder, then load only its scene with `bpy.data.libraries.load`. The owner's open work stays as it was.
+- For a render over about 50 s, start it with `render('INVOKE_DEFAULT', write_still=True)` from a timer and check `bpy.app.is_job_running('RENDER')`, or the call times out. Put the graphics card setting back afterwards.
