@@ -18,8 +18,9 @@ export const vec = (lon, lat) => [Math.cos(lat * R) * Math.sin(lon * R), Math.si
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 export const gap = (a, b) => Math.acos(Math.min(1, Math.max(-1, dot(a, b)))) / R;
 // Point at a bearing and distance from a center, so round motifs stay round on the egg.
-const at = (lon, lat, bearing, d) => {
-  const a = lat * R, b = bearing * R, c = d * R;
+export const at = (lon, lat, bearing, d) => {
+  // An egg is taller than a ball, so motifs are squeezed a little in height to look round on it.
+  const X = d * Math.sin(bearing * R), Y = d * Math.cos(bearing * R) * 0.8, a = lat * R, b = Math.atan2(X, Y), c = Math.hypot(X, Y) * R;
   const y = Math.asin(Math.sin(a) * Math.cos(c) + Math.cos(a) * Math.sin(c) * Math.cos(b));
   const x = Math.atan2(Math.sin(b) * Math.sin(c) * Math.cos(a), Math.cos(c) - Math.sin(a) * Math.sin(y));
   return [lon + x / R, y / R];
@@ -50,13 +51,13 @@ const tooth = (lon, w, a, b) => { // triangle standing on latitude a, point at b
   for (let k = 1; k < 4; k++) p.push([lon - (w * k) / 8, b + ((a - b) * k) / 4]);
   return p;
 };
-const petal = (b, r1, r2, w) => { const p = []; for (let k = 0; k < 20; k++) { const t = k / 20, s = t < 0.5 ? t * 2 : 2 - t * 2, q = Math.sin(Math.PI * s ** 1.5) ** 0.75; p.push([b + (t < 0.5 ? -1 : 1) * w * q, r1 + (r2 - r1) * s]); } return p; };
+const petal = (b, r1, r2, w) => { const p = []; for (let k = 0; k < 36; k++) { const t = k / 36, s = t < 0.5 ? t * 2 : 2 - t * 2, q = s ** 1.15 * Math.sqrt(1 - s ** 7) * 1.12; p.push([b + (t < 0.5 ? -1 : 1) * w * q, r1 + (r2 - r1) * s]); } return p; };
 
 function sun() {
   const c = [];
   for (const f of [0, 180]) {
     c.push({ c: 1, p: poly(f, 0, [...Array(24)].map((_, i) => [i * 15, 9])) });
-    for (let i = 0; i < 6; i++) c.push({ c: 0, p: poly(f, 0, petal(i * 60, 12, 41, 17)) });
+    for (let i = 0; i < 6; i++) c.push({ c: 0, p: poly(f, 0, petal(i * 60, 12, 42, 15)) });
     for (const s of [-28, 0, 28]) c.push({ c: 1, p: poly(f + 90, s, [[0, 11], [90, 12], [180, 11], [270, 12]]) });
   }
   c.push({ c: 0, p: ring(53, 6) }, { c: 0, p: ring(-53, 6) });

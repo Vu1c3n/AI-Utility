@@ -5,7 +5,7 @@ For AI agents. Humans: README.md. "Owner" is the person you work for. Everything
 1. **Aim.** In one line: what, for whom, and what done looks like. Ask only if a wrong guess would waste the work.
 2. **One card.** Open the card below that fits. Not the others, not the long guides.
 3. **Build the smallest whole version,** with the tool the card names. Real reference, real materials, real words.
-4. **Check once:** `python3 -I tools/quick_check.py PATH`, with `--shot s.png` for anything on a screen. Look at that one picture, fix FAILs and the worst three faults, check again. Two rounds, then stop.
+4. **Check once:** `python3 -I tools/quick_check.py PATH`, with `--shot s.png` for anything on a screen. Look at the main moment at full size beside its reference photo, fix FAILs and the worst three faults, check again. Two rounds, then stop.
 5. **Report** in a few lines: what works, what was not tested, sources that need credit. No shell? Do the card's check by eye and say so.
 
 Job | Card
@@ -38,6 +38,7 @@ Two cards at most. A game with sound is its game card; open quick/sound.md only 
 - you need a different tool: `grep -rin "WORD" repos`
 
 ## Always
+- Anything to look at: a photo of each object, and of the exact moment you show. Past mistakes: tips/own-mistakes.md.
 - New game: loading screen, teaching inside the world, recorded sounds, scanned textures.
 - The look is finished only when the owner says so. Otherwise write "look not approved yet".
 - Tool lines read `owner/repo | what; use | license`. `!` means restricted: read it and tell him. `none` means learn from it, do not copy.

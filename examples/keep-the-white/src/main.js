@@ -50,22 +50,22 @@ let turnV = 0, leanV = 0, heating = 0, hintFor = 0, birdAt = 6;
 const fill = (L, c) => { L.g.globalCompositeOperation = 'source-over'; L.g.globalAlpha = 1; L.g.fillStyle = c; L.g.fillRect(0, 0, W, H); L.t.needsUpdate = true; };
 const wipe = (L) => { L.g.globalCompositeOperation = 'source-over'; L.g.clearRect(0, 0, W, H); L.t.needsUpdate = true; };
 
-function drawMarks(hint = []) { // red channel: pencil. green channel: blinking
+function drawMarks(hint = []) { // green channel: blinking shapes
   const { g, t } = S.marks; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'lighter';
-  g.strokeStyle = '#f00'; g.lineWidth = 3.2; g.lineJoin = 'round'; paths.forEach((p) => g.stroke(p)); g.fillStyle = '#0f0'; hint.forEach((i) => g.fill(paths[i])); t.needsUpdate = true;
+  g.fillStyle = '#0f0'; hint.forEach((i) => g.fill(paths[i])); t.needsUpdate = true;
 }
 const blink = () => { if (n === 0 && phase === 'wax') drawMarks(w.missing()); hintFor = n === 0 && phase === 'wax' ? 1e9 : hintFor; };
 
 function begin(k) {
-  n = k; w = new Work(k); paths = shapes(w.egg); hush(); phase = 'wax'; warned = false; anim = null; S.clearShelf(); S.candle.visible = true; S.dyes(w.egg); S.spin = 0; S.lean = 0; turnV = 0; S.egg.visible = true;
-  fill(S.col, DYES.white); fill(S.next, DYES.white); wipe(S.wax); S.U.uLevel.value = -2; S.U.uPencil.value = 1; S.U.uGloss.value = 0; S.body.material.clearcoat = 0; hintFor = 0; drawMarks();
+  n = k; w = new Work(k); paths = shapes(w.egg); hush(); phase = 'wax'; $('say').style.visibility = ''; warned = false; anim = null; S.clearShelf(); S.candle.visible = true; S.dyes(w.egg); S.spin = 0; S.lean = 0; turnV = 0; S.egg.visible = true;
+  fill(S.col, DYES.white); fill(S.next, DYES.white); wipe(S.wax); S.fineWax(w.egg); S.U.uLevel.value = -2; S.U.uGloss.value = 0; S.body.material.clearcoat = 0; hintFor = 0; drawMarks();
   const r = target(w.egg, paths), g = S.refEgg.material.map; g.image.getContext('2d').drawImage(r, 0, 0); g.needsUpdate = true;
   $('title').style.display = $('panel').style.display = $('end').style.display = $('pause').style.display = 'none'; $('top').style.display = 'flex'; paused = false; S.cam.zoom = 1; S.cam.updateProjectionMatrix();
   if (k === 0) { said.clear(); say('hello'); say('look'); blink(); } else say(k === 1 ? 'star' : 'belt');
 }
 
 function waxStamp(lon, lat, r, cell) {
-  const g = S.wax.g; g.save(); if (cell >= 0) g.clip(paths[cell]); g.globalCompositeOperation = 'source-over'; g.fillStyle = '#fff'; g.globalAlpha = 0.9 + 0.1 * Math.sin(lon * 1.3 + lat * 2.1); S.stamp(g, lon, lat, r); g.restore();
+  const g = S.wax.g; g.save(); if (cell >= 0) g.clip(paths[cell]); g.globalCompositeOperation = 'lighten'; g.globalAlpha = 1; S.bead(g, lon, lat, r * (0.94 + 0.06 * Math.sin(lon * 1.3 + lat * 2.1))); g.restore();
 }
 function drawWax(dt) {
   const c = clampToEgg(P.x, P.y), h = S.hit(c[0], c[1], S.body); if (!h) return;
@@ -78,7 +78,7 @@ function drawWax(dt) {
   const done = w.line([P.lon, P.lat], [lon, lat], P.cell, dt), d = Math.hypot(dl * Math.cos((lat * Math.PI) / 180), lat - P.lat), k = Math.max(1, Math.ceil(d / 1.2)), thin = clamp(w.wax / 1.2, 0.45, 1);
   for (let i = 1; i <= k; i++) waxStamp(P.lon + (dl * i) / k, P.lat + ((lat - P.lat) * i) / k, T.brush * thin, P.cell);
   if (w.drip) { if (!P.dripped) { P.dripped = true; play('drip', { v: 0.9 }); if (n === 0) say('still'); } waxStamp(lon, lat, w.drip, -1); } else P.dripped = false;
-  for (const i of done) { const g = S.wax.g; g.globalAlpha = 1; g.fillStyle = '#fff'; g.fill(paths[i]); some('tick', 3, { v: 0.5, r: 1 + 0.25 * (w.egg.cells[i].c / 4) }); }
+  for (const i of done) { S.closeWax(paths[i], w.egg.cells[i].p); some('tick', 3, { v: 0.5, r: 1 + 0.25 * (w.egg.cells[i].c / 4) }); }
   if (done.length) { blink(); const left = w.missing().length; if (n === 0 && w.step === 0 && left <= 9) say('turn'); if (n === 0 && !left) say(w.step ? 'last' : 'dip'); }
   S.wax.t.needsUpdate = true; loopTo('draw', clamp(d / dt / 60, 0.08, 0.5), 0.85 + clamp(d / dt / 200, 0, 0.3)); P.lon = lon; P.lat = lat;
 }
@@ -102,7 +102,7 @@ function dip() {
     // Wax keeps what is under it: the new dye goes everywhere else.
     const t = document.createElement('canvas'); t.width = W; t.height = H; const g = t.getContext('2d'); g.fillStyle = DYES[keep.dyes[w.step + 1]]; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'destination-out'; g.drawImage(S.wax.c, 0, 0);
     S.col.g.drawImage(t, 0, 0); S.col.t.needsUpdate = true; S.U.uLevel.value = -2; S.egg.position.copy(S.HOME); S.egg.scale.setScalar(1);
-    if (w.dip()) { phase = 'wax'; if (n === 0) { say('yellow'); blink(); } } else { phase = 'melt'; S.U.uPencil.value = 0; melted = new Set(); say('melt', n === 0); play('match', { v: 0.6 }); }
+    if (w.dip()) { phase = 'wax'; if (n === 0) { say('yellow'); blink(); } } else { phase = 'melt'; melted = new Set(); say('melt', n === 0); play('match', { v: 0.6 }); }
   } };
 }
 
@@ -117,11 +117,11 @@ function judge() {
   phase = 'judge'; loopTo('heat', 0); hush(); const r = w.judge(); stars[n] = r.stars; anim = { t: 0, d: 1.2, f(t) { const g = S.wax.g; g.globalCompositeOperation = 'destination-out'; g.globalAlpha = 0.12; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); S.wax.t.needsUpdate = true; S.U.uGloss.value = t / 1.2; S.body.material.clearcoat = (t / 1.2) * 0.9; }, end() {
     wipe(S.wax); const g = $('stars').getContext('2d'); g.clearRect(0, 0, 300, 92); for (let k = 0; k < 3; k++) for (let x = -4; x <= 4; x++) for (let y = -4; y <= 4; y++) { const a = Math.abs(x), b = Math.abs(y); if ((Math.max(a, b) <= 3 || a + b <= 4) && a !== b && a * b !== 0 || a + b === 4 && a * b === 0 || a + b === 0) cross(g, 14 + k * 100 + (x + 4) * 9, 5 + (y + 4) * 9, 9, k < r.stars ? RED : '#cfc4ae'); }
     const ok = w.egg.cells.length - r.wrong.length; $('how').textContent = `${ok} of ${w.egg.cells.length} shapes right. ${r.drips ? r.drips + (r.drips > 1 ? ' drips.' : ' drip.') : 'No drips.'}${r.wrong.length ? ' The mistakes are blinking.' : ''}`;
-    drawMarks(r.wrong); S.U.uPencil.value = 0; hintFor = now + 5; $('panel').style.display = 'flex'; $('top').style.display = 'none'; $('nextEgg').style.display = r.stars ? '' : 'none'; $('nextEgg').textContent = n === 2 ? 'Show all three' : 'Next egg'; play('chime', { v: 0.6, r: r.stars ? 1 : 0.8 }); say(r.stars > 1 ? 'good' : r.stars ? 'okay' : 'bad', false);
+    drawMarks(r.wrong); hintFor = now + 5; $('panel').style.display = 'flex'; $('top').style.display = 'none'; if (S.narrow) $('say').style.visibility = 'hidden'; $('nextEgg').style.display = r.stars ? '' : 'none'; $('nextEgg').textContent = n === 2 ? 'Show all three' : 'Next egg'; play('chime', { v: 0.6, r: r.stars ? 1 : 0.8 }); say(r.stars > 1 ? 'good' : r.stars ? 'okay' : 'bad', false);
     const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(S.col.c, 0, 0); shelf[n] = c; (r.stars ? $('nextEgg') : $('again')).focus({ preventScroll: true });
   } };
 }
-function finish() { phase = 'end'; hush(); $('panel').style.display = 'none'; S.shelf(shelf); S.candle.visible = false; S.spin = 0; say('end', false); const s = stars.reduce((a, b) => a + b, 0); $('endText').textContent = `Three eggs finished. ${s} of 9 stars.`; $('end').style.display = 'flex'; $('top').style.display = 'flex'; play('chime', { v: 0.6 }); }
+function finish() { phase = 'end'; hush(); $('say').style.visibility = ''; $('panel').style.display = 'none'; S.shelf(shelf); S.candle.visible = false; S.spin = 0; say('end', false); const s = stars.reduce((a, b) => a + b, 0); $('endText').textContent = `Three eggs finished. ${s} of 9 stars.`; $('end').style.display = 'flex'; $('top').style.display = 'flex'; play('chime', { v: 0.6 }); }
 function title() { phase = 'title'; $('title').style.display = 'flex'; }
 
 // ---- every frame
@@ -129,7 +129,7 @@ function step(dt) {
   if (paused) return; now += dt; talk(); const b = box();
   if (now > birdAt) { birdAt = now + 9 + Math.random() * 12; some('bird', 3, { v: 0.16 }); }
   if (anim) { anim.t += dt; anim.f(Math.min(anim.t, anim.d)); if (anim.t >= anim.d) { const e = anim.end; anim = null; e(); } }
-  if (phase === 'title' || phase === 'end' || phase === 'judge') { S.spin += dt * 0.45; S.extra.forEach((g, i) => { g.children[0].rotation.y = Math.sin(S.spin * 0.8 + i * 0.5) * 0.7 + S.spin * 0.25; }); if (phase !== 'judge') S.lean *= 0.97; }
+  if (phase === 'title' || phase === 'end' || phase === 'judge') { if (phase === 'judge' && !w.egg.cells.some((_, i) => !w.cellOk(i))) { const front = Math.round(S.spin / Math.PI) * Math.PI; S.spin += (front + 0.22 * Math.sin(now * 0.7) - S.spin) * Math.min(1, dt * 2); S.lean *= 0.97; } else S.spin += dt * 0.45; S.extra.forEach((g, i) => { g.children[0].rotation.y = Math.sin(S.spin * 0.9 - i * 0.4) * 0.55; }); if (phase !== 'judge') S.lean *= 0.97; }
   const play2 = phase === 'wax' || phase === 'melt';
   if (play2) {
     const kx = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), ky = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0);
@@ -154,14 +154,14 @@ function hands(b) {
   } else if (S.candle.userData.home) { S.candle.position.copy(S.candle.userData.home.p); S.candle.scale.setScalar(S.candle.userData.home.s); S.candle.rotation.z = 0; S.candle.userData.home = null; }
   if (S.tool.visible) {
     const f = heating || (P.down && P.mode === 'heat'); let p, d;
-    if (f) { p = S.candle.position.clone().add(new THREE.Vector3(0, 1.62 * S.candle.scale.x, 0.02)); d = new THREE.Vector3(0.1, 1, 0.2).normalize(); } else if (h) { const m = h.face.normal.clone().transformDirection(S.body.matrixWorld); p = h.point.clone().addScaledVector(m, P.on ? 0.012 : 0.16); d = m.multiplyScalar(0.5).add(new THREE.Vector3(0.3, 0.62, 0.12)).normalize(); } else { p = S.onPlane(P.x, P.y, 0.9); d = new THREE.Vector3(0.3, 0.9, 0.25).normalize(); }
+    if (f) { p = S.candle.position.clone().add(new THREE.Vector3(0, 1.62 * S.candle.scale.x, 0.02)); d = new THREE.Vector3(0.1, 1, 0.2).normalize(); } else if (h) { const m = h.face.normal.clone().transformDirection(S.body.matrixWorld); p = h.point.clone().addScaledVector(m, P.on ? 0.012 : 0.16); d = m.clone().multiplyScalar(0.45).add(new THREE.Vector3(-0.12, 0.9, 0.3)); const open = d.dot(m) / d.length(); if (open < 0.32) d.addScaledVector(m, 0.55 - open); d.normalize(); } else { p = S.onPlane(P.x, P.y, 0.9); d = new THREE.Vector3(-0.12, 0.95, 0.3).normalize(); }
     S.tool.scale.setScalar(flat); S.hold(p, d);
   }
-  const r = $('ring'); r.style.display = phase === 'wax' && !anim && (w.wax < T.wax * 0.97 || heating) ? 'block' : 'none'; if (w) r.style.setProperty('--v', w.wax / T.wax); r.style.left = P.x + 'px'; r.style.top = P.y + 'px';
-  const tag = (el, on, v, dy) => { el.style.display = on ? 'block' : 'none'; if (on) { const q = S.screen(v), half = el.offsetWidth / 2 + 8; el.style.left = clamp(q[0], half, innerWidth - half) + 'px'; el.style.top = clamp(q[1] + dy, 8, innerHeight - 54) + 'px'; } };
-  const wx = phase === 'wax' && !anim; if (wx) { const d = w.egg.dyes[w.step + 1]; $('dip').textContent = 'Dip: ' + d; const j = S.jars[w.step]; tag($('dip'), true, j.position.clone().add(new THREE.Vector3(0, 2.7 * j.scale.x, 0)), -62); } else tag($('dip'), false);
-  tag($('heat'), wx && w.wax < T.wax * 0.45, S.candle.position.clone(), 14);
-  S.jars.forEach((j, i) => { j.userData.liquid.material.emissiveIntensity = wx && i === w.step ? 0.42 + 0.14 * Math.sin(now * 2.4) : 0.26; });
+  if (w) $('heat').style.setProperty('--v', w.wax / T.wax);
+  const tag = (el, on, v, dy) => { el.style.display = on ? 'block' : 'none'; if (on) { const q = S.screen(v), half = el.offsetWidth / 2 + 8; el.style.left = clamp(q[0], half, innerWidth - half) + 'px'; const c = $('say').getBoundingClientRect(), under = $('say').style.opacity === '1' && parseFloat(el.style.left) - half < c.right && parseFloat(el.style.left) + half > c.left, low = (under ? c.top : innerHeight) - el.offsetHeight - 8; el.style.top = clamp(q[1] + dy, 8, low) + 'px'; } };
+  const wx = phase === 'wax' && !anim; if (wx) { const d = w.egg.dyes[w.step + 1]; $('dip').textContent = 'Dip: ' + d; const j = S.jars[w.step]; S.narrow ? tag($('dip'), true, j.position.clone().add(new THREE.Vector3(0, 2.8 * j.scale.x, 0)), -60) : tag($('dip'), true, j.position.clone().add(new THREE.Vector3(0, 1.05 * j.scale.x, 1.1 * j.scale.x)), -23); } else tag($('dip'), false);
+  $('heat').classList.toggle('low', w ? w.wax < T.wax * 0.3 : false); tag($('heat'), wx, S.candle.position.clone().add(new THREE.Vector3(0, 0, 0.86 * S.candle.scale.x)), 4);
+  S.jars.forEach((j, i) => { j.userData.pulse.value = wx && i === w.step ? 1 + Math.sin(now * 2.4) : 0; });
 }
 
 // ---- input
@@ -186,9 +186,11 @@ function wire() {
   const f = new FontFace('Kurale', `url(${font})`); document.fonts.add(f); await f.load(); onPart(); await tick();
   const t = word('KEEP THE WHITE'), g = $('name').getContext('2d'), s = Math.floor(1280 / (t.w + 2)); $('name').height = s * 9; for (const [x, y] of t.cells) cross(g, (x + 1) * s, (y + 1) * s, s, RED);
   await loadSound(); $('what').textContent = 'Lighting the candle'; await tick();
-  S = await build($('view'), onPart); paths = shapes(EGGS[1]); fill(S.col, DYES.white); S.col.g.drawImage(target(EGGS[1], paths), 0, 0); wipe(S.wax); S.U.uPencil.value = 0; S.U.uGloss.value = 1; S.body.material.clearcoat = 0.9; fill(S.marks, '#000'); S.refEgg.material.map.image.getContext('2d').drawImage(target(EGGS[0], shapes(EGGS[0])), 0, 0); S.refEgg.material.map.needsUpdate = true; S.dyes(EGGS[2]); onPart(); await tick();
+  S = await build($('view'), onPart); paths = shapes(EGGS[1]); fill(S.col, DYES.white); S.col.g.drawImage(target(EGGS[1], paths), 0, 0); wipe(S.wax); S.U.uGloss.value = 1; S.body.material.clearcoat = 0.9; fill(S.marks, '#000'); S.refEgg.material.map.image.getContext('2d').drawImage(target(EGGS[0], shapes(EGGS[0])), 0, 0); S.refEgg.material.map.needsUpdate = true; S.dyes(EGGS[2]); onPart(); await tick();
   P.x = innerWidth * 0.7; P.y = innerHeight * 0.5; S.tool.visible = false; S.draw(0); onPart(); await tick(); S.draw(0); onPart(); wire(); try { if (localStorage.ktwMute) mute(true); } catch {}
   title(); $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 650);
-  if (manual) { window.K = { at(lon, lat) { const a = (lat * Math.PI) / 180, b = (lon * Math.PI) / 180, r = Math.cos(a) * (1 - 0.12 * Math.sin(a)); S.body.rotation.y = S.spin; S.tilt.rotation.x = S.lean; S.scene.updateMatrixWorld(); return S.screen(S.body.localToWorld(new THREE.Vector3(r * Math.sin(b), 1.32 * Math.sin(a), r * Math.cos(b)))); }, step(dt, k = 1, draw = true) { for (let i = 0; i < k; i++) step(dt); if (draw) S.draw(now); }, get s() { return { phase, n, step: w?.step, missing: w?.missing(), wax: w?.wax, anim: !!anim, spin: S.spin, lean: S.lean, drips: w?.drips, line: $('say').textContent, stars }; }, S, box, get w() { return w; } }; S.draw(0); return; }
-  let last = performance.now(); const frame = (t2) => { const dt = Math.min(0.05, (t2 - last) / 1000); last = t2; step(dt); if (!paused) S.draw(now); requestAnimationFrame(frame); }; requestAnimationFrame(frame);
+  if (manual) { window.K = { at(lon, lat) { const a = (lat * Math.PI) / 180, b = (lon * Math.PI) / 180, r = Math.cos(a) * (1 - 0.12 * Math.sin(a)); S.body.rotation.y = S.spin; S.tilt.rotation.x = S.lean; S.scene.updateMatrixWorld(); return S.screen(S.body.localToWorld(new THREE.Vector3(r * Math.sin(b), 1.32 * Math.sin(a), r * Math.cos(b)))); }, step(dt, k = 1, draw = true) { for (let i = 0; i < k; i++) step(dt); if (draw) S.draw(now); }, get s() { return { phase, n, step: w?.step, missing: w?.missing(), wax: w?.wax, anim: !!anim, spin: S.spin, lean: S.lean, drips: w?.drips, line: $('say').textContent, stars }; }, S, box, get w() { return w; } }; window.K.cost = () => { S.gl.info.autoReset = true; S.draw(now); const i = S.gl.info; return { calls: i.render.calls, triangles: i.render.triangles, textures: i.memory.textures }; }; S.draw(0); return; }
+  // Slow graphics card: draw fewer pixels until it runs smoothly.
+  let slow = 0, seen = 0, cut = 0; const pace = (ms) => { if (document.hidden || paused || ms > 400) return; slow += ms; if (++seen < 80) return; if (slow / seen > 23 && cut < 4) { cut++; S.gl.setPixelRatio(S.gl.getPixelRatio() * 0.8); S.gl.setSize(innerWidth, innerHeight, false); } slow = seen = 0; };
+  let last = performance.now(); const frame = (t2) => { const dt = Math.min(0.05, (t2 - last) / 1000); pace(t2 - last); last = t2; step(dt); if (!paused) S.draw(now); requestAnimationFrame(frame); }; requestAnimationFrame(frame);
 })().catch((e) => { $('what').textContent = 'It could not start: ' + e.message; console.error(e); });

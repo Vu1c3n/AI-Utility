@@ -39,7 +39,7 @@ To look something up yourself, find your goal below. **Guide** is what to know. 
 
 [![Tail Lamp, a railway signal box at night](examples/tail-lamp/media/play.jpg)](examples/tail-lamp/README.md)
 
-[**Keep the White**](examples/keep-the-white/README.md) is a small egg-painting game made with the quick path only, in about half an hour.
+[**Keep the White**](examples/keep-the-white/README.md) is a small egg-painting game made with the quick path in about half an hour, then revised in 19 minutes. [Before and after](examples/keep-the-white/media/before-after.jpg)
 
 ## Make a game
 
@@ -83,6 +83,7 @@ To look something up yourself, find your goal below. **Guide** is what to know. 
 | Make a trailer or video | [Storytelling](tips/storytelling.md) | [Video](library/video.md) |
 | Write or edit a video essay | [Storytelling](tips/storytelling.md) | [Essays](library/essays.md) |
 | Make a website that isn't generic | [Design rules](tips/design.md), [20 style prompts](library/webpage-prompts.md) | [UI](library/ui.md) |
+| See what went wrong before | [Our mistakes](tips/own-mistakes.md) | - |
 | Improve something I already made | [Revising](tips/revising.md) | [Browser tools](library/browser-tools.md) |
 | Make a small tool, like Framehunt | [Making tools](tips/tool-making.md), [starter file](examples/html-tool/starter.html) | [Browser tools](library/browser-tools.md) |
 | Make a desktop app | | [Apps](library/apps.md) |

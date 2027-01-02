@@ -7,6 +7,7 @@
 <style>
   :root { --ink: #2a1a16; --red: #a3161c; --linen: #efe7d6; }
   * { box-sizing: border-box; margin: 0 }
+  p, #say, #how { text-wrap: balance }
   html, body { height: 100%; overflow: hidden; background: var(--linen); color: var(--ink); font: 20px/1.35 Kurale, Georgia, serif; touch-action: none; user-select: none; -webkit-user-select: none }
   #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: none }
   button { font: inherit; color: var(--ink); background: var(--linen); border: 0; outline: 2px dashed var(--red); outline-offset: -6px; padding: 11px 20px; min-height: 46px; cursor: pointer; box-shadow: 0 3px 8px #2a1a1655 }
@@ -21,7 +22,7 @@
   .tag { position: fixed; translate: -50% 0; display: none; z-index: 2; white-space: nowrap; padding: 9px 16px; font-size: 18px }
   #top { position: fixed; top: max(12px, env(safe-area-inset-top)); right: 12px; display: none; gap: 8px; z-index: 4 }
   #top button { font-size: 17px; padding: 8px 15px; min-height: 42px }
-  #ring { position: fixed; width: 34px; height: 34px; margin: -44px 0 0 -44px; border-radius: 50%; display: none; pointer-events: none; z-index: 2; background: conic-gradient(#8a4d0c calc(var(--v) * 1turn), #2a1a1633 0); mask: radial-gradient(circle, #0000 9px, #000 10px); -webkit-mask: radial-gradient(circle, #0000 9px, #000 10px) }
+  #heat { background: linear-gradient(90deg, #d9a441 calc(var(--v, 1) * 100%), var(--linen) 0) } #heat.low { animation: low .8s infinite alternate } @keyframes low { to { outline-color: #2a1a16; box-shadow: 0 0 0 5px #a3161c66 } }
   #panel, #pause { position: fixed; left: 50%; translate: -50% 0; display: none; flex-direction: column; gap: 14px; align-items: center; text-align: center; background: var(--linen); padding: 20px 26px; z-index: 6; width: max-content; max-width: 92vw }
   #panel { bottom: max(18px, 3vh) } #pause { top: 50%; translate: -50% -50% } #panel canvas { height: 46px } .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center }
   #end { position: fixed; inset: auto 0 max(78px, 10vh); display: none; flex-wrap: wrap; justify-content: center; gap: 14px; align-items: center; text-align: center; z-index: 5; pointer-events: none } #end p { background: var(--linen); padding: 9px 18px; max-width: 90vw }
@@ -36,7 +37,7 @@
 <div id="title"><canvas id="name" width="1280" height="160" role="img" aria-label="Keep the White"></canvas><div><p>Cover what should keep its color with wax. Then dip. You can't undo a dip.</p><button id="go">Start</button></div></div>
 <div id="top"><button id="mute">Sound on</button><button id="stop">Pause</button></div>
 <button class="tag" id="dip">Dip</button><button class="tag" id="heat">Heat wax</button>
-<div id="ring"></div><div id="say" aria-live="polite"></div>
+<div id="say" aria-live="polite"></div>
 <div id="panel"><canvas id="stars" width="300" height="92"></canvas><div id="how"></div><div class="row"><button id="again">Paint it again</button><button id="nextEgg">Next egg</button></div></div>
 <div id="pause"><b>Paused</b><table><tr><td>Draw wax</td><td>press on the egg, or arrows + Space</td></tr><tr><td>Turn the egg</td><td>drag the cloth, or A D W S</td></tr><tr><td>Heat wax</td><td>hold on the flame, or H</td></tr><tr><td>Dip</td><td>press the jar, or Enter</td></tr><tr><td>Sound</td><td>M</td></tr></table><div class="row"><button id="resume">Go on</button><button id="restart">Start this egg again</button></div></div>
 <div id="end"><p id="endText">Three eggs, and not one dip undone.</p><button id="more">Paint another set</button></div>

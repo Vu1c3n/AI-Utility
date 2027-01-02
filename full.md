@@ -7,7 +7,7 @@ Find the task below and open its **Read** files. Open its **Tools** files only t
 Add these to the rows below. "Owner" means the person you are working for.
 Job | Also read
 Finding, choosing or explaining something | nothing extra
-Building or changing something | tools/quick_check.py, then tips/ai-problems.md, before saying done
+Building or changing something | tools/quick_check.py, then tips/own-mistakes.md and tips/ai-problems.md, before saying done
 Creating something new to look at or listen to, or changing its look | tips/design.md, before building
 Any new game | tips/game-must-haves.md, before building: loading screen, tutorial, buttons, textures, sounds, voices
 New game or interactive scene, or changing its look | tips/professional-look.md, before building
