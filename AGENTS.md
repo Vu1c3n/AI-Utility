@@ -50,6 +50,7 @@ Picture, scan or video to 3D | tips/3d-visuals.md | repos/photo-to-3d.md
 Rigging, motion, cloth | - | repos/animation.md
 Textures and materials | tips/3d-visuals.md, tips/game-must-haves.md (parts 4 and 5) | repos/materials.md
 Lighting | tips/3d-visuals.md | repos/lighting.md
+Blender render or light bake on the owner's PC | tools/pc-render/README.md, tips/workflow.md (Slow steps) | -
 Terrain, plants, weather, maps | - | repos/worlds.md
 Sprites, icons, 2D levels, images | - | repos/2d.md
 Exact parts, 3D printing | - | repos/cad.md

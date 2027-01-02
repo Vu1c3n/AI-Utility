@@ -1,4 +1,4 @@
-mode = sys.argv[-1] if sys.argv[-1] in ("preview", "bake", "export") else "preview"
+mode = sys.argv[-1] if sys.argv[-1] in ("preview", "bake", "export", "job") else "preview"
 S.render.engine = "CYCLES"
 S.cycles.device = "CPU"
 S.render.threads_mode = "AUTO"
@@ -83,7 +83,7 @@ if mode == "preview":
     S.render.filepath = f"{HERE}/../shots/pv_train.png"
     bpy.ops.render.render(write_still=True)
 
-if mode in ("bake", "export"):
+if mode in ("bake", "export", "job"):
     # second UV set for baked light, one layout per room half
     for n in (N, F):
         o = JO[n]
@@ -97,6 +97,44 @@ if mode in ("bake", "export"):
         bpy.ops.mesh.select_all(action="SELECT")
         bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0.0008, area_weight=0, scale_to_bounds=False)
         bpy.ops.object.mode_set(mode="OBJECT")
+if mode == "job":
+    # hand the bake to a PC with a graphics card (tools/pc-render): scene as .glb, lighting as plain numbers
+    J = OUT + "job/"
+    os.makedirs(J, exist_ok=True)
+    for im in bpy.data.images:  # only the color of bounced light depends on these, so small is enough
+        if im.size[0] > 256:
+            im.scale(256, 256)
+            im.pack()
+    bpy.ops.object.select_all(action="DESELECT")
+    for n, o in JO.items():
+        o.select_set(n not in OUTS)
+    bpy.ops.export_scene.gltf(filepath=J + "tail-lamp.glb", use_selection=True, export_apply=False, export_animations=False, export_lights=False)
+    lights = []
+    for o in LIT:
+        d = dict(type=o.data.type, loc=list(o.location), energy=o.data.energy, color=list(o.data.color), size=o.data.shadow_soft_size)
+        if o.data.type == "SPOT":
+            d.update(cone=150, blend=0.5)
+        lights.append(d)
+    glow = {m: MATS[m]["emit"] for m in ("fire", "bulb")}
+    draft = "draft" in sys.argv
+    json.dump(
+        dict(
+            scene="tail-lamp.glb",
+            scene_bytes=os.path.getsize(J + "tail-lamp.glb"),
+            states=dict(
+                lamp=dict(lights=lights, sky=[0, 0, 0], sky_strength=0, glow=glow),
+                sky=dict(lights=[], sky=[0.42, 0.58, 0.85], sky_strength=1, glow={m: 0 for m in glow}),
+            ),
+            bakes=[
+                dict(object=n, state=st, out=f"lm_{n}_{st}", size=(z // 2 if draft else z), samples=(8 if draft else k))
+                for n, z in ((N, 2048), (F, 1280))
+                for st, k in (("lamp", 768), ("sky", 384))  # a graphics card is fast enough for clean light
+            ],
+        ),
+        open(J + "job.json", "w"),
+        indent=1,
+    )
+    print("JOB WRITTEN", J)
 if mode == "bake":
     import numpy as np, time
 
@@ -137,7 +175,7 @@ if mode == "bake":
             print("BAKED", n, st, round(time.time() - t0), "s", flush=True)
         for m in o.data.materials:
             m.node_tree.nodes.remove(m.node_tree.nodes["BAKE"])
-if mode in ("bake", "export"):
+if mode in ("bake", "export", "job"):
     JO["lever1"].rotation_euler = (0, 0, 0)
     for k in range(1, 8):
         JO[f"lever{k}"].rotation_euler = (0, 0, 0)

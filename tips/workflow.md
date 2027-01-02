@@ -10,6 +10,14 @@
 - The post says five sounds made in code are enough. The owner disagrees unless the game is retro: use recordings (tips/game-must-haves.md, part 6). Add a mute button.
 - Hand a friend your phone, say nothing, and note every pause.
 
+## Slow steps (light bakes, renders, films)
+From timing a 79-minute job, where about 33 minutes went to three renders and roughly 15 to 20 could have been saved.
+- **Check before you render.** Closed shapes right side out, nothing missing, layout final in every screen shape. If something is black or wrong, find the cause before adding light.
+- **Draft while working, full quality once at the end.** A draft bake at half size and 8 samples is enough to judge placement.
+- **No trailer unless asked,** or once the look is approved.
+- **Time every slow step and write it down.** Before starting one over 2 minutes, line up other work to do during it.
+- Use the owner's graphics card: tools/pc-render/README.md. About 10 times faster.
+
 ## Ask before building (from [Rumored God's post](https://x.com/RumoredGod/status/2138401932943511872))
 - Give the goal and folder, then tell the AI to ask you questions before it starts.
 - For the next stage, ask how it plans to do it and where it will get references.

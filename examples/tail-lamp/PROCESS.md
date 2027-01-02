@@ -98,7 +98,7 @@ python3 sounds/make.py                 # effects from sounds/src
 PYTHON_WITH_KOKORO sounds/voices.py MODEL_DIR  # voices from src/lines.js
 ./blender/fetch_scans.sh && mkdir -p blender/out && python3 blender/textures.py && BLENDER_PYTHON blender/build.py bake && ./blender/pack.sh
 ```
-BLENDER_PYTHON is a Python with Blender as a module (`pip install bpy`), 5.3 here. The models and light are already in `src/assets`, so the last line is needed only if you change them. The same goes for sounds and voices. fetch_scans.sh downloads about 53 MB of CC0 scans and was run from empty to check it. Tests expect Chromium at /opt/pw-browsers/chromium; change the path in `test/` if yours is elsewhere.
+BLENDER_PYTHON is a Python with Blender as a module (`pip install bpy`), 5.3 here. The models and light are already in `src/assets`, so the last line is needed only if you change them. With the owner's PC: `build.py job`, send it (tools/pc-render/README.md), then `from_pc.py FOLDER` and `pack.sh`. The light in the game now comes from there: 61 s instead of 649 s. The same goes for sounds and voices. fetch_scans.sh downloads about 53 MB of CC0 scans and was run from empty to check it. Tests expect Chromium at /opt/pw-browsers/chromium; change the path in `test/` if yours is elsewhere.
 
 
 ## 8. State at hand-off
